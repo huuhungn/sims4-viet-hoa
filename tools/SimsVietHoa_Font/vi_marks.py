@@ -63,6 +63,7 @@ HORNED = {'o': 'ơ', 'O': 'Ơ', 'u': 'ư', 'U': 'Ư'}
 
 def main(src, out, *args):
     a = list(args) or V13
+    if len(a) != len(V13): sys.exit(f'give all {len(V13)} scales or none (default = v13); got {len(a)}')
     keys = ['tone', 'tone_cap', 'dot', 'hook_weight', 'hook_bowl', 'dot_gap', 'dot_sc', 'dot_gap_sc', 'tilde_amp',
             'tilde_w', 'tilde_stack_gap', 'sc_fit', 'grave_circ']
     v = dict(zip(keys, a))
@@ -81,8 +82,10 @@ def main(src, out, *args):
                     tl_, tc_, kd = TUNE[f.name]; taller_tilde(f, tl_, tc_)
                     base = dict(B.SCALE); B.SCALE['dot'] *= kd
                     if B.SCALE['dot_sc'] is not None: B.SCALE['dot_sc'] *= kd
-                    added, nk = B.build(f)
-                    B.SCALE.update(base)
+                    try:
+                        added, nk = B.build(f)
+                    finally:
+                        B.SCALE.update(base)
                     for g in f.glyphs:  # horned letters keep Public Sans' advance (line breaks as before)
                         d = unicodedata.normalize('NFD', chr(g['code']))
                         if '\u031b' in d: g['adv'] = HORN[f.name][d[0]][1]
@@ -98,4 +101,5 @@ def main(src, out, *args):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) < 3: sys.exit(__doc__)
     main(*sys.argv[1:])

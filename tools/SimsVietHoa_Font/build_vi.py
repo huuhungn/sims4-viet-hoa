@@ -6,7 +6,8 @@ SimsVietHoa_Font.package (no EA glyph is involved there).
 Our own construction, no third-party glyphs: base letters and the grave/acute/circumflex/tilde/breve marks are cut
 from EA's precomposed glyphs (à, Â, ã...), the hook above, horn and dot below are drawn here as tapered strokes
 sized from each font's own accent stroke. Stock metrics and all EA kerning stay; new letters inherit the kerning of
-their base letter. Usage: build_vi.py <stock UI.package> <out.package> [tone] [capital tone] [dot] [hook weight] [hook bowl] [dot gap] [small-caps dot] [small-caps dot gap] [tilde height] [tilde width] [tilde gap over ^/breve]
+their base letter. The SCALE keys (tone, capital tone, dot, hook weight, hook bowl, dot gap, small-caps dot, small-caps dot
+gap, tilde height, tilde width, tilde gap over ^/breve, small-caps fit, grave beside ^) are set by vi_marks.py.
 Scales enlarge the tone marks (and dot below) around their foot, for reading Vietnamese at game text sizes; with a
 scale above 1 EA's own precomposed letters (á à ã é...) are rebuilt too, so every mark has one size. All 1 = v3.
 """
@@ -15,7 +16,6 @@ import math, struct, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import gfxfont as G
 from shapely.geometry import Polygon
-from shapely.ops import unary_union
 
 SCALE = {'tone': 1.0, 'tone_cap': 1.0, 'dot': 1.0, 'hook_weight': 1.0, 'hook_bowl': 1.0, 'dot_gap': 0.9,
          'dot_sc': None, 'dot_gap_sc': None, 'tilde_amp': 1.0, 'tilde_w': 1.0, 'tilde_stack_gap': 0.55, 'sc_fit': False, 'grave_circ': 0.12}  # main(); *_sc: small-caps fonts, None = same as the BentonSans value
@@ -341,24 +341,3 @@ def build(font):
     if new_lo > max(old_lo, font.descent): font.descent = new_lo
     return added, len(new)
 
-
-def main(src, out, tone='1', tone_cap='1', dot='1', hook_weight='1', hook_bowl='1', dot_gap='0.9', dot_sc=None,
-         dot_gap_sc=None, tilde_amp='1', tilde_w='1', tilde_stack_gap='0.55', sc_fit='0', grave_circ='0.12'):
-    SCALE.update(tone=float(tone), tone_cap=float(tone_cap), dot=float(dot), hook_weight=float(hook_weight),
-                 hook_bowl=float(hook_bowl), dot_gap=float(dot_gap), dot_sc=dot_sc and float(dot_sc),
-                 dot_gap_sc=dot_gap_sc and float(dot_gap_sc), tilde_amp=float(tilde_amp), tilde_w=float(tilde_w),
-                 tilde_stack_gap=float(tilde_stack_gap), sc_fit=sc_fit == '1', grave_circ=float(grave_circ))
-    gfx = G.package_gfx(src); head, tl = G.tags(gfx); new_tags = []
-    for code, body, long in tl:
-        if code == 1005:
-            fid, fonts = G.compacted_fonts(body)
-            for f in fonts:
-                if f.name in FONTS:
-                    added, nk = build(f); print(f'{f.name}: +{len(added)} glyphs, +{nk} kerning pairs, ascent {f.ascent} descent {f.descent}')
-            body = struct.pack('<H', fid) + b''.join(f.write() for f in fonts)
-        new_tags.append((code, body, long))
-    G.write_package(G.build_gfx(head, new_tags), out)
-
-
-if __name__ == '__main__':
-    main(*sys.argv[1:16])

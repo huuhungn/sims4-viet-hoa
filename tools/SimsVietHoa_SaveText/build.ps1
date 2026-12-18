@@ -1,10 +1,10 @@
 <#
 Build a Sims 4 script mod (.ts4script) from .\src with the game's Python 3.7, optionally install it.
-  .\build.ps1            -> build\<name>.ts4script
-  .\build.ps1 -Install   -> also copy to Documents\Electronic Arts\The Sims 4\Mods\<name>\ (script mods: max 1 folder deep)
-Close the game before -Install; the build deletes localthumbcache.package so the game picks up the change.
+  .\build.ps1 -Python37 <python.exe 3.7>            -> build\<name>.ts4script
+  .\build.ps1 -Python37 <python.exe 3.7> -Install   -> also copy to Documents\Electronic Arts\The Sims 4\Mods\<name>\ (script mods: max 1 folder deep)
+Close the game before -Install; -Install also deletes localthumbcache.package so the game picks up the change.
 #>
-param([switch]$Install, [string]$Name = 'SimsVietHoa_SaveText', [string]$Python37 = 'D:\Dev\tools\Python37\python.exe')
+param([switch]$Install, [string]$Name = 'SimsVietHoa_SaveText', [Parameter(Mandatory)][string]$Python37)
 $ErrorActionPreference = 'Stop'
 $py37 = $Python37
 $src = Join-Path $PSScriptRoot 'src'; $out = Join-Path $PSScriptRoot 'build'
