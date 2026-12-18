@@ -15,6 +15,7 @@ The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to
 | --- | --- |
 | `Mods/SimsVietHoa_<date>.package` | Translated game text (all packs). |
 | `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans). |
+| `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
 | `HUONG-DAN.txt` | Install guide for players (Vietnamese). |
 | `FONT-LICENSES.txt`, `SHA256SUMS.txt` | Font licences and checksums. |
 
@@ -27,11 +28,16 @@ restore button; it has to be run again after each game update or repair.
 1. Set the game language to English (the translation replaces the English text).
 2. In the game, enable Game Options > Other > Enable Custom Content and Mods, then quit.
 3. Copy both files from `Mods` into `Documents\Electronic Arts\The Sims 4\Mods`.
+4. Optional: copy the folder `TuyChon/SimsVietHoa_SaveText` into the same `Mods` folder and also enable Script Mods
+   Allowed. Back up your saves first: the translated descriptions are written into a save when the game saves it, and
+   removing the mod does not bring the English back.
 
 ## Game versions
 
 Release 2026-12-18 was checked in game on 1.130.87: translated menus, the OFL font (titles, small capitals, body
-text, notifications) and, with the optional patch, Vietnamese weekday names on the clock. The text package keeps
+text, notifications) and, with the optional patch, Vietnamese weekday names on the clock. Release 2026-12-18.3 adds
+the clearer Vietnamese marks (checked in menus, Create a Sim, Build mode and dialogs) and the SaveText mod (checked on
+a save whose premade descriptions were still English: households and worlds turn Vietnamese after a lot loads). The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 ## Verifying downloads
@@ -45,11 +51,26 @@ No file in the releases is Authenticode-signed (there is no paid certificate), s
 - Every release lists SHA-256 checksums in `SHA256SUMS.txt`, and each zip carries its own copy.
 - The main zip holds no program at all, only `.package` mod files and text.
 
+## SaveText mod (optional)
+
+A save copies each premade household, lot and world description as plain text when the game creates it, so no
+`.package` can change those texts in an existing save. `tools/SimsVietHoa_SaveText` is a small script mod that, after a
+lot loads, replaces each description that exactly matches a known English original with its Vietnamese translation;
+differences in spacing and line breaks are ignored. It matches by a 64-bit FNV-1a hash of the normalised English text, so the mod carries no
+English game text; descriptions the player wrote are left alone. Cheat console command `vi.savetext` runs it again and
+prints counts.
+
+- Test: `python test_savetext.py` (Python 3.7 or newer, fakes only the game's runtime).
+- Build: `build.ps1 -Python37 <path to python.exe 3.7>` compiles the source with Python 3.7, the game's version, and
+  writes `build/SimsVietHoa_SaveText.ts4script`.
+
 ## Font package
 
 `tools/SimsVietHoa_Font/build_ofl_font.py` rebuilds the font package from the game's `UI.package`, Public Sans and
 Noto Sans. It replaces the five Latin text fonts with OFL glyphs, empties the CJK fonts (third-party commercial
-fonts) and keeps EA's icon font and the movie container unchanged so the game can load it. Details and licences:
+fonts) and keeps EA's icon font and the movie container unchanged so the game can load it. `vi_marks.py` then
+rebuilds the Vietnamese letters from the same OFL glyphs with the mark rules of `build_vi.py`: taller tilde, readable
+stacked marks on capitals and a larger dot below, so the marks stay clear at game text sizes. Details and licences:
 `FONT-LICENSES.txt`.
 
 ## Source and building
@@ -57,11 +78,14 @@ fonts) and keeps EA's icon font and the movie container unchanged so the game ca
 - `tools/VaTenThu`: C# source, `Build.ps1` compiles it with the .NET Framework 4 compiler that ships with Windows.
   `SafetyTests.exe <new scratch dir> <copy of TS4_x64.exe>` runs the safety checks on a copy, never on the game folder.
 - `tools/SimsVietHoa_Font`: Python 3.12+ with fonttools, numpy and skia-pathops (`uv sync`), then
-  `uv run python build_ofl_font.py <UI.package> <PublicSans[wght].ttf> <NotoSans[wdth,wght].ttf> <out.package>`.
+  `uv run python build_ofl_font.py <UI.package> <PublicSans[wght].ttf> <NotoSans[wdth,wght].ttf> <ofl.package>`, then
+  `uv run python vi_marks.py <ofl.package> SimsVietHoa_Font.package`.
   The release package was built from game 1.130.87 with the google/fonts variable fonts
   `PublicSans[wght].ttf` (sha256 d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8) and
   `NotoSans[wdth,wght].ttf` (sha256 bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d); the build is
-  deterministic, so the same inputs give the same package bytes.
+  deterministic, so the same inputs give the same package bytes: the first step gives sha256
+  1494f5a4724a76247ab475821124dc8e96960ba481d43fdee34be2eb4e273623, the second
+  3326f970899ceb8146ab3b26dc6c81d3caef2e53727a20b078a852f1cebf639a (release 2026-12-18.3).
 
 The tool source is under the MIT licence (`LICENSE`); the font package follows the SIL OFL 1.1 for its font parts. The Sims 4 is a trademark of Electronic Arts.
 
