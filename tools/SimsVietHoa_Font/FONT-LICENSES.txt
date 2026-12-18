@@ -3,7 +3,9 @@ SimsVietHoa_Font.package - font licenses and notice
 
 What is in the package
   The package overrides one resource of the game's Data\Client\UI.package: the "gfxfontlib" Scaleform GFx movie
-  (type 0x62ECC59A, instance 0x5C7CB2846F0FCA7A). It is built by build_ofl_font.py.
+  (type 0x62ECC59A, instance 0x5C7CB2846F0FCA7A). It is built by build_ofl_font.py, then vi_marks.py rebuilds the
+  Vietnamese letters from the same OFL glyphs (tone marks cut from Public Sans; hook, horn and dot below drawn as
+  strokes) so the marks stay readable at game text sizes.
 
   - The Latin, Greek and Cyrillic text fonts (BentonSans Regular / Medium / Bold, The Sims Sans SC and SC Bold) are
     drawn only from fonts under the SIL Open Font License 1.1: Public Sans (primary) and Noto Sans (fallback for

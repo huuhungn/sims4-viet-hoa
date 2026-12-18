@@ -1,0 +1,18 @@
+# Runs the SaveText mod's self-test on every push and pull request.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  savetext:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: SaveText self-test
+        run: python -I tools/SimsVietHoa_SaveText/test_savetext.py
