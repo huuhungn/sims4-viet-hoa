@@ -34,6 +34,17 @@ Release 2026-12-18 was checked in game on 1.130.87: translated menus, the OFL fo
 text, notifications) and, with the optional patch, Vietnamese weekday names on the clock. The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
+## Verifying downloads
+
+No file in the releases is Authenticode-signed (there is no paid certificate), so Windows can show
+"Unknown publisher" or SmartScreen for `VaTenThu.exe`. Its origin can be checked instead:
+
+- `VaTenThu-<date>.zip` is built by the `Build VaTenThu` workflow on a GitHub runner from `tools/VaTenThu`, and GitHub
+  attests its build provenance. Check the zip or the exe with
+  `gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
+- Every release lists SHA-256 checksums in `SHA256SUMS.txt`, and each zip carries its own copy.
+- The main zip holds no program at all, only `.package` mod files and text.
+
 ## Font package
 
 `tools/SimsVietHoa_Font/build_ofl_font.py` rebuilds the font package from the game's `UI.package`, Public Sans and

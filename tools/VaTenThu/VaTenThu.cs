@@ -12,6 +12,16 @@ using System.Text;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
+// File properties shown by Windows; the build is attested by GitHub Actions (see README, "Verifying downloads").
+[assembly: System.Reflection.AssemblyTitle("VaTenThu - Vietnamese weekday names for The Sims 4")]
+[assembly: System.Reflection.AssemblyDescription("Patches the weekday name table in TS4_x64.exe. Source: https://github.com/huuhungn/sims4-viet-hoa")]
+[assembly: System.Reflection.AssemblyCompany("huuhungn fan project, not affiliated with Electronic Arts")]
+[assembly: System.Reflection.AssemblyProduct("SimsVietHoa")]
+[assembly: System.Reflection.AssemblyCopyright("MIT licence")]
+[assembly: System.Reflection.AssemblyVersion("3.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.0.0.0")]
+
+
 namespace VaTenThu
 {
     public class PatchException : Exception

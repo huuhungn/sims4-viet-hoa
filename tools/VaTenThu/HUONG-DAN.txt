@@ -1,0 +1,41 @@
+﻿VÁ TÊN THỨ TIẾNG VIỆT - THE SIMS 4 (bản 3)
+
+CHỌN CÁCH NÀO
+- EA App, Origin, ZLOrigin: dùng "Vá trực tiếp". Các launcher này mở lại TS4_x64.exe gốc, nên bản sao đã vá không có tác dụng.
+- Bản cài chạy thẳng TS4_x64.exe (không qua launcher): dùng "Vá trực tiếp" hoặc "Tạo bản sao đã vá" đều được.
+
+CÁCH DÙNG
+1. Thoát hẳn The Sims 4 và launcher của nó.
+2. Chạy VaTenThu.exe. Công cụ cần quyền Administrator (thư mục game thường nằm trong Program Files); Windows sẽ hỏi UAC, đồng ý nếu đúng là công cụ này. Windows có thể báo "Unknown publisher" hoặc SmartScreen vì công cụ không mua chứng thư ký số; chỉ chạy khi đã kiểm nguồn gốc theo mục KIỂM NGUỒN GỐC bên dưới.
+3. Bấm Chọn... rồi chọn thư mục cài The Sims 4 (hoặc thư mục Game, hoặc Bin). Nếu có nhiều bản cài, chọn đúng đường dẫn trong danh sách.
+4. Bấm "Vá trực tiếp". Công cụ lưu bản gốc thành TS4_x64.exe.vatenThu-original cạnh file game, ghi biên nhận (hash gốc, hash đã vá, phiên bản, giờ UTC), rồi thay TS4_x64.exe bằng bản đã vá và đọc lại để xác minh. Nếu có lỗi giữa chừng, TS4_x64.exe giữ nguyên như cũ.
+5. Mở game như bình thường (với ZLOrigin: nút Run game trong ZClient). Tên thứ hiện tiếng Việt ở lịch và đồng hồ.
+
+SAU MỖI LẦN GAME CẬP NHẬT HOẶC REPAIR
+- Game thay lại TS4_x64.exe gốc nên bản vá mất. Chỉ cần bấm "Vá trực tiếp" lần nữa; công cụ tự thay bản sao lưu cũ bằng bản gốc mới.
+
+KHÔI PHỤC
+- Thoát game, chọn đúng bản cài, bấm "Khôi phục exe gốc". Chỉ khôi phục khi TS4_x64.exe hiện tại khớp biên nhận và file sao lưu khớp hash gốc; xong công cụ xoá file sao lưu và biên nhận.
+- Nếu game vừa cập nhật/Repair (TS4_x64.exe đã là bản gốc mới), công cụ báo không có gì để khôi phục và hỏi có xoá file sao lưu + biên nhận cũ do chính nó tạo hay không. File khác không bị đụng tới.
+- Nếu hash không khớp (file bị đổi sau khi vá, mất file sao lưu, biên nhận hỏng) công cụ từ chối và không đổi gì. Cách an toàn nhất lúc đó: dùng Repair của launcher.
+
+TẠO BẢN SAO ĐÃ VÁ (CHO BẢN CÀI CHẠY THẲNG EXE)
+- Bấm "Tạo bản sao đã vá" để tạo TS4_x64_vi_weekdays.exe cạnh file gốc (kèm biên nhận, tùy chọn lối tắt Desktop). File gốc chỉ được đọc. "Gỡ bản sao" xoá đúng file và lối tắt có biên nhận khớp.
+
+AN TOÀN VÀ GIỚI HẠN
+- Công cụ chạy hoàn toàn trên máy, không tải lên hay gửi bất cứ thứ gì qua mạng.
+- Chỉ đổi đúng bảng tên thứ tiếng Anh (cùng độ dài, 249 byte) trong TS4_x64.exe; mọi byte khác giữ nguyên. Chữ ký số của EA trên file không còn hợp lệ sau khi vá; Repair/cập nhật của launcher sẽ trả file về bản gốc.
+- Chỉ hỗ trợ cấu trúc PE x64 và bảng ngôn ngữ đúng dạng đã kiểm thử (game 1.130.84 và 1.130.87); phiên bản khác có thể bị từ chối an toàn, không file nào bị đổi.
+- Không dùng công cụ để vượt DRM. Không chạy cùng lúc với công cụ khác đang sửa các file này. File/thư mục qua junction hoặc symbolic link bị từ chối.
+- Mod lịch (zz_vi_calendar.package) không kèm theo bản này; hai nút mod lịch tự ẩn khi file đó không nằm cạnh VaTenThu.exe.
+
+KIỂM NGUỒN GỐC
+- VaTenThu.exe được GitHub Actions build từ mã nguồn công khai trong repo huuhungn/sims4-viet-hoa (thư mục tools/VaTenThu), không build trên máy cá nhân.
+- GitHub ký chứng thực (build provenance) cho file zip và VaTenThu.exe. Kiểm bằng GitHub CLI:
+      gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa
+  Kết quả "Verification succeeded" nghĩa là file đúng do workflow của repo đó build, không bị sửa sau đó.
+- Không có GitHub CLI: đối chiếu mã SHA-256 của file với SHA256SUMS.txt (PowerShell: Get-FileHash VaTenThu.exe).
+- Chuột phải VaTenThu.exe > Properties > Details: ghi SimsVietHoa, phiên bản 3.0.0.0.
+
+MÃ NGUỒN
+- Mã nguồn và bộ kiểm thử nằm trong repo phát hành, thư mục tools/VaTenThu.

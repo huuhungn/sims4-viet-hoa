@@ -1,0 +1,74 @@
+# Builds VaTenThu.exe from this repository's source on a GitHub runner, attests the build provenance
+# and attaches the zip to a release. The exe is not Authenticode-signed (no paid certificate); users
+# check its origin with `gh attestation verify` or SHA256SUMS.txt instead.
+name: Build VaTenThu
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the build to (for example v2026.12.18.2)
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: vatenthu-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        shell: pwsh
+        run: ./tools/VaTenThu/Build.ps1
+
+      - name: Package
+        id: pkg
+        shell: pwsh
+        run: |
+          if ($env:TAG -notmatch '^v(\d{4})\.(\d{2})\.(\d{2})(\.\d+)?$') { throw "Unexpected tag: $env:TAG" }
+          $name = "VaTenThu-$($Matches[1])$($Matches[2])$($Matches[3])"
+          $dir = "dist/$name"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item tools/VaTenThu/VaTenThu.exe, tools/VaTenThu/HUONG-DAN.txt $dir
+          $sums = Get-ChildItem $dir -File | Sort-Object Name | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
+          [IO.File]::WriteAllText("$PWD/$dir/SHA256SUMS.txt", ($sums -join "`r`n") + "`r`n")
+          Compress-Archive -Path $dir -DestinationPath "dist/$name.zip"
+          "name=$name" >> $env:GITHUB_OUTPUT
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/${{ steps.pkg.outputs.name }}.zip
+            dist/${{ steps.pkg.outputs.name }}/VaTenThu.exe
+
+      - name: Attach to the release
+        shell: pwsh
+        run: |
+          $zip = "dist/${{ steps.pkg.outputs.name }}.zip"
+          gh release upload $env:TAG $zip --clobber --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Upload failed.' }
+          # Keep the release-level SHA256SUMS.txt in step with the replaced zip.
+          New-Item -ItemType Directory -Force sums | Out-Null
+          gh release download $env:TAG --pattern SHA256SUMS.txt --dir sums --repo $env:GITHUB_REPOSITORY
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          $file = Split-Path $zip -Leaf
+          $lines = @()
+          if (Test-Path sums/SHA256SUMS.txt) { $lines = Get-Content sums/SHA256SUMS.txt | Where-Object { $_ -and -not $_.EndsWith("  $file") } }
+          $lines += "$hash  $file"
+          [IO.File]::WriteAllText("$PWD/sums/SHA256SUMS.txt", ($lines -join "`r`n") + "`r`n")
+          gh release upload $env:TAG sums/SHA256SUMS.txt --clobber --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Checksum upload failed.' }
