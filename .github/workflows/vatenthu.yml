@@ -66,8 +66,8 @@ jobs:
           gh release download $env:TAG --pattern SHA256SUMS.txt --dir sums --repo $env:GITHUB_REPOSITORY
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           $file = Split-Path $zip -Leaf
-          $lines = @()
-          if (Test-Path sums/SHA256SUMS.txt) { $lines = Get-Content sums/SHA256SUMS.txt | Where-Object { $_ -and -not $_.EndsWith("  $file") } }
+          $lines = @()  # @() keeps one remaining line an array, so += appends instead of concatenating
+          if (Test-Path sums/SHA256SUMS.txt) { $lines = @(Get-Content sums/SHA256SUMS.txt | Where-Object { $_ -and -not $_.EndsWith("  $file") }) }
           $lines += "$hash  $file"
           [IO.File]::WriteAllText("$PWD/sums/SHA256SUMS.txt", ($lines -join "`r`n") + "`r`n")
           gh release upload $env:TAG sums/SHA256SUMS.txt --clobber --repo $env:GITHUB_REPOSITORY
