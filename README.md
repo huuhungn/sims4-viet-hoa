@@ -28,6 +28,7 @@ restore button; it has to be run again after each game update or repair.
 1. Set the game language to English (the translation replaces the English text).
 2. In the game, enable Game Options > Other > Enable Custom Content and Mods, then quit.
 3. Copy both files from `Mods` into `Documents\Electronic Arts\The Sims 4\Mods`.
+   When updating, delete the older `SimsVietHoa_<date>.package` first: the file name changes with the date.
 4. Optional: copy the folder `TuyChon/SimsVietHoa_SaveText` into the same `Mods` folder and also enable Script Mods
    Allowed. Back up your saves first: the translated descriptions are written into a save when the game saves it, and
    removing the mod does not bring the English back.
@@ -37,7 +38,9 @@ restore button; it has to be run again after each game update or repair.
 Release 2026-12-18 was checked in game on 1.130.87: translated menus, the OFL font (titles, small capitals, body
 text, notifications) and, with the optional patch, Vietnamese weekday names on the clock. Release 2026-12-18.3 adds
 the clearer Vietnamese marks (checked in menus, Create a Sim, Build mode and dialogs) and the SaveText mod (checked on
-a save whose premade descriptions were still English: households and worlds turn Vietnamese after a lot loads). The text package keeps
+a save whose premade descriptions were still English: households and worlds turn Vietnamese after a lot loads).
+Release 2026-12-22 updates the translated text only (checked in game on 1.130.87: university enrolment, relationship
+dynamics, death and ghost screens, plus a sample of the edited lines). The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 ## Verifying downloads
