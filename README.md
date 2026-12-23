@@ -14,7 +14,7 @@ The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to
 | File | What it does |
 | --- | --- |
 | `Mods/SimsVietHoa_<date>.package` | Translated game text (all packs). |
-| `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans). |
+| `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans, Noto Sans CJK). |
 | `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
 | `HUONG-DAN.txt` | Install guide for players (Vietnamese). |
 | `FONT-LICENSES.txt`, `SHA256SUMS.txt` | Font licences and checksums. |
@@ -40,7 +40,9 @@ text, notifications) and, with the optional patch, Vietnamese weekday names on t
 the clearer Vietnamese marks (checked in menus, Create a Sim, Build mode and dialogs) and the SaveText mod (checked on
 a save whose premade descriptions were still English: households and worlds turn Vietnamese after a lot loads).
 Release 2026-12-22 updates the translated text only (checked in game on 1.130.87: university enrolment, relationship
-dynamics, death and ghost screens, plus a sample of the edited lines). The text package keeps
+dynamics, death and ghost screens, plus a sample of the edited lines). Release 2026-12-23 updates the translated text
+and adds the stars, hearts, music notes and the few Korean, Chinese and Japanese characters the text uses, which showed
+as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 ## Verifying downloads
@@ -70,11 +72,12 @@ prints counts.
 ## Font package
 
 `tools/SimsVietHoa_Font/build_ofl_font.py` rebuilds the font package from the game's `UI.package`, Public Sans and
-Noto Sans. It replaces the five Latin text fonts with OFL glyphs, empties the CJK fonts (third-party commercial
-fonts) and keeps EA's icon font and the movie container unchanged so the game can load it. `vi_marks.py` then
-rebuilds the Vietnamese letters from the same OFL glyphs with the mark rules of `build_vi.py`: taller tilde, readable
-stacked marks on capitals and a larger dot below, so the marks stay clear at game text sizes. Details and licences:
-`FONT-LICENSES.txt`.
+Noto Sans. It replaces the five Latin text fonts with OFL glyphs, empties the CJK fonts (third-party commercial fonts)
+and keeps EA's icon font and the movie container unchanged so the game can load it. `vi_marks.py` then rebuilds the
+Vietnamese letters from the same OFL glyphs with the mark rules of `build_vi.py`: taller tilde, readable stacked marks
+on capitals and a larger dot below, so the marks stay clear at game text sizes. `add_symbols.py` last adds the 43
+symbols and Korean, Chinese and Japanese characters the Vietnamese text uses, from Noto Sans CJK; other text in those
+scripts is not drawn while the font package is installed. Details and licences: `FONT-LICENSES.txt`.
 
 ## Source and building
 
@@ -82,13 +85,17 @@ stacked marks on capitals and a larger dot below, so the marks stay clear at gam
   `SafetyTests.exe <new scratch dir> <copy of TS4_x64.exe>` runs the safety checks on a copy, never on the game folder.
 - `tools/SimsVietHoa_Font`: Python 3.12+ with fonttools, numpy and skia-pathops (`uv sync`), then
   `uv run python build_ofl_font.py <UI.package> <PublicSans[wght].ttf> <NotoSans[wdth,wght].ttf> <ofl.package>`, then
-  `uv run python vi_marks.py <ofl.package> SimsVietHoa_Font.package`.
-  The release package was built from game 1.130.87 with the google/fonts variable fonts
-  `PublicSans[wght].ttf` (sha256 d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8) and
-  `NotoSans[wdth,wght].ttf` (sha256 bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d); the build is
+  `uv run python vi_marks.py <ofl.package> <marks.package>`, then
+  `uv run python add_symbols.py <marks.package> <NotoSansCJKsc-VF.ttf> SimsVietHoa_Font.package`.
+  The release package was built from game 1.130.87 with the variable fonts
+  `PublicSans[wght].ttf` (sha256 d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8),
+  `NotoSans[wdth,wght].ttf` (sha256 bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d), both from
+  google/fonts, and `NotoSansCJKsc-VF.ttf` 2.004 from notofonts/noto-cjk
+  (sha256 990c807e79c25662a5a9ecf7f971baeb2bf2eab9a559e5ecf15cdfdb8561d21f); the build is
   deterministic, so the same inputs give the same package bytes: the first step gives sha256
   1494f5a4724a76247ab475821124dc8e96960ba481d43fdee34be2eb4e273623, the second
-  3326f970899ceb8146ab3b26dc6c81d3caef2e53727a20b078a852f1cebf639a (release 2026-12-18.3).
+  3326f970899ceb8146ab3b26dc6c81d3caef2e53727a20b078a852f1cebf639a (release 2026-12-18.3), the third
+  b447e40e7ec3e4411d9c96f90785baa00f6216d1c8b33c8f84a042f158d81dd9 (release 2026-12-23).
 
 The tool source is under the MIT licence (`LICENSE`); the font package follows the SIL OFL 1.1 for its font parts. The Sims 4 is a trademark of Electronic Arts.
 
