@@ -72,13 +72,12 @@ prints counts.
 ## Font package
 
 `tools/SimsVietHoa_Font/build_ofl_font.py` rebuilds the font package from the game's `UI.package`, Public Sans and
-Noto Sans. It replaces the five Latin text fonts with OFL glyphs, empties the CJK fonts (third-party commercial
-fonts) and keeps EA's icon font and the movie container unchanged so the game can load it. `vi_marks.py` then
-rebuilds the Vietnamese letters from the same OFL glyphs with the mark rules of `build_vi.py`: taller tilde, readable
-stacked marks on capitals and a larger dot below, so the marks stay clear at game text sizes. `add_symbols.py` last adds the 43 symbols and
-Korean, Chinese and Japanese characters the Vietnamese text uses, from Noto Sans CJK; other text in those scripts is
-not drawn while the font package is installed. Details and licences:
-`FONT-LICENSES.txt`.
+Noto Sans. It replaces the five Latin text fonts with OFL glyphs, empties the CJK fonts (third-party commercial fonts)
+and keeps EA's icon font and the movie container unchanged so the game can load it. `vi_marks.py` then rebuilds the
+Vietnamese letters from the same OFL glyphs with the mark rules of `build_vi.py`: taller tilde, readable stacked marks
+on capitals and a larger dot below, so the marks stay clear at game text sizes. `add_symbols.py` last adds the 43
+symbols and Korean, Chinese and Japanese characters the Vietnamese text uses, from Noto Sans CJK; other text in those
+scripts is not drawn while the font package is installed. Details and licences: `FONT-LICENSES.txt`.
 
 ## Source and building
 

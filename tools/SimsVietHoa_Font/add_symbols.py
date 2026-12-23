@@ -42,4 +42,6 @@ def main(src, cjk, out):
     G.write_package(G.build_gfx(head, new), out)
 
 
-if __name__ == '__main__': main(*sys.argv[1:4])
+if __name__ == '__main__':
+    if len(sys.argv) != 4: sys.exit(__doc__)
+    main(*sys.argv[1:])
