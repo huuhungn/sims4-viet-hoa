@@ -32,8 +32,9 @@ class Zone:
 zone.Zone = Zone
 for name, module in [('services', services), ('sims4', sims4), ('sims4.commands', commands), ('sims4.log', log), ('zone', zone)]:
     sys.modules[name] = module
+syntax = {'feature_version': (3, 7)} if sys.version_info >= (3, 8) else {}  # 3.7 itself has no such argument
 for source in (Path(__file__).parent / 'src').rglob('*.py'):  # the game runs Python 3.7
-    ast.parse(source.read_text(encoding='utf-8'), str(source), feature_version=(3, 7))
+    ast.parse(source.read_text(encoding='utf-8'), str(source), **syntax)
 mod = importlib.import_module('vi_savetext')
 assert mod._key('') == 0xcbf29ce484222325 and mod._key('a') == 0xaf63dc4c8601ec8c  # FNV-1a 64 reference values
 key = 'The Example family moved to Willow Creek.'
