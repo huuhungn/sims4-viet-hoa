@@ -9,7 +9,7 @@ The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to
 
 | File | What it does |
 | --- | --- |
-| `Mods/SimsVietHoa_<date>.package` | Translated game text (all packs). |
+| `Mods/SimsVietHoa.package` | Translated game text (all packs). Up to v2026.12.23.2 the name held the release date. |
 | `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans, Noto Sans CJK). |
 | `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
 | `HUONG-DAN.txt` | Install guide for players (Vietnamese). |

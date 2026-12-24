@@ -34,7 +34,7 @@ body:
     id: release
     attributes:
       label: Bản Việt hoá đang dùng
-      description: Tên file zip bạn đã tải. Nếu không còn, ghi tên file SimsVietHoa_<ngày>.package trong thư mục Mods.
+      description: Tên file zip bạn đã tải. Nếu không còn, ghi ngày bạn tải.
       placeholder: "Ví dụ: SimsVietHoa-20261223-2.zip"
     validations:
       required: true

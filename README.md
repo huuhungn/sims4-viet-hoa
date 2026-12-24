@@ -44,7 +44,7 @@ cùng loại file mod nhưng **chưa được kiểm tra**. Nếu bạn chơi tr
    - Mac: mở Finder, vào `Documents/Electronic Arts/The Sims 4/Mods`.
 5. **Chép cả hai file** trong thư mục `Mods` của gói tải về vào đó. Nếu đang có bản Việt hoá hoặc phông tiếng Việt khác, hãy
    xoá chúng khỏi thư mục Mods của game trước.
-   - `SimsVietHoa_<ngày>.package`: toàn bộ chữ đã dịch.
+   - `SimsVietHoa.package`: toàn bộ chữ đã dịch.
    - `SimsVietHoa_Font.package`: phông chữ tiếng Việt. Thiếu file này, chữ có dấu sẽ hiện thành ô vuông.
 6. **Mở game.** Chữ trong game hiện tiếng Việt.
 
@@ -53,9 +53,9 @@ Hướng dẫn này cũng có trong file `HUONG-DAN.txt` của gói tải về.
 ## Cập nhật lên bản mới
 
 1. Thoát game.
-2. Xoá mọi file `SimsVietHoa_<ngày>.package` cũ trong thư mục Mods. Tên file đổi theo ngày, nên nếu không xoá thì hai bản
-   dịch sẽ nằm cạnh nhau.
-3. Chép hai file mới vào, chọn ghi đè nếu máy hỏi.
+2. Chép hai file mới vào thư mục Mods, chọn ghi đè nếu máy hỏi. Tên file luôn giữ nguyên.
+3. Nếu bạn từng cài bản 23/12/2026 trở về trước: xoá file `SimsVietHoa_<ngày>.package` cũ (tên có ngày) trong thư mục Mods. Chỉ
+   phải làm một lần này, nếu không thì hai bản dịch sẽ nằm cạnh nhau.
 
 **Khi game cập nhật:** game tự tắt mod sau mỗi lần cập nhật. Hãy bật lại như bước 2 phần Cài đặt (thêm *Script Mods Allowed* nếu dùng SaveText)
 **trước khi lưu game**, vì lưu lúc mod đang tắt có thể làm mất đồ tùy chỉnh khác trong save
@@ -83,7 +83,7 @@ sau mỗi lần game cập nhật hoặc Repair. Không dùng công cụ này th
 
 ## Gỡ bỏ
 
-Thoát game, xoá `SimsVietHoa_<ngày>.package`, `SimsVietHoa_Font.package` và thư mục `SimsVietHoa_SaveText` (nếu có) khỏi thư
+Thoát game, xoá `SimsVietHoa.package` (bản cũ có thêm ngày trong tên), `SimsVietHoa_Font.package` và thư mục `SimsVietHoa_SaveText` (nếu có) khỏi thư
 mục Mods. Nếu đã vá tên thứ, mở `VaTenThu.exe`, chọn đúng bản cài game rồi bấm *Khôi phục exe gốc* (nếu đã tạo bản sao
 đã vá thì bấm *Gỡ bản sao*).
 
@@ -101,7 +101,8 @@ các bản đó.
 **Chữ có dấu hiện thành ô vuông.** Thiếu `SimsVietHoa_Font.package`, hoặc một phông khác trong thư mục Mods đang đè lên. Chép lại file
 phông và xoá phông tiếng Việt khác.
 
-**Lúc hiện câu cũ, lúc hiện câu mới sau khi cập nhật.** Trong thư mục Mods còn file `SimsVietHoa_<ngày>.package` cũ. Chỉ giữ file mới nhất.
+**Lúc hiện câu cũ, lúc hiện câu mới sau khi cập nhật.** Trong thư mục Mods còn file cũ có ngày trong tên, dạng `SimsVietHoa_<ngày>.package`. Xoá
+file đó, chỉ giữ `SimsVietHoa.package`.
 
 **Một vài câu vẫn là tiếng Anh.** Thường là chữ mới của bản cập nhật game, mô tả nằm sẵn trong save (xem [SaveText](#mô-tả-có-sẵn-trong-save-cũ-savetext)), hoặc chữ
 của mod khác. Nếu không phải các trường hợp này, hãy [báo lại](#báo-câu-dịch-sai).
@@ -114,7 +115,8 @@ của mod khác. Nếu không phải các trường hợp này, hãy [báo lại
 **Windows cảnh báo khi mở `VaTenThu.exe`.** Công cụ không mua chứng thư ký số nên Windows có thể báo "Unknown publisher". Hãy
 [kiểm tra nguồn gốc file](#kiểm-tra-file-tải-về-verifying-downloads) trước. Nếu file đúng mà Windows vẫn chặn, bấm *More info* rồi *Run anyway*.
 
-**Mất file `TS4_x64.exe` sau khi vá tên thứ.** Có thể phần mềm diệt virus đã cách ly file. Hãy dùng *Repair* trong launcher để lấy lại file game.
+**Mất file `TS4_x64.exe` sau khi vá tên thứ.** Có thể phần mềm diệt virus đã cách ly file. Mở lại `VaTenThu.exe` rồi bấm *Khôi phục exe gốc* (nếu đã
+tạo bản sao lưu), hoặc dùng *Repair* trong launcher để lấy lại file game.
 
 ## Báo câu dịch sai
 
