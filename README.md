@@ -4,7 +4,7 @@ Bản dịch tiếng Việt miễn phí cho The Sims 4, do người hâm mộ l�
 đủ dấu tiếng Việt.
 
 **[Tải bản mới nhất](https://github.com/huuhungn/sims4-viet-hoa/releases/latest)**: chọn file `SimsVietHoa-<ngày>.zip` ở mục
-Assets. Mỗi bản phát hành ghi rõ đã kiểm trên phiên bản game nào.
+Assets. Mỗi bản phát hành ghi rõ đã kiểm tra trên phiên bản game nào.
 
 *A free, fan-made Vietnamese translation of The Sims 4. Build and source notes in English: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).*
 
@@ -14,27 +14,29 @@ Assets. Mỗi bản phát hành ghi rõ đã kiểm trên phiên bản game nào
 - [Gỡ bỏ](#gỡ-bỏ)
 - [Lỗi thường gặp](#lỗi-thường-gặp)
 - [Báo câu dịch sai](#báo-câu-dịch-sai)
-- [Kiểm file tải về](#kiểm-file-tải-về-verifying-downloads)
+- [Kiểm tra file tải về](#kiểm-tra-file-tải-về-verifying-downloads)
 - [Ghi công và giấy phép](#ghi-công-và-giấy-phép)
 
 ## Cài đặt
 
-Cách cài trên Windows và Mac giống nhau, chỉ khác chỗ mở thư mục. Bản dịch được kiểm trong game trên Windows; bản Mac dùng
-cùng loại file mod nhưng **chưa được kiểm**. Nếu bạn chơi trên Mac, hãy [báo kết quả](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) giúp.
+Cách cài trên Windows và Mac giống nhau, chỉ khác chỗ mở thư mục. Bản dịch được kiểm tra trong game trên Windows; bản Mac dùng
+cùng loại file mod nhưng **chưa được kiểm tra**. Nếu bạn chơi trên Mac, hãy [báo kết quả](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) giúp.
 
-1. **Để ngôn ngữ game là English.** Bản dịch thay chữ tiếng Anh, nên game đang để ngôn ngữ khác sẽ không đổi gì.
+1. **Để ngôn ngữ game là English** (đổi trong launcher bạn dùng để mở game). Bản dịch thay chữ tiếng Anh, nên game đang để
+   ngôn ngữ khác sẽ không đổi gì.
 2. **Bật mod.** Mở game, vào *Game Options > Other*, tích *Enable Custom Content and Mods*, bấm *Apply Changes* rồi thoát game.
 3. **Giải nén** file zip vừa tải. Đừng chép thẳng file zip vào thư mục Mods.
 4. **Mở thư mục Mods của game:**
    - Windows: `Documents\Electronic Arts\The Sims 4\Mods`. Nếu máy dùng OneDrive, thư mục Documents có thể nằm trong
      `OneDrive\Documents`.
    - Mac: mở Finder, vào `Documents/Electronic Arts/The Sims 4/Mods`.
-5. **Chép cả hai file** trong thư mục `Mods` của gói tải về vào đó:
+5. **Chép cả hai file** trong thư mục `Mods` của gói tải về vào đó. Nếu đang có bản Việt hoá hoặc phông tiếng Việt khác, hãy
+   xoá chúng khỏi thư mục Mods của game trước.
    - `SimsVietHoa_<ngày>.package`: toàn bộ chữ đã dịch.
    - `SimsVietHoa_Font.package`: phông chữ tiếng Việt. Thiếu file này, chữ có dấu sẽ hiện thành ô vuông.
 6. **Mở game.** Chữ trong game hiện tiếng Việt.
 
-Nếu trước đó bạn dùng bản Việt hoá hoặc phông tiếng Việt khác, hãy xoá chúng khỏi thư mục Mods trước khi chép.
+Hướng dẫn này cũng có trong file `HUONG-DAN.txt` của gói tải về.
 
 ## Cập nhật lên bản mới
 
@@ -43,7 +45,8 @@ Nếu trước đó bạn dùng bản Việt hoá hoặc phông tiếng Việt k
    dịch sẽ nằm cạnh nhau.
 3. Chép hai file mới vào, chọn ghi đè nếu máy hỏi.
 
-**Khi game cập nhật:** game tự tắt mod sau mỗi lần cập nhật, bạn chỉ cần bật lại như bước 2 phần Cài đặt
+**Khi game cập nhật:** game tự tắt mod sau mỗi lần cập nhật. Hãy bật lại như bước 2 phần Cài đặt (thêm *Script Mods Allowed* nếu dùng SaveText)
+**trước khi lưu game**, vì lưu lúc mod đang tắt có thể làm mất đồ tùy chỉnh khác trong save
 ([giải thích của EA](https://help.ea.com/en/help/the-sims/the-sims-4/mods-and-the-sims-4-game-updates/)). Bản dịch vẫn dùng được; chữ mới của bản
 cập nhật hiện tiếng Anh cho tới bản Việt hoá sau.
 
@@ -58,7 +61,7 @@ chúng. Mod SaveText đổi các mô tả đó sang tiếng Việt. Mô tả b�
    vào save, và gỡ mod không trả lại tiếng Anh.
 2. Chép cả thư mục `TuyChon/SimsVietHoa_SaveText` của gói tải về vào thư mục Mods.
 3. Trong *Game Options > Other*, tích thêm *Script Mods Allowed* rồi khởi động lại game.
-4. Vào chơi một lô đất. Muốn chạy lại, mở bảng lệnh và gõ `vi.savetext`.
+4. Vào chơi một lô đất. Muốn chạy lại, bấm Ctrl+Shift+C (Mac: Cmd+Shift+C), gõ `vi.savetext` rồi Enter.
 
 ### Tên thứ trong lịch và đồng hồ (VaTenThu, chỉ Windows)
 
@@ -69,15 +72,16 @@ sau mỗi lần game cập nhật hoặc Repair. Không dùng công cụ này th
 ## Gỡ bỏ
 
 Thoát game, xoá `SimsVietHoa_<ngày>.package`, `SimsVietHoa_Font.package` và thư mục `SimsVietHoa_SaveText` (nếu có) khỏi thư
-mục Mods. Nếu đã vá tên thứ, mở `VaTenThu.exe` và bấm *Khôi phục exe gốc*.
+mục Mods. Nếu đã vá tên thứ, mở `VaTenThu.exe`, chọn đúng bản cài game rồi bấm *Khôi phục exe gốc* (nếu đã tạo bản sao
+đã vá thì bấm *Gỡ bản sao*).
 
 ## Lỗi thường gặp
 
-**Game vẫn toàn tiếng Anh.** Kiểm lần lượt:
+**Game vẫn toàn tiếng Anh.** Kiểm tra lần lượt:
 
 - *Enable Custom Content and Mods* đã bật chưa? Game tắt mục này sau mỗi lần cập nhật.
 - Sau khi bật, bạn đã thoát hẳn và mở lại game chưa?
-- File `.package` đã giải nén và nằm đúng thư mục Mods mà game đang dùng chưa? Trên Windows có OneDrive, hãy kiểm cả hai thư mục Documents.
+- File `.package` đã giải nén và nằm đúng thư mục Mods mà game đang dùng chưa? Trên Windows có OneDrive, hãy kiểm tra cả hai thư mục Documents.
 
 **Game hiện ngôn ngữ khác, không phải tiếng Anh hay tiếng Việt.** Đổi ngôn ngữ game về English trong launcher. Một số bản game bị khoá theo vùng và không có tiếng Anh; bản dịch này không dùng được với
 các bản đó.
@@ -93,31 +97,32 @@ của mod khác. Nếu không phải các trường hợp này, hãy [báo lại
 **Tên Sim bằng chữ Trung, Nhật, Hàn không hiện.** Gói phông chỉ có vài chữ Trung, Nhật, Hàn mà bản dịch dùng. Đây là giới hạn
 đã biết.
 
-**SaveText không chạy.** Kiểm *Script Mods Allowed* đã bật, và file `.ts4script` nằm trong `Mods/SimsVietHoa_SaveText`, không sâu hơn một thư mục.
+**SaveText không chạy.** Kiểm tra *Script Mods Allowed* đã bật, và file `.ts4script` nằm trong `Mods/SimsVietHoa_SaveText`, không sâu hơn một thư mục.
 
 **Windows cảnh báo khi mở `VaTenThu.exe`.** Công cụ không mua chứng thư ký số nên Windows có thể báo "Unknown publisher". Hãy
-[kiểm nguồn gốc file](#kiểm-file-tải-về-verifying-downloads) trước khi chạy.
+[kiểm tra nguồn gốc file](#kiểm-tra-file-tải-về-verifying-downloads) trước khi chạy.
 
 ## Báo câu dịch sai
 
 [Mở phiếu báo lỗi](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) (cần tài khoản GitHub) và chọn loại phiếu. Ảnh chụp màn hình cùng
 câu tiếng Việt bạn thấy là đủ để tìm ra câu đó; có thêm câu tiếng Anh gốc thì sửa nhanh hơn.
 
-## Kiểm file tải về (verifying downloads)
+## Kiểm tra file tải về (verifying downloads)
 
 Chỉ tải từ [trang phát hành của repo này](https://github.com/huuhungn/sims4-viet-hoa/releases). Gói chính chỉ có file mod và file chữ, không có chương trình nào để chạy.
 
-Mỗi bản phát hành có file `SHA256SUMS.txt` ghi mã SHA-256 của các file zip. Tính mã của file bạn tải rồi so với mã trong đó:
+Mỗi bản phát hành có file `SHA256SUMS.txt` ghi mã SHA-256 của các file zip. Tính mã của file bạn tải rồi so với mã trong đó, không phân biệt chữ hoa,
+chữ thường. Ví dụ với file `SimsVietHoa-20261223-2.zip` nằm trong thư mục Downloads:
 
-- Windows (PowerShell): `Get-FileHash SimsVietHoa-<ngày>.zip`
-- Mac (Terminal): `shasum -a 256 SimsVietHoa-<ngày>.zip`
+- Windows (PowerShell): `Get-FileHash ~\Downloads\SimsVietHoa-20261223-2.zip`
+- Mac (Terminal): `shasum -a 256 ~/Downloads/SimsVietHoa-20261223-2.zip`
 
-`VaTenThu` được GitHub build từ mã nguồn trong repo này và có chứng thực nguồn gốc. Nếu có GitHub CLI, kiểm bằng
+`VaTenThu` được GitHub build từ mã nguồn trong repo này và có chứng thực nguồn gốc. Nếu có GitHub CLI, kiểm tra bằng
 `gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
 
 ## Ghi công và giấy phép
 
-- Bản dịch được làm và kiểm bằng [sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
+- Bản dịch được làm và kiểm tra bằng [sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
 - Phông chữ dựng từ [Public Sans](https://github.com/uswds/public-sans), [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) và
   [Noto Sans CJK](https://github.com/notofonts/noto-cjk), giấy phép SIL OFL 1.1. Chi tiết, gồm cả phần giữ nguyên của EA: [FONT-LICENSES.txt](tools/SimsVietHoa_Font/FONT-LICENSES.txt).
 - Mã nguồn các công cụ theo [giấy phép MIT](LICENSE).

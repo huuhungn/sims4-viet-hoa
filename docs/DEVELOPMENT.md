@@ -3,6 +3,22 @@
 For maintainers and anyone who wants to check or rebuild the files. Players: see the [README](../README.md) (Vietnamese).
 The translation is built and checked with [sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
 
+## What is in a release
+
+The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to run.
+
+| File | What it does |
+| --- | --- |
+| `Mods/SimsVietHoa_<date>.package` | Translated game text (all packs). |
+| `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans, Noto Sans CJK). |
+| `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
+| `HUONG-DAN.txt` | Install guide for players (Vietnamese). |
+| `FONT-LICENSES.txt`, `SHA256SUMS.txt` | Font licences and checksums. |
+
+Optional, separate download: `VaTenThu-<date>.zip`. Weekday names (Monday, "Thur." on the clock) are stored in
+`TS4_x64.exe`, which no mod can reach. `VaTenThu.exe` patches the player's own copy in place, with a backup and a
+restore button; it has to be run again after each game update or repair.
+
 ## Game versions
 
 Release 2026-12-18 was checked in game on 1.130.87: translated menus, the OFL font (titles, small capitals, body
@@ -12,7 +28,8 @@ a save whose premade descriptions were still English: households and worlds turn
 Release 2026-12-22 updates the translated text only (checked in game on 1.130.87: university enrolment, relationship
 dynamics, death and ghost screens, plus a sample of the edited lines). Release 2026-12-23 updates the translated text
 and adds the stars, hearts, music notes and the few Korean, Chinese and Japanese characters the text uses, which showed
-as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). The text package keeps
+as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). Release 2026-12-23.2 changes 181 strings (all shown in a test dialog on
+1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 ## Verifying downloads
@@ -24,7 +41,7 @@ No file in the releases is Authenticode-signed (there is no paid certificate), s
   attests its build provenance. Check the zip or the exe with
   `gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
 - Every release lists SHA-256 checksums in `SHA256SUMS.txt`, and each zip carries its own copy.
-- The main zip holds no program at all, only `.package` mod files and text.
+- The main zip holds no program at all, only mod files (`.package` and the optional `.ts4script`) and text.
 
 ## SaveText mod (optional)
 
