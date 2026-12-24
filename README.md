@@ -4,7 +4,10 @@ Bản dịch tiếng Việt miễn phí cho The Sims 4, do người hâm mộ l�
 đủ dấu tiếng Việt.
 
 **[Tải bản mới nhất](https://github.com/huuhungn/sims4-viet-hoa/releases/latest)**: chọn file `SimsVietHoa-<ngày>.zip` ở mục
-Assets. Mỗi bản phát hành ghi rõ đã kiểm tra trên phiên bản game nào.
+Assets.
+
+**Bản mới nhất** đã kiểm tra với game **1.130.87** trên Windows, dịch bản gốc và mọi gói mở rộng (khoảng 167.000 dòng chữ). Game mới hơn vẫn
+dùng được, chữ mới thêm hiện tiếng Anh.
 
 *A free, fan-made Vietnamese translation of The Sims 4. Build and source notes in English: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).*
 
@@ -109,7 +112,9 @@ của mod khác. Nếu không phải các trường hợp này, hãy [báo lại
 **SaveText không chạy.** Kiểm tra *Script Mods Allowed* đã bật, và file `.ts4script` nằm trong `Mods/SimsVietHoa_SaveText`, không sâu hơn một thư mục.
 
 **Windows cảnh báo khi mở `VaTenThu.exe`.** Công cụ không mua chứng thư ký số nên Windows có thể báo "Unknown publisher". Hãy
-[kiểm tra nguồn gốc file](#kiểm-tra-file-tải-về-verifying-downloads) trước khi chạy.
+[kiểm tra nguồn gốc file](#kiểm-tra-file-tải-về-verifying-downloads) trước. Nếu file đúng mà Windows vẫn chặn, bấm *More info* rồi *Run anyway*.
+
+**Mất file `TS4_x64.exe` sau khi vá tên thứ.** Có thể phần mềm diệt virus đã cách ly file. Hãy dùng *Repair* trong launcher để lấy lại file game.
 
 ## Báo câu dịch sai
 
