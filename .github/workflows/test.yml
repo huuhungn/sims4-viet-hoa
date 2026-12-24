@@ -1,4 +1,4 @@
-# Runs the SaveText and VaTenThu self-tests on every push and pull request.
+# Runs the SaveText, font and VaTenThu self-tests on every push and pull request.
 name: Test
 
 on:
@@ -19,6 +19,19 @@ jobs:
           python-version: '3.12'
       - name: SaveText self-test
         run: python -I tools/SimsVietHoa_SaveText/test_savetext.py
+
+  font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Font builder self-test with the locked dependencies
+        working-directory: tools/SimsVietHoa_Font
+        run: |
+          python -m pip install --quiet uv==0.14.0
+          uv run --frozen --python 3.12 python build_ofl_font.py --selftest
 
   vatenthu:
     runs-on: windows-latest
