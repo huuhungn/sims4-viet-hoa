@@ -51,7 +51,8 @@ No file in the releases is Authenticode-signed (there is no paid certificate), s
 
 A save copies each premade household, lot and world description as plain text when the game creates it, so no
 `.package` can change those texts in an existing save. `tools/SimsVietHoa_SaveText` is a small script mod that, after a
-lot loads, replaces each description that exactly matches a known English original with its Vietnamese translation;
+lot loads, replaces each description that exactly matches a known English original, or the Vietnamese text an earlier
+release of the mod wrote, with the current Vietnamese translation;
 differences in spacing and line breaks are ignored. It matches by a 64-bit FNV-1a hash of the normalised English text, so the mod carries no
 English game text; descriptions the player wrote are left alone. Cheat console command `vi.savetext` runs it again and
 prints counts.

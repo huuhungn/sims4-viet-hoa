@@ -2,7 +2,8 @@
 
 A save copies premade household, lot and world descriptions as plain text when the game creates it, so the
 translation package cannot reach them. After each zone load this replaces every text that exactly matches a known
-English original (whitespace ignored, matched by hash) with its Vietnamese translation, in the live households and in the save data
+English original, or the Vietnamese text of an earlier release (whitespace ignored, matched by hash), with its
+current Vietnamese translation, in the live households and in the save data
 the game writes next. Custom text is preserved only when it differs after whitespace normalization.
 Removing the mod does not undo saved translations. Restart the game after updating; hot reload is unsupported.
 Cheat console: vi.savetext -> runs it now and prints counts for each storage layer.

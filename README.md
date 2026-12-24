@@ -56,6 +56,8 @@ Hướng dẫn này cũng có trong file `HUONG-DAN.txt` của gói tải về.
 2. Chép hai file mới vào thư mục Mods, chọn ghi đè nếu máy hỏi. Tên file luôn giữ nguyên.
 3. Nếu bạn từng cài bản 23/12/2026 trở về trước: xoá file `SimsVietHoa_<ngày>.package` cũ (tên có ngày) trong thư mục Mods. Chỉ
    phải làm một lần này, nếu không thì hai bản dịch sẽ nằm cạnh nhau.
+4. Nếu đang dùng mod SaveText: chép đè cả file `SimsVietHoa_SaveText.ts4script` mới trong thư mục `TuyChon`. File cũ không biết
+   câu dịch mới.
 
 **Khi game cập nhật:** game tự tắt mod sau mỗi lần cập nhật. Hãy bật lại như bước 2 phần Cài đặt (thêm *Script Mods Allowed* nếu dùng SaveText)
 **trước khi lưu game**, vì lưu lúc mod đang tắt có thể làm mất đồ tùy chỉnh khác trong save
@@ -115,8 +117,8 @@ của mod khác. Nếu không phải các trường hợp này, hãy [báo lại
 **Windows cảnh báo khi mở `VaTenThu.exe`.** Công cụ không mua chứng thư ký số nên Windows có thể báo "Unknown publisher". Hãy
 [kiểm tra nguồn gốc file](#kiểm-tra-file-tải-về-verifying-downloads) trước. Nếu file đúng mà Windows vẫn chặn, bấm *More info* rồi *Run anyway*.
 
-**Mất file `TS4_x64.exe` sau khi vá tên thứ.** Có thể phần mềm diệt virus đã cách ly file. Mở lại `VaTenThu.exe` rồi bấm *Khôi phục exe gốc* (nếu đã
-tạo bản sao lưu), hoặc dùng *Repair* trong launcher để lấy lại file game.
+**Mất file `TS4_x64.exe` sau khi vá tên thứ.** Có thể phần mềm diệt virus đã cách ly file. Tải `VaTenThu.exe` bản mới nhất, mở lên rồi bấm
+*Khôi phục exe gốc* (nếu đã tạo bản sao lưu). Nếu game đã cập nhật sau khi vá, hãy dùng *Repair* trong launcher.
 
 ## Báo câu dịch sai
 
