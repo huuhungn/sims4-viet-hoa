@@ -1,0 +1,42 @@
+name: Cài đặt không được hoặc game lỗi
+description: Game vẫn tiếng Anh, chữ thành ô vuông, SaveText hoặc VaTenThu không chạy.
+title: "[Cài đặt] "
+body:
+  - type: markdown
+    attributes:
+      value: Hãy xem mục [Lỗi thường gặp](https://github.com/huuhungn/sims4-viet-hoa#l%E1%BB%97i-th%C6%B0%E1%BB%9Dng-g%E1%BA%B7p) trước, phần lớn trường hợp có cách sửa ở đó.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Máy bạn dùng
+      options:
+        - Windows
+        - Mac
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra?
+      description: Bạn đã làm gì, và game hiện ra sao?
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Bản Việt hoá đang dùng
+      description: Xem ngày trong tên file SimsVietHoa_<ngày>.package ở thư mục Mods.
+      placeholder: "Ví dụ: 20261223"
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Phiên bản game
+      description: Xem trong file GameVersion.txt ở thư mục Electronic Arts/The Sims 4.
+      placeholder: "Ví dụ: 1.130.87.1020"
+  - type: textarea
+    id: mods
+    attributes:
+      label: Trong thư mục Mods có những gì?
+      description: Ảnh chụp thư mục Mods là đủ. Hãy che thông tin cá nhân nếu có.

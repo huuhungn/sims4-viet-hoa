@@ -1,104 +1,125 @@
-# The Sims 4 Vietnamese translation
+# Việt hoá The Sims 4
 
-A free, fan-made Vietnamese translation of The Sims 4, built and checked with
-[sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
-Not affiliated with or endorsed by Electronic Arts.
+Bản dịch tiếng Việt miễn phí cho The Sims 4, do người hâm mộ làm. Dịch chữ của bản gốc và các gói mở rộng, kèm phông chữ
+đủ dấu tiếng Việt.
 
-Download the latest zip from [Releases](../../releases). Each release states the game
-version it was tested on and the SHA-256 of every file.
+**[Tải bản mới nhất](https://github.com/huuhungn/sims4-viet-hoa/releases/latest)**: chọn file `SimsVietHoa-<ngày>.zip` ở mục
+Assets. Mỗi bản phát hành ghi rõ đã kiểm trên phiên bản game nào.
 
-## What is in a release
+*A free, fan-made Vietnamese translation of The Sims 4. Build and source notes in English: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).*
 
-The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to run.
+- [Cài đặt](#cài-đặt)
+- [Cập nhật lên bản mới](#cập-nhật-lên-bản-mới)
+- [Phần tùy chọn](#phần-tùy-chọn)
+- [Gỡ bỏ](#gỡ-bỏ)
+- [Lỗi thường gặp](#lỗi-thường-gặp)
+- [Báo câu dịch sai](#báo-câu-dịch-sai)
+- [Kiểm file tải về](#kiểm-file-tải-về-verifying-downloads)
+- [Ghi công và giấy phép](#ghi-công-và-giấy-phép)
 
-| File | What it does |
-| --- | --- |
-| `Mods/SimsVietHoa_<date>.package` | Translated game text (all packs). |
-| `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans, Noto Sans CJK). |
-| `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
-| `HUONG-DAN.txt` | Install guide for players (Vietnamese). |
-| `FONT-LICENSES.txt`, `SHA256SUMS.txt` | Font licences and checksums. |
+## Cài đặt
 
-Optional, separate download: `VaTenThu-<date>.zip`. Weekday names (Monday, "Thur." on the clock) are stored in
-`TS4_x64.exe`, which no mod can reach. `VaTenThu.exe` patches the player's own copy in place, with a backup and a
-restore button; it has to be run again after each game update or repair.
+Cách cài trên Windows và Mac giống nhau, chỉ khác chỗ mở thư mục. Bản dịch được kiểm trong game trên Windows; bản Mac dùng
+cùng loại file mod nhưng **chưa được kiểm**. Nếu bạn chơi trên Mac, hãy [báo kết quả](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) giúp.
 
-## Install in short
+1. **Để ngôn ngữ game là English.** Bản dịch thay chữ tiếng Anh, nên game đang để ngôn ngữ khác sẽ không đổi gì.
+2. **Bật mod.** Mở game, vào *Game Options > Other*, tích *Enable Custom Content and Mods*, bấm *Apply Changes* rồi thoát game.
+3. **Giải nén** file zip vừa tải. Đừng chép thẳng file zip vào thư mục Mods.
+4. **Mở thư mục Mods của game:**
+   - Windows: `Documents\Electronic Arts\The Sims 4\Mods`. Nếu máy dùng OneDrive, thư mục Documents có thể nằm trong
+     `OneDrive\Documents`.
+   - Mac: mở Finder, vào `Documents/Electronic Arts/The Sims 4/Mods`.
+5. **Chép cả hai file** trong thư mục `Mods` của gói tải về vào đó:
+   - `SimsVietHoa_<ngày>.package`: toàn bộ chữ đã dịch.
+   - `SimsVietHoa_Font.package`: phông chữ tiếng Việt. Thiếu file này, chữ có dấu sẽ hiện thành ô vuông.
+6. **Mở game.** Chữ trong game hiện tiếng Việt.
 
-1. Set the game language to English (the translation replaces the English text).
-2. In the game, enable Game Options > Other > Enable Custom Content and Mods, then quit.
-3. Copy both files from `Mods` into `Documents\Electronic Arts\The Sims 4\Mods`.
-   When updating, delete the older `SimsVietHoa_<date>.package` first: the file name changes with the date.
-4. Optional: copy the folder `TuyChon/SimsVietHoa_SaveText` into the same `Mods` folder and also enable Script Mods
-   Allowed. Back up your saves first: the translated descriptions are written into a save when the game saves it, and
-   removing the mod does not bring the English back.
+Nếu trước đó bạn dùng bản Việt hoá hoặc phông tiếng Việt khác, hãy xoá chúng khỏi thư mục Mods trước khi chép.
 
-## Game versions
+## Cập nhật lên bản mới
 
-Release 2026-12-18 was checked in game on 1.130.87: translated menus, the OFL font (titles, small capitals, body
-text, notifications) and, with the optional patch, Vietnamese weekday names on the clock. Release 2026-12-18.3 adds
-the clearer Vietnamese marks (checked in menus, Create a Sim, Build mode and dialogs) and the SaveText mod (checked on
-a save whose premade descriptions were still English: households and worlds turn Vietnamese after a lot loads).
-Release 2026-12-22 updates the translated text only (checked in game on 1.130.87: university enrolment, relationship
-dynamics, death and ghost screens, plus a sample of the edited lines). Release 2026-12-23 updates the translated text
-and adds the stars, hearts, music notes and the few Korean, Chinese and Japanese characters the text uses, which showed
-as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). The text package keeps
-working after game updates; strings added by newer patches stay in English until the next release.
+1. Thoát game.
+2. Xoá mọi file `SimsVietHoa_<ngày>.package` cũ trong thư mục Mods. Tên file đổi theo ngày, nên nếu không xoá thì hai bản
+   dịch sẽ nằm cạnh nhau.
+3. Chép hai file mới vào, chọn ghi đè nếu máy hỏi.
 
-## Verifying downloads
+**Khi game cập nhật:** game tự tắt mod sau mỗi lần cập nhật, bạn chỉ cần bật lại như bước 2 phần Cài đặt
+([giải thích của EA](https://help.ea.com/en/help/the-sims/the-sims-4/mods-and-the-sims-4-game-updates/)). Bản dịch vẫn dùng được; chữ mới của bản
+cập nhật hiện tiếng Anh cho tới bản Việt hoá sau.
 
-No file in the releases is Authenticode-signed (there is no paid certificate), so Windows can show
-"Unknown publisher" or SmartScreen for `VaTenThu.exe`. Its origin can be checked instead:
+## Phần tùy chọn
 
-- `VaTenThu-<date>.zip` is built by the `Build VaTenThu` workflow on a GitHub runner from `tools/VaTenThu`, and GitHub
-  attests its build provenance. Check the zip or the exe with
-  `gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
-- Every release lists SHA-256 checksums in `SHA256SUMS.txt`, and each zip carries its own copy.
-- The main zip holds no program at all, only `.package` mod files and text.
+### Mô tả có sẵn trong save cũ (SaveText)
 
-## SaveText mod (optional)
+Khi tạo save, game chép mô tả có sẵn của hộ gia đình, lô đất và thế giới vào save bằng tiếng Anh, nên file dịch không đổi được
+chúng. Mod SaveText đổi các mô tả đó sang tiếng Việt. Mô tả bạn tự viết được giữ nguyên.
 
-A save copies each premade household, lot and world description as plain text when the game creates it, so no
-`.package` can change those texts in an existing save. `tools/SimsVietHoa_SaveText` is a small script mod that, after a
-lot loads, replaces each description that exactly matches a known English original with its Vietnamese translation;
-differences in spacing and line breaks are ignored. It matches by a 64-bit FNV-1a hash of the normalised English text, so the mod carries no
-English game text; descriptions the player wrote are left alone. Cheat console command `vi.savetext` runs it again and
-prints counts.
+1. **Sao lưu save trước:** chép thư mục `Electronic Arts/The Sims 4/saves` ra chỗ khác. Khi bạn lưu game, bản dịch được ghi
+   vào save, và gỡ mod không trả lại tiếng Anh.
+2. Chép cả thư mục `TuyChon/SimsVietHoa_SaveText` của gói tải về vào thư mục Mods.
+3. Trong *Game Options > Other*, tích thêm *Script Mods Allowed* rồi khởi động lại game.
+4. Vào chơi một lô đất. Muốn chạy lại, mở bảng lệnh và gõ `vi.savetext`.
 
-- Test: `python test_savetext.py` (Python 3.7 or newer, fakes only the game's runtime).
-- Build: `build.ps1 -Python37 <path to python.exe 3.7>` compiles the source with Python 3.7, the game's version, and
-  writes `build/SimsVietHoa_SaveText.ts4script`.
+### Tên thứ trong lịch và đồng hồ (VaTenThu, chỉ Windows)
 
-## Font package
+Tên thứ (Monday, Thur.) nằm trong file chạy của game nên mod không đổi được. Công cụ `VaTenThu-<ngày>.zip` ở cùng trang tải
+sẽ vá file `TS4_x64.exe` trên máy bạn, có sao lưu và nút khôi phục. Hướng dẫn nằm trong file `HUONG-DAN.txt` của gói đó. Bạn cần vá lại
+sau mỗi lần game cập nhật hoặc Repair. Không dùng công cụ này thì game vẫn chạy bình thường.
 
-`tools/SimsVietHoa_Font/build_ofl_font.py` rebuilds the font package from the game's `UI.package`, Public Sans and
-Noto Sans. It replaces the five Latin text fonts with OFL glyphs, empties the CJK fonts (third-party commercial fonts)
-and keeps EA's icon font and the movie container unchanged so the game can load it. `vi_marks.py` then rebuilds the
-Vietnamese letters from the same OFL glyphs with the mark rules of `build_vi.py`: taller tilde, readable stacked marks
-on capitals and a larger dot below, so the marks stay clear at game text sizes. `add_symbols.py` last adds the 43
-symbols and Korean, Chinese and Japanese characters the Vietnamese text uses, from Noto Sans CJK; other text in those
-scripts is not drawn while the font package is installed. Details and licences: `FONT-LICENSES.txt`.
+## Gỡ bỏ
 
-## Source and building
+Thoát game, xoá `SimsVietHoa_<ngày>.package`, `SimsVietHoa_Font.package` và thư mục `SimsVietHoa_SaveText` (nếu có) khỏi thư
+mục Mods. Nếu đã vá tên thứ, mở `VaTenThu.exe` và bấm *Khôi phục exe gốc*.
 
-- `tools/VaTenThu`: C# source, `Build.ps1` compiles it with the .NET Framework 4 compiler that ships with Windows.
-  `SafetyTests.exe <new scratch dir> <copy of TS4_x64.exe>` runs the safety checks on a copy, never on the game folder.
-- `tools/SimsVietHoa_Font`: Python 3.12+ with fonttools, numpy and skia-pathops (`uv sync`), then
-  `uv run python build_ofl_font.py <UI.package> <PublicSans[wght].ttf> <NotoSans[wdth,wght].ttf> <ofl.package>`, then
-  `uv run python vi_marks.py <ofl.package> <marks.package>`, then
-  `uv run python add_symbols.py <marks.package> <NotoSansCJKsc-VF.ttf> SimsVietHoa_Font.package`.
-  The release package was built from game 1.130.87 with the variable fonts
-  `PublicSans[wght].ttf` (sha256 d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8),
-  `NotoSans[wdth,wght].ttf` (sha256 bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d), both from
-  google/fonts, and `NotoSansCJKsc-VF.ttf` 2.004 from notofonts/noto-cjk
-  (sha256 990c807e79c25662a5a9ecf7f971baeb2bf2eab9a559e5ecf15cdfdb8561d21f); the build is
-  deterministic, so the same inputs give the same package bytes: the first step gives sha256
-  1494f5a4724a76247ab475821124dc8e96960ba481d43fdee34be2eb4e273623, the second
-  3326f970899ceb8146ab3b26dc6c81d3caef2e53727a20b078a852f1cebf639a (release 2026-12-18.3), the third
-  b447e40e7ec3e4411d9c96f90785baa00f6216d1c8b33c8f84a042f158d81dd9 (release 2026-12-23).
+## Lỗi thường gặp
 
-The tool source is under the MIT licence (`LICENSE`); the font package follows the SIL OFL 1.1 for its font parts. The Sims 4 is a trademark of Electronic Arts.
+**Game vẫn toàn tiếng Anh.** Kiểm lần lượt:
 
-## Reporting a problem
+- *Enable Custom Content and Mods* đã bật chưa? Game tắt mục này sau mỗi lần cập nhật.
+- Sau khi bật, bạn đã thoát hẳn và mở lại game chưa?
+- File `.package` đã giải nén và nằm đúng thư mục Mods mà game đang dùng chưa? Trên Windows có OneDrive, hãy kiểm cả hai thư mục Documents.
 
-Open an issue with the English text, the Vietnamese text you saw, and a screenshot.
+**Game hiện ngôn ngữ khác, không phải tiếng Anh hay tiếng Việt.** Đổi ngôn ngữ game về English trong launcher. Một số bản game bị khoá theo vùng và không có tiếng Anh; bản dịch này không dùng được với
+các bản đó.
+
+**Chữ có dấu hiện thành ô vuông.** Thiếu `SimsVietHoa_Font.package`, hoặc một phông khác trong thư mục Mods đang đè lên. Chép lại file
+phông và xoá phông tiếng Việt khác.
+
+**Lúc hiện câu cũ, lúc hiện câu mới sau khi cập nhật.** Trong thư mục Mods còn file `SimsVietHoa_<ngày>.package` cũ. Chỉ giữ file mới nhất.
+
+**Một vài câu vẫn là tiếng Anh.** Thường là chữ mới của bản cập nhật game, mô tả nằm sẵn trong save (xem [SaveText](#mô-tả-có-sẵn-trong-save-cũ-savetext)), hoặc chữ
+của mod khác. Nếu không phải các trường hợp này, hãy [báo lại](#báo-câu-dịch-sai).
+
+**Tên Sim bằng chữ Trung, Nhật, Hàn không hiện.** Gói phông chỉ có vài chữ Trung, Nhật, Hàn mà bản dịch dùng. Đây là giới hạn
+đã biết.
+
+**SaveText không chạy.** Kiểm *Script Mods Allowed* đã bật, và file `.ts4script` nằm trong `Mods/SimsVietHoa_SaveText`, không sâu hơn một thư mục.
+
+**Windows cảnh báo khi mở `VaTenThu.exe`.** Công cụ không mua chứng thư ký số nên Windows có thể báo "Unknown publisher". Hãy
+[kiểm nguồn gốc file](#kiểm-file-tải-về-verifying-downloads) trước khi chạy.
+
+## Báo câu dịch sai
+
+[Mở phiếu báo lỗi](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) (cần tài khoản GitHub) và chọn loại phiếu. Ảnh chụp màn hình cùng
+câu tiếng Việt bạn thấy là đủ để tìm ra câu đó; có thêm câu tiếng Anh gốc thì sửa nhanh hơn.
+
+## Kiểm file tải về (verifying downloads)
+
+Chỉ tải từ [trang phát hành của repo này](https://github.com/huuhungn/sims4-viet-hoa/releases). Gói chính chỉ có file mod và file chữ, không có chương trình nào để chạy.
+
+Mỗi bản phát hành có file `SHA256SUMS.txt` ghi mã SHA-256 của các file zip. Tính mã của file bạn tải rồi so với mã trong đó:
+
+- Windows (PowerShell): `Get-FileHash SimsVietHoa-<ngày>.zip`
+- Mac (Terminal): `shasum -a 256 SimsVietHoa-<ngày>.zip`
+
+`VaTenThu` được GitHub build từ mã nguồn trong repo này và có chứng thực nguồn gốc. Nếu có GitHub CLI, kiểm bằng
+`gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
+
+## Ghi công và giấy phép
+
+- Bản dịch được làm và kiểm bằng [sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
+- Phông chữ dựng từ [Public Sans](https://github.com/uswds/public-sans), [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) và
+  [Noto Sans CJK](https://github.com/notofonts/noto-cjk), giấy phép SIL OFL 1.1. Chi tiết, gồm cả phần giữ nguyên của EA: [FONT-LICENSES.txt](tools/SimsVietHoa_Font/FONT-LICENSES.txt).
+- Mã nguồn các công cụ theo [giấy phép MIT](LICENSE).
+
+Dự án không liên quan tới Electronic Arts và không được Electronic Arts xác nhận. The Sims 4 là nhãn hiệu của Electronic Arts.

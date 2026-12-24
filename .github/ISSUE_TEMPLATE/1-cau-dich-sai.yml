@@ -1,0 +1,41 @@
+name: Câu dịch sai hoặc chưa dịch
+description: Báo một câu dịch sai, khó hiểu, lỗi chính tả, bị cắt chữ hoặc vẫn là tiếng Anh.
+title: "[Dịch] "
+body:
+  - type: textarea
+    id: vi
+    attributes:
+      label: Câu bạn thấy trong game
+      description: Chép lại đúng câu đang hiện, tiếng Việt hoặc tiếng Anh nếu câu chưa được dịch.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Sai ở đâu, nên sửa thành gì?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Câu này hiện ở đâu?
+      placeholder: "Ví dụ: menu khi bấm vào tủ lạnh, thông báo khi thăng chức"
+    validations:
+      required: true
+  - type: textarea
+    id: shot
+    attributes:
+      label: Ảnh chụp màn hình
+      description: Kéo ảnh vào ô này. Hãy che thông tin cá nhân nếu có.
+  - type: textarea
+    id: en
+    attributes:
+      label: Câu tiếng Anh gốc (nếu biết)
+  - type: input
+    id: release
+    attributes:
+      label: Bản Việt hoá đang dùng
+      description: Xem ngày trong tên file SimsVietHoa_<ngày>.package ở thư mục Mods.
+      placeholder: "Ví dụ: 20261223"
+    validations:
+      required: true
