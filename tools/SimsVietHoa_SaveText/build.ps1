@@ -11,7 +11,8 @@ $src = Join-Path $PSScriptRoot 'src'; $out = Join-Path $PSScriptRoot 'build'
 $stage = Join-Path $out 'stage'
 Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
 Copy-Item $src $stage -Recurse
-& $py37 -m compileall -b -q $stage; if ($LASTEXITCODE) { throw 'compile failed' }
+& $py37 -m compileall -b -q -d $Name $stage  # -d: tracebacks show the mod name, not a path of this computer
+if ($LASTEXITCODE) { throw 'compile failed' }
 Get-ChildItem $stage -Recurse -Filter *.py | Remove-Item
 Get-ChildItem $stage -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse
 # Self-check: every .pyc must carry the Python 3.7 magic (3394 = 0x0D42) or the game ignores it.
