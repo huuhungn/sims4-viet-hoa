@@ -60,7 +60,7 @@ namespace VaTenThu
             return end;
         }
 
-        static void ValidatePe(byte[] data)
+        internal static void ValidatePe(byte[] data)
         {
             if (data.Length < 64 || data[0] != 'M' || data[1] != 'Z')
                 throw new PatchException("Không phải file thực thi Windows hợp lệ.");
@@ -202,6 +202,9 @@ namespace VaTenThu
             CheckPath(path);
             string receipt = path + ".vatenThu-receipt";
             CheckPath(receipt);
+            if (!File.Exists(path) && File.Exists(receipt) &&
+                File.ReadAllText(receipt).StartsWith(Header + "\n" + Path.GetFullPath(source) + "\n", StringComparison.Ordinal))
+                File.Delete(receipt); // our own receipt, its copy was deleted by hand
             if (File.Exists(path) || File.Exists(receipt) || Directory.Exists(path) || Directory.Exists(receipt))
             {
                 if (!IsOwned(path, source))
@@ -244,6 +247,7 @@ namespace VaTenThu
         public const string ReceiptSuffix = ".vatenThu-inplace-receipt";
         const string Header = "VaTenThu in-place receipt v1";
         internal static string FailAt = null; // test hook: throws IOException at the named step
+        internal static Action BeforeSwap = null; // test hook: another program acting just before the swap
 
         sealed class Receipt { public string Original, Patched; }
 
@@ -333,6 +337,18 @@ namespace VaTenThu
             temps.Remove(temp);
         }
 
+        /// <summary>A truncated or damaged exe is not an updated one: the backup may be the only good copy, so it stays.</summary>
+        static void CheckIntact(byte[] exe)
+        {
+            try { Patcher.ValidatePe(exe); }
+            catch (PatchException)
+            {
+                throw new PatchException("TS4_x64.exe hiện tại bị hỏng hoặc có cấu trúc lạ. File sao lưu được giữ nguyên. " + MoveAway);
+            }
+        }
+
+        const string MoveAway = "Muốn lấy lại bản gốc đã lưu: chuyển TS4_x64.exe hiện tại sang nơi khác rồi bấm lại Khôi phục exe gốc. Nếu game đã cập nhật sau lần vá thì dùng Repair của launcher.";
+
         static bool Holds(string path, string sha)
         {
             try { return File.Exists(path) && Patcher.Sha256(File.ReadAllBytes(path)) == sha; }
@@ -372,6 +388,7 @@ namespace VaTenThu
                 Fail("backup");
                 Publish(WriteTemp(receiptPath, Encoding.UTF8.GetBytes(receiptText), temps), receiptPath, temps);
                 Fail("swap");
+                if (BeforeSwap != null) BeforeSwap();
                 if (!Holds(exe, originalSha))
                     throw new PatchException("TS4_x64.exe vừa bị chương trình khác thay đổi hoặc đang bị khoá. Không vá; hãy đợi game cập nhật xong rồi thử lại.");
                 Swap(tempExe, exe, temps);
@@ -401,13 +418,15 @@ namespace VaTenThu
             Receipt receipt = ReadReceipt(receiptPath);
             if (receipt == null)
                 throw new PatchException("Không có biên nhận vá trực tiếp cạnh TS4_x64.exe này, nên công cụ không tự đoán bản gốc. Không file nào bị thay đổi.");
-            if (File.Exists(exe))
+            bool missing = !File.Exists(exe);
+            if (!missing)
             {
                 byte[] current = ReadExe(exe);
+                if (!Patcher.IsPatched(current)) CheckIntact(current);
                 if (!Patcher.IsPatched(current))
                     throw new StalePatchException("TS4_x64.exe hiện chưa được vá (có thể game vừa cập nhật hoặc Repair), nên không có gì để khôi phục.");
                 if (Patcher.Sha256(current) != receipt.Patched)
-                    throw new PatchException("TS4_x64.exe hiện tại không khớp biên nhận (đã bị đổi sau khi vá). Không khôi phục.");
+                    throw new PatchException("TS4_x64.exe hiện tại không khớp biên nhận (đã bị đổi sau khi vá). Không khôi phục. " + MoveAway);
             }
             if (!File.Exists(backup)) throw new PatchException("Mất file sao lưu " + Path.GetFileName(backup) + ". Không khôi phục.");
             byte[] original = File.ReadAllBytes(backup);
@@ -418,6 +437,9 @@ namespace VaTenThu
             {
                 string temp = WriteTemp(exe, original, temps);
                 Fail("restore");
+                if (BeforeSwap != null) BeforeSwap();
+                if (missing ? File.Exists(exe) : !Holds(exe, receipt.Patched))
+                    throw new PatchException("TS4_x64.exe vừa bị chương trình khác thay đổi hoặc đang bị khoá. Không khôi phục; hãy đóng launcher rồi thử lại.");
                 Swap(temp, exe, temps);
                 if (Patcher.Sha256(File.ReadAllBytes(exe)) != receipt.Original)
                     throw new PatchException("Đọc lại TS4_x64.exe sau khi khôi phục không khớp. File sao lưu được giữ lại.");
@@ -435,8 +457,10 @@ namespace VaTenThu
             string backup = exe + BackupSuffix, receiptPath = exe + ReceiptSuffix;
             Receipt receipt = ReadReceipt(receiptPath);
             if (receipt == null) return false;
-            if (Patcher.IsPatched(ReadExe(exe)))
+            byte[] current = ReadExe(exe);
+            if (Patcher.IsPatched(current))
                 throw new PatchException("TS4_x64.exe đang là bản vá, file sao lưu còn dùng được. Không xoá.");
+            CheckIntact(current);
             if (File.Exists(backup) && Patcher.Sha256(File.ReadAllBytes(backup)) != receipt.Original)
                 throw new PatchException("File sao lưu không khớp biên nhận nên không xác minh được là do công cụ tạo. Giữ nguyên.");
             File.Delete(backup);
@@ -713,10 +737,12 @@ namespace VaTenThu
 
         void DoRestore()
         {
+            bool missing = !File.Exists(Selected);
             try
             {
                 Write("Đã khôi phục TS4_x64.exe gốc (đã xác minh hash): " + InPlace.Restore(Selected));
                 Write("Đã xoá file sao lưu và biên nhận. Muốn vá lại thì bấm Vá trực tiếp.");
+                if (missing) Write("Đây là bản lưu lúc vá. Nếu game đã cập nhật sau đó, hãy chạy Repair trong launcher trước khi chơi.");
             }
             catch (StalePatchException e)
             {

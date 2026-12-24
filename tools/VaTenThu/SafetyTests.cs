@@ -105,6 +105,10 @@ class SafetyTests
             Check(Patcher.CreateCopy(source) == output && Hash(output) == Patcher.Sha256(Patcher.Patch(newer)) && OwnedFiles.IsOwned(output, source), "own copy of an older game version is replaced");
             File.WriteAllBytes(source, original);
             OwnedFiles.Remove(output, source);
+            Patcher.CreateCopy(source);
+            File.Delete(output);
+            Check(Patcher.CreateCopy(source) == output && OwnedFiles.IsOwned(output, source), "copy deleted by hand can be created again");
+            OwnedFiles.Remove(output, source);
             string orphan = output + ".vatenThu-receipt";
             File.WriteAllText(orphan, "interrupted receipt");
             Refuse(() => Patcher.CreateCopy(source), "interrupted receipt is not overwritten");
@@ -231,7 +235,8 @@ class SafetyTests
         Throws(() => InPlace.PatchInPlace(exe), "read-only target makes patch fail");
         File.SetAttributes(exe, FileAttributes.Normal);
         Check(Hash(exe) == originalSha && NoTemp(dir) && !File.Exists(backup) && !File.Exists(receipt), "read-only failure leaves exe byte-identical, no temp, no backup or receipt");
-        // ReplaceFile can fail after it removed the exe: the operation still ends with a working exe
+        // ReplaceFile can fail after it removed the exe: the operation still ends with a working exe.
+        // The hook only simulates that state (it deletes the exe, then throws); a real ReplaceFile failure is not produced here.
         InPlace.FailAt = "lost";
         Check(InPlace.PatchInPlace(exe) == exe && Hash(exe) == Patcher.Sha256(expected) && Hash(backup) == originalSha && NoTemp(dir), "exe lost during the patch swap is put back patched");
         Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha && !File.Exists(backup) && NoTemp(dir), "exe lost during the restore swap is put back original");
@@ -246,6 +251,36 @@ class SafetyTests
         Refuse(() => InPlace.Restore(exe), "missing exe is not restored from a backup that does not match the receipt");
         File.WriteAllBytes(backup, keep);
         Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha && !File.Exists(backup) && !File.Exists(receipt) && NoTemp(dir), "missing exe restored from the backup");
+        // a damaged exe is never mistaken for an updated one, so its backup stays
+        InPlace.PatchInPlace(exe);
+        foreach (int length in new[] { 0, 1000000 })
+        {
+            byte[] cut = expected.Take(length).ToArray();
+            File.WriteAllBytes(exe, cut);
+            bool stale = false;
+            try { InPlace.Restore(exe); } catch (StalePatchException) { stale = true; } catch (PatchException) { }
+            Check(!stale, "exe cut to " + length + " bytes is not reported as updated");
+            Refuse(() => InPlace.DeleteStale(exe), "backup cleanup refused for an exe cut to " + length + " bytes");
+            Check(Hash(exe) == Patcher.Sha256(cut) && Hash(backup) == originalSha && File.Exists(receipt) && NoTemp(dir), "damaged exe, backup and receipt untouched");
+        }
+        File.Delete(exe);
+        Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha, "after moving the damaged exe away the backup is restored");
+        // another program replaces the exe between the check and the swap
+        byte[] newerExe = (byte[])original.Clone(); newerExe[1000000] ^= 1;
+        InPlace.BeforeSwap = () => File.WriteAllBytes(exe, newerExe);
+        Refuse(() => InPlace.PatchInPlace(exe), "patch refused when the exe changed before the swap");
+        Check(Hash(exe) == Patcher.Sha256(newerExe) && NoTemp(dir), "newer exe not overwritten by the patch");
+        InPlace.BeforeSwap = null;
+        File.Delete(backup); File.Delete(receipt); File.WriteAllBytes(exe, original);
+        InPlace.PatchInPlace(exe);
+        InPlace.BeforeSwap = () => File.WriteAllBytes(exe, newerExe);
+        Refuse(() => InPlace.Restore(exe), "restore refused when the exe changed before the swap");
+        Check(Hash(exe) == Patcher.Sha256(newerExe) && Hash(backup) == originalSha && NoTemp(dir), "newer exe not overwritten by the restore");
+        File.Delete(exe);
+        Refuse(() => InPlace.Restore(exe), "restore refused when a missing exe came back before the swap");
+        Check(Hash(exe) == Patcher.Sha256(newerExe) && Hash(backup) == originalSha && NoTemp(dir), "returned exe not overwritten by the restore");
+        InPlace.BeforeSwap = null;
+        File.Delete(backup); File.Delete(receipt); File.WriteAllBytes(exe, original);
         // update scenario: patched exe replaced by a different unpatched original (game update or Repair)
         InPlace.PatchInPlace(exe);
         byte[] updated = (byte[])original.Clone();
@@ -261,6 +296,10 @@ class SafetyTests
         Throws(() => InPlace.PatchInPlace(exe), "injected failure while patching the updated exe");
         InPlace.FailAt = null;
         Check(Hash(exe) == updatedSha && Hash(backup) == originalSha && NoTemp(dir), "stale backup kept until the new patch is built and verified");
+        InPlace.FailAt = "backup";
+        Throws(() => InPlace.PatchInPlace(exe), "injected failure after the older backup was refreshed");
+        InPlace.FailAt = null;
+        Check(Hash(exe) == updatedSha && Hash(backup) == updatedSha && NoTemp(dir), "that failure keeps the updated exe and its new backup");
         Check(InPlace.PatchInPlace(exe) == exe && Hash(backup) == updatedSha, "after update, patching again refreshes the backup to the new original");
         Check(Patcher.Sha256(File.ReadAllBytes(exe)) == Patcher.Sha256(Patcher.Patch(updated)) && File.ReadAllText(receipt).Contains("OriginalSha256=" + updatedSha) && NoTemp(dir), "updated exe patched and receipt refreshed");
         Check(InPlace.Restore(exe) == exe && Hash(exe) == updatedSha, "restore after refresh gives back the updated original");
