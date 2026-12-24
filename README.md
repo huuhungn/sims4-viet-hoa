@@ -8,6 +8,15 @@ Assets. Mỗi bản phát hành ghi rõ đã kiểm tra trên phiên bản game 
 
 *A free, fan-made Vietnamese translation of The Sims 4. Build and source notes in English: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).*
 
+![Menu tương tác, bảng sự nghiệp và tâm trạng bằng tiếng Việt trong game](docs/images/interactions.jpg)
+
+| Lịch | Chọn sự nghiệp | Học bổng |
+|---|---|---|
+| ![Lịch hộ gia đình với các lễ hội](docs/images/calendar.jpg) | ![Bảng chọn sự nghiệp](docs/images/careers.jpg) | ![Bảng giới thiệu học bổng đại học](docs/images/scholarships.jpg) |
+
+*Ảnh chụp trong game. Tên thứ trong ảnh (Thứ Hai, T4) là phần tùy chọn, cần thêm công cụ
+[VaTenThu](#tên-thứ-trong-lịch-và-đồng-hồ-vatenthu-chỉ-windows).*
+
 - [Cài đặt](#cài-đặt)
 - [Cập nhật lên bản mới](#cập-nhật-lên-bản-mới)
 - [Phần tùy chọn](#phần-tùy-chọn)
