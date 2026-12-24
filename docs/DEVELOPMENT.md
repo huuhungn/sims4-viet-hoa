@@ -69,7 +69,8 @@ scripts is not drawn while the font package is installed. Details and licences: 
 ## Source and building
 
 - `tools/VaTenThu`: C# source, `Build.ps1` compiles it with the .NET Framework 4 compiler that ships with Windows.
-  `SafetyTests.exe <new scratch dir> <copy of TS4_x64.exe>` runs the safety checks on a copy, never on the game folder.
+  `SafetyTests.exe <new scratch dir>` runs the safety checks on a small synthetic exe, as CI does on every pull request.
+  Add the path of a copy of `TS4_x64.exe` to run them on real data; never point it at the game folder.
 - `tools/SimsVietHoa_Font`: Python 3.12+ with fonttools, numpy and skia-pathops (`uv sync`), then
   `uv run python build_ofl_font.py <UI.package> <PublicSans[wght].ttf> <NotoSans[wdth,wght].ttf> <ofl.package>`, then
   `uv run python vi_marks.py <ofl.package> <marks.package>`, then

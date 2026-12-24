@@ -28,18 +28,27 @@ jobs:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
 
       - name: Build
         shell: pwsh
         run: ./tools/VaTenThu/Build.ps1
 
+      - name: Safety tests on a synthetic exe
+        shell: pwsh
+        run: |
+          ./tools/VaTenThu/SafetyTests.exe "$env:RUNNER_TEMP/vatenthu-tests"
+          if ($LASTEXITCODE -ne 0) { throw 'Safety tests failed.' }
+
       - name: Package
         id: pkg
         shell: pwsh
         run: |
-          if ($env:TAG -notmatch '^v(\d{4})\.(\d{2})\.(\d{2})(\.\d+)?$') { throw "Unexpected tag: $env:TAG" }
+          if ($env:TAG -notmatch '^v(\d{4})\.(\d{2})\.(\d{2})(?:\.(\d+))?$') { throw "Unexpected tag: $env:TAG" }
           $name = "VaTenThu-$($Matches[1])$($Matches[2])$($Matches[3])"
+          if ($Matches[4]) { $name += "-$($Matches[4])" }  # two releases on one day must not share a file name
           $dir = "dist/$name"
           New-Item -ItemType Directory -Force $dir | Out-Null
           Copy-Item tools/VaTenThu/VaTenThu.exe, tools/VaTenThu/HUONG-DAN.txt $dir
@@ -49,7 +58,7 @@ jobs:
           "name=$name" >> $env:GITHUB_OUTPUT
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-path: |
             dist/${{ steps.pkg.outputs.name }}.zip
@@ -63,7 +72,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Upload failed.' }
           # Keep the release-level SHA256SUMS.txt in step with the replaced zip.
           New-Item -ItemType Directory -Force sums | Out-Null
-          gh release download $env:TAG --pattern SHA256SUMS.txt --dir sums --repo $env:GITHUB_REPOSITORY
+          $assets = gh release view $env:TAG --json assets --jq '.assets[].name' --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Could not list the release assets.' }
+          if ($assets -contains 'SHA256SUMS.txt') {
+            gh release download $env:TAG --pattern SHA256SUMS.txt --dir sums --repo $env:GITHUB_REPOSITORY
+            # Without this check the upload below would drop the checksums of the other files.
+            if ($LASTEXITCODE -ne 0) { throw 'Checksum download failed.' }
+          }
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           $file = Split-Path $zip -Leaf
           $lines = @()  # @() keeps one remaining line an array, so += appends instead of concatenating
