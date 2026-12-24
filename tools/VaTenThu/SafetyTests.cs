@@ -253,14 +253,16 @@ class SafetyTests
         Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha && !File.Exists(backup) && !File.Exists(receipt) && NoTemp(dir), "missing exe restored from the backup");
         // a damaged exe is never mistaken for an updated one, so its backup stays
         InPlace.PatchInPlace(exe);
-        foreach (int length in new[] { 0, 1000000 })
+        byte[] zeroed = (byte[])expected.Clone();
+        Array.Clear(zeroed, record - 64, zeroed.Length - record + 64); // same size, valid headers
+        foreach (byte[] cut in new[] { new byte[0], expected.Take(1000000).ToArray(), zeroed })
         {
-            byte[] cut = expected.Take(length).ToArray();
+            string length = cut == zeroed ? "zeroed, still " + cut.Length : cut.Length.ToString();
             File.WriteAllBytes(exe, cut);
             bool stale = false;
             try { InPlace.Restore(exe); } catch (StalePatchException) { stale = true; } catch (PatchException) { }
-            Check(!stale, "exe cut to " + length + " bytes is not reported as updated");
-            Refuse(() => InPlace.DeleteStale(exe), "backup cleanup refused for an exe cut to " + length + " bytes");
+            Check(!stale, "damaged exe (" + length + " bytes) is not reported as updated");
+            Refuse(() => InPlace.DeleteStale(exe), "backup cleanup refused for a damaged exe (" + length + " bytes)");
             Check(Hash(exe) == Patcher.Sha256(cut) && Hash(backup) == originalSha && File.Exists(receipt) && NoTemp(dir), "damaged exe, backup and receipt untouched");
         }
         File.Delete(exe);

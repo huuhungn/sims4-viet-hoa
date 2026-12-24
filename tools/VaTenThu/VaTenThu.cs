@@ -60,7 +60,7 @@ namespace VaTenThu
             return end;
         }
 
-        internal static void ValidatePe(byte[] data)
+        static void ValidatePe(byte[] data)
         {
             if (data.Length < 64 || data[0] != 'M' || data[1] != 'Z')
                 throw new PatchException("Không phải file thực thi Windows hợp lệ.");
@@ -337,10 +337,11 @@ namespace VaTenThu
             temps.Remove(temp);
         }
 
-        /// <summary>A truncated or damaged exe is not an updated one: the backup may be the only good copy, so it stays.</summary>
+        /// <summary>A damaged exe is not an updated one: the backup may be the only good copy, so it stays.
+        /// Only an exe that could be patched again counts as intact; damage outside the headers and the weekday table is not detected.</summary>
         static void CheckIntact(byte[] exe)
         {
-            try { Patcher.ValidatePe(exe); }
+            try { Patcher.Patch(exe); }
             catch (PatchException)
             {
                 throw new PatchException("TS4_x64.exe hiện tại bị hỏng hoặc có cấu trúc lạ. File sao lưu được giữ nguyên. " + MoveAway);
