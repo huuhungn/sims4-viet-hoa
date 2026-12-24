@@ -14,11 +14,20 @@ body:
         - Mac
     validations:
       required: true
+  - type: dropdown
+    id: launcher
+    attributes:
+      label: Bạn mở game bằng gì?
+      options:
+        - EA App
+        - Steam
+        - Epic Games
+        - Khác
   - type: textarea
     id: what
     attributes:
       label: Chuyện gì xảy ra?
-      description: Bạn đã làm gì, và game hiện ra sao?
+      description: Bạn đã làm gì, và game hiện ra sao? Nếu lỗi khi dùng VaTenThu, chép cả chữ trong khung trắng của công cụ vào đây.
     validations:
       required: true
   - type: input

@@ -12,21 +12,17 @@ body:
   - type: textarea
     id: fix
     attributes:
-      label: Sai ở đâu, nên sửa thành gì?
-    validations:
-      required: true
+      label: Sai ở đâu, nên sửa thành gì? (nếu biết)
   - type: input
     id: where
     attributes:
       label: Câu này hiện ở đâu?
       placeholder: "Ví dụ: menu khi bấm vào tủ lạnh, thông báo khi thăng chức"
-    validations:
-      required: true
   - type: textarea
     id: shot
     attributes:
       label: Ảnh chụp màn hình
-      description: Kéo ảnh vào ô này. Hãy che thông tin cá nhân nếu có.
+      description: Ảnh giúp tìm ra câu nhanh nhất. Kéo ảnh vào ô này, che thông tin cá nhân nếu có.
   - type: textarea
     id: en
     attributes:
