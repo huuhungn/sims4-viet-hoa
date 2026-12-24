@@ -18,8 +18,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyCompany("huuhungn fan project, not affiliated with Electronic Arts")]
 [assembly: System.Reflection.AssemblyProduct("SimsVietHoa")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence")]
-[assembly: System.Reflection.AssemblyVersion("3.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("3.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.1.0.0")]
 
 
 namespace VaTenThu
@@ -202,11 +202,16 @@ namespace VaTenThu
             CheckPath(path);
             string receipt = path + ".vatenThu-receipt";
             CheckPath(receipt);
+            if (!File.Exists(path) && File.Exists(receipt) &&
+                File.ReadAllText(receipt).StartsWith(Header + "\n" + Path.GetFullPath(source) + "\n", StringComparison.Ordinal))
+                File.Delete(receipt); // our own receipt, its copy was deleted by hand
             if (File.Exists(path) || File.Exists(receipt) || Directory.Exists(path) || Directory.Exists(receipt))
             {
-                if (IsOwned(path, source) && Patcher.Sha256(File.ReadAllBytes(path)) == Patcher.Sha256(data)) return false;
-                throw new PatchException("Đã có file hoặc biên nhận không khớp: " + path +
-                    ". Không ghi đè; hãy kiểm tra và chuyển file đó sang nơi khác.");
+                if (!IsOwned(path, source))
+                    throw new PatchException("Đã có file hoặc biên nhận không khớp: " + path +
+                        ". Không ghi đè; hãy kiểm tra và chuyển file đó sang nơi khác.");
+                if (Patcher.Sha256(File.ReadAllBytes(path)) == Patcher.Sha256(data)) return false;
+                Remove(path, source); // our own copy of an older game version
             }
             // A crash between these commits leaves an unowned file, which subsequent runs refuse to change.
             AtomicCreate(path, data);
@@ -242,6 +247,7 @@ namespace VaTenThu
         public const string ReceiptSuffix = ".vatenThu-inplace-receipt";
         const string Header = "VaTenThu in-place receipt v1";
         internal static string FailAt = null; // test hook: throws IOException at the named step
+        internal static Action BeforeSwap = null; // test hook: another program acting just before the swap
 
         sealed class Receipt { public string Original, Patched; }
 
@@ -250,7 +256,7 @@ namespace VaTenThu
             if (FailAt == step) throw new IOException("injected failure at " + step);
         }
 
-        static string Prepare(string exe)
+        static string Prepare(string exe, bool mayBeMissing = false)
         {
             exe = Path.GetFullPath(exe);
             if (!string.Equals(Path.GetFileName(exe), ExeName, StringComparison.OrdinalIgnoreCase))
@@ -259,7 +265,9 @@ namespace VaTenThu
             OwnedFiles.CheckPath(exe + BackupSuffix);
             OwnedFiles.CheckPath(exe + ReceiptSuffix);
             if (MainForm.GameRunning()) throw new PatchException("The Sims 4 đang chạy. Hãy thoát game rồi thử lại.");
-            if (!File.Exists(exe)) throw new PatchException("Không thấy file: " + exe);
+            if (!File.Exists(exe) && !mayBeMissing)
+                throw new PatchException("Không thấy file: " + exe +
+                    (File.Exists(exe + BackupSuffix) ? ". Vẫn còn bản gốc đã lưu: bấm Khôi phục exe gốc." : ""));
             return exe;
         }
 
@@ -310,6 +318,45 @@ namespace VaTenThu
             temps.Remove(temp);
         }
 
+        /// <summary>Puts the verified temp file at the exe's name. ReplaceFile can fail after it has already removed the old
+        /// exe (ERROR_UNABLE_TO_MOVE_REPLACEMENT); the temp file is then moved into the empty place.</summary>
+        static void Swap(string temp, string exe, List<string> temps)
+        {
+            try
+            {
+                if (FailAt == "lost" || FailAt == "lost-for-good") File.Delete(exe); // test hook for that error
+                Fail("lost");
+                Fail("lost-for-good");
+                File.Replace(temp, exe, null);
+            }
+            catch (Exception)
+            {
+                if (File.Exists(exe) || FailAt == "lost-for-good") throw;
+                File.Move(temp, exe);
+            }
+            temps.Remove(temp);
+        }
+
+        /// <summary>A damaged exe is not an updated one: the backup may be the only good copy, so it stays.
+        /// Only an exe that could be patched again counts as intact; damage outside the headers and the weekday table is not detected.</summary>
+        static void CheckIntact(byte[] exe)
+        {
+            try { Patcher.Patch(exe); }
+            catch (PatchException)
+            {
+                throw new PatchException("TS4_x64.exe hiện tại bị hỏng hoặc có cấu trúc lạ. File sao lưu được giữ nguyên. " + MoveAway);
+            }
+        }
+
+        const string MoveAway = "Muốn lấy lại bản gốc đã lưu: chuyển TS4_x64.exe hiện tại sang nơi khác rồi bấm lại Khôi phục exe gốc. Nếu game đã cập nhật sau lần vá thì dùng Repair của launcher.";
+
+        static bool Holds(string path, string sha)
+        {
+            try { return File.Exists(path) && Patcher.Sha256(File.ReadAllBytes(path)) == sha; }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
+        }
+
         public static string PatchInPlace(string exe)
         {
             exe = Prepare(exe);
@@ -327,7 +374,7 @@ namespace VaTenThu
                 string backupSha = Patcher.Sha256(File.ReadAllBytes(backup));
                 if (backupSha == originalSha) writeBackup = false; // left by an interrupted earlier run
                 else if (old == null || old.Original != backupSha)
-                    throw new PatchException("Đã có file " + Path.GetFileName(backup) + " không do công cụ tạo. Không ghi đè; hãy chuyển file đó sang nơi khác.");
+                    throw new PatchException("Đã có file " + Path.GetFileName(backup) + " không khớp biên nhận (file của bạn, hoặc còn lại từ một lần vá bị ngắt giữa chừng). Không ghi đè; hãy chuyển file đó sang nơi khác rồi thử lại.");
             }
             string receiptText = Header + "\nOriginalSha256=" + originalSha + "\nPatchedSha256=" + patchedSha +
                 "\nFileVersion=" + version + "\nUtcTime=" + DateTime.UtcNow.ToString("o") + "\n";
@@ -342,15 +389,18 @@ namespace VaTenThu
                 Fail("backup");
                 Publish(WriteTemp(receiptPath, Encoding.UTF8.GetBytes(receiptText), temps), receiptPath, temps);
                 Fail("swap");
-                File.Replace(tempExe, exe, null);
+                if (BeforeSwap != null) BeforeSwap();
+                if (!Holds(exe, originalSha))
+                    throw new PatchException("TS4_x64.exe vừa bị chương trình khác thay đổi hoặc đang bị khoá. Không vá; hãy đợi game cập nhật xong rồi thử lại.");
+                Swap(tempExe, exe, temps);
                 swapped = true;
-                temps.Remove(tempExe);
                 if (Patcher.Sha256(File.ReadAllBytes(exe)) != patchedSha)
                     throw new PatchException("Đọc lại TS4_x64.exe sau khi vá không khớp. Hãy bấm Khôi phục exe gốc.");
             }
             catch (Exception)
             {
-                if (!swapped)
+                // The backup may go only while the original exe is still in place; otherwise it is the player's last copy.
+                if (!swapped && Holds(exe, originalSha))
                 {
                     if (!hadBackup && File.Exists(backup)) File.Delete(backup);
                     if (old == null && File.Exists(receiptPath)) File.Delete(receiptPath);
@@ -361,18 +411,24 @@ namespace VaTenThu
             return exe;
         }
 
+        /// <summary>Also works when the exe is gone (deleted or quarantined), as long as the backup matches the receipt.</summary>
         public static string Restore(string exe)
         {
-            exe = Prepare(exe);
+            exe = Prepare(exe, true);
             string backup = exe + BackupSuffix, receiptPath = exe + ReceiptSuffix;
             Receipt receipt = ReadReceipt(receiptPath);
             if (receipt == null)
                 throw new PatchException("Không có biên nhận vá trực tiếp cạnh TS4_x64.exe này, nên công cụ không tự đoán bản gốc. Không file nào bị thay đổi.");
-            byte[] current = ReadExe(exe);
-            if (!Patcher.IsPatched(current))
-                throw new StalePatchException("TS4_x64.exe hiện chưa được vá (có thể game vừa cập nhật hoặc Repair), nên không có gì để khôi phục.");
-            if (Patcher.Sha256(current) != receipt.Patched)
-                throw new PatchException("TS4_x64.exe hiện tại không khớp biên nhận (đã bị đổi sau khi vá). Không khôi phục.");
+            bool missing = !File.Exists(exe);
+            if (!missing)
+            {
+                byte[] current = ReadExe(exe);
+                if (!Patcher.IsPatched(current)) CheckIntact(current);
+                if (!Patcher.IsPatched(current))
+                    throw new StalePatchException("TS4_x64.exe hiện chưa được vá (có thể game vừa cập nhật hoặc Repair), nên không có gì để khôi phục.");
+                if (Patcher.Sha256(current) != receipt.Patched)
+                    throw new PatchException("TS4_x64.exe hiện tại không khớp biên nhận (đã bị đổi sau khi vá). Không khôi phục. " + MoveAway);
+            }
             if (!File.Exists(backup)) throw new PatchException("Mất file sao lưu " + Path.GetFileName(backup) + ". Không khôi phục.");
             byte[] original = File.ReadAllBytes(backup);
             if (Patcher.Sha256(original) != receipt.Original)
@@ -382,8 +438,10 @@ namespace VaTenThu
             {
                 string temp = WriteTemp(exe, original, temps);
                 Fail("restore");
-                File.Replace(temp, exe, null);
-                temps.Remove(temp);
+                if (BeforeSwap != null) BeforeSwap();
+                if (missing ? File.Exists(exe) : !Holds(exe, receipt.Patched))
+                    throw new PatchException("TS4_x64.exe vừa bị chương trình khác thay đổi hoặc đang bị khoá. Không khôi phục; hãy đóng launcher rồi thử lại.");
+                Swap(temp, exe, temps);
                 if (Patcher.Sha256(File.ReadAllBytes(exe)) != receipt.Original)
                     throw new PatchException("Đọc lại TS4_x64.exe sau khi khôi phục không khớp. File sao lưu được giữ lại.");
                 File.Delete(backup);
@@ -400,8 +458,10 @@ namespace VaTenThu
             string backup = exe + BackupSuffix, receiptPath = exe + ReceiptSuffix;
             Receipt receipt = ReadReceipt(receiptPath);
             if (receipt == null) return false;
-            if (Patcher.IsPatched(ReadExe(exe)))
+            byte[] current = ReadExe(exe);
+            if (Patcher.IsPatched(current))
                 throw new PatchException("TS4_x64.exe đang là bản vá, file sao lưu còn dùng được. Không xoá.");
+            CheckIntact(current);
             if (File.Exists(backup) && Patcher.Sha256(File.ReadAllBytes(backup)) != receipt.Original)
                 throw new PatchException("File sao lưu không khớp biên nhận nên không xác minh được là do công cụ tạo. Giữ nguyên.");
             File.Delete(backup);
@@ -516,59 +576,19 @@ namespace VaTenThu
         }
     }
 
-    /// <summary>Optional calendar UI mod: copies the bundled package into the player's Mods folder with a receipt.</summary>
-    static class CalendarMod
-    {
-        public const string FileName = "zz_vi_calendar.package";
-        // shortcut: gates on the exe FileVersion, not on the calendar UI resource itself; rebuild the package for each game patch.
-        public const string GameVersion = "1.130.84.";
-        public const string PackageSha = "A51108E946F1C75C4F30D8E4F04801E0022D19954CCF79E5660F8D94693DEE34";
-
-        internal static string Bundled { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, FileName); } }
-
-        internal static string ModsDir(string documents)
-        {
-            return Path.Combine(documents, "Electronic Arts", "The Sims 4", "Mods");
-        }
-
-        internal static string Install(string exe, string bundled, string documents)
-        {
-            string version = FileVersionInfo.GetVersionInfo(exe).FileVersion ?? "";
-            if (!version.StartsWith(GameVersion, StringComparison.Ordinal))
-                throw new PatchException("Mod lịch chỉ dành cho game " + GameVersion.TrimEnd('.') + ", game đã chọn là " +
-                    (version.Length == 0 ? "không rõ phiên bản" : version) + ". Không cài.");
-            if (!File.Exists(bundled)) throw new PatchException("Thiếu file " + FileName + " đặt cạnh công cụ.");
-            byte[] data = File.ReadAllBytes(bundled);
-            if (Patcher.Sha256(data) != PackageSha) throw new PatchException("File " + FileName + " không đúng bản phát hành. Không cài.");
-            string mods = ModsDir(documents);
-            if (!Directory.Exists(mods)) throw new PatchException("Chưa có thư mục Mods: " + mods + ". Hãy mở game một lần rồi thử lại.");
-            string path = Path.Combine(mods, FileName);
-            OwnedFiles.Create(path, exe, data);
-            return path;
-        }
-
-        internal static bool Remove(string exe, string documents)
-        {
-            return OwnedFiles.Remove(Path.Combine(ModsDir(documents), FileName), exe);
-        }
-    }
-
     class MainForm : Form
     {
         readonly ComboBox exeBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 560 };
         readonly CheckBox shortcutBox = new CheckBox { Text = "Tạo lối tắt \"The Sims 4 (Thứ tiếng Việt)\" trên Desktop", Checked = true, AutoSize = true };
         readonly TextBox log = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Width = 660, Height = 175 };
 
-        readonly string desktop, documents, bundledCalendar;
+        readonly string desktop;
 
-        public MainForm(string preset) : this(preset, Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), CalendarMod.Bundled) { }
+        public MainForm(string preset) : this(preset, Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)) { }
 
-        internal MainForm(string preset, string shortcutDirectory, string documentsDirectory, string calendarPackage)
+        internal MainForm(string preset, string shortcutDirectory)
         {
             desktop = shortcutDirectory;
-            documents = documentsDirectory;
-            bundledCalendar = calendarPackage;
             Text = "Vá tên thứ tiếng Việt - The Sims 4";
             Font = new Font("Segoe UI", 9.5f);
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -598,19 +618,6 @@ namespace VaTenThu
             restore.Click += delegate { Run(DoRestore); };
             patch.Click += delegate { Run(DoPatch); };
             remove.Click += delegate { Run(DoRemove); };
-            if (File.Exists(bundledCalendar))
-            {
-                var calendarInstall = new Button { Text = "Cài mod lịch", Location = new Point(410, 212), Size = new Size(135, 34) };
-                var calendarRemove = new Button { Text = "Gỡ mod lịch", Location = new Point(555, 212), Size = new Size(125, 34) };
-                Controls.AddRange(new Control[] { calendarInstall, calendarRemove });
-                calendarInstall.Click += delegate { Run(() => Write("Đã cài mod lịch: " + CalendarMod.Install(Selected, bundledCalendar, documents))); };
-                calendarRemove.Click += delegate
-                {
-                    Run(() => Write(CalendarMod.Remove(Selected, documents) ? "Đã gỡ mod lịch có biên nhận khớp." : "Không có mod lịch của công cụ trong thư mục Mods."));
-                };
-            }
-            else Controls.Add(new Label { Text = "Mod lịch không kèm theo bản này.", Location = new Point(410, 220), Size = new Size(270, 22) });
-
             foreach (var dir in GuessGameDirs()) AddCandidates(dir);
             if (!string.IsNullOrEmpty(preset))
             {
@@ -652,7 +659,8 @@ namespace VaTenThu
         {
             if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) return new string[0];
             return new[] { "TS4_x64.exe", @"Bin\TS4_x64.exe", @"Game\Bin\TS4_x64.exe" }
-                .Select(rel => Path.GetFullPath(Path.Combine(dir, rel))).Where(File.Exists).ToArray();
+                .Select(rel => Path.GetFullPath(Path.Combine(dir, rel)))
+                .Where(exe => File.Exists(exe) || File.Exists(exe + InPlace.BackupSuffix)).ToArray();
         }
 
         void AddCandidates(string dir)
@@ -687,6 +695,7 @@ namespace VaTenThu
                         if (name.Equals("TS4", StringComparison.OrdinalIgnoreCase) ||
                             name.Equals("TS4_DX9_x64", StringComparison.OrdinalIgnoreCase) ||
                             name.Equals("TS4_x64", StringComparison.OrdinalIgnoreCase) ||
+                            name.Equals("TS4_x64_fpb", StringComparison.OrdinalIgnoreCase) ||
                             name.Equals("TS4_x64_vi_weekdays", StringComparison.OrdinalIgnoreCase)) return true;
                     }
                     catch (InvalidOperationException) { }
@@ -711,7 +720,8 @@ namespace VaTenThu
                 action();
             }
             catch (PatchException e) { Write("Dừng: " + e.Message); }
-            catch (UnauthorizedAccessException e) { Write("Không có quyền ghi (file chỉ-đọc hoặc đang bị khoá): " + e.Message + ". Không file nào bị thay đổi dở dang."); }
+            catch (UnauthorizedAccessException e) { Write("Không có quyền ghi (file chỉ đọc hoặc đang bị khoá): " + e.Message);
+                Write("Hãy đóng launcher của game. Nếu file đó đang đặt Chỉ đọc (Read-only) trong Properties thì bỏ dấu tích, rồi thử lại."); }
             catch (IOException e) { Write("Lỗi đọc/ghi file: " + e.Message); }
             catch (Exception e) { Write("Không hoàn tất: " + e.Message + ". Các file đã tạo (nếu có) được giữ nguyên để kiểm tra."); }
             finally { UseWaitCursor = false; }
@@ -728,10 +738,12 @@ namespace VaTenThu
 
         void DoRestore()
         {
+            bool missing = !File.Exists(Selected);
             try
             {
                 Write("Đã khôi phục TS4_x64.exe gốc (đã xác minh hash): " + InPlace.Restore(Selected));
                 Write("Đã xoá file sao lưu và biên nhận. Muốn vá lại thì bấm Vá trực tiếp.");
+                if (missing) Write("Đây là bản lưu lúc vá. Nếu game đã cập nhật sau đó, hãy chạy Repair trong launcher trước khi chơi.");
             }
             catch (StalePatchException e)
             {

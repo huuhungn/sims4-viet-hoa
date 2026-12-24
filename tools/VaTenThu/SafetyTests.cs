@@ -50,11 +50,11 @@ class SafetyTests
             {
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                Application.Run(new MainForm(Path.Combine(root, "Game"), desktop, Path.Combine(root, "Documents"), args.Length > 2 ? args[2] : CalendarMod.Bundled));
+                Application.Run(new MainForm(Path.Combine(root, "Game"), desktop));
                 return 0;
             }
             if (args.Length == 2 && args[1] == "--sleep") { System.Threading.Thread.Sleep(60000); return 0; }
-            byte[] original = File.ReadAllBytes(args[1]);
+            byte[] original = args.Length > 1 ? File.ReadAllBytes(args[1]) : Synthetic();
             string sha = Patcher.Sha256(original);
             string game = Path.Combine(root, "Game");
             string bin = Path.Combine(game, "Game", "Bin");
@@ -99,6 +99,16 @@ class SafetyTests
             Check(OwnedFiles.Remove(output, source), "owned output and receipt removed");
             Check(!File.Exists(output) && !File.Exists(output + ".vatenThu-receipt"), "remove leaves no owned output");
             Check(!OwnedFiles.Remove(output, source), "second remove is idempotent");
+            Patcher.CreateCopy(source);
+            byte[] newer = (byte[])original.Clone(); newer[1000000] ^= 1;
+            File.WriteAllBytes(source, newer);
+            Check(Patcher.CreateCopy(source) == output && Hash(output) == Patcher.Sha256(Patcher.Patch(newer)) && OwnedFiles.IsOwned(output, source), "own copy of an older game version is replaced");
+            File.WriteAllBytes(source, original);
+            OwnedFiles.Remove(output, source);
+            Patcher.CreateCopy(source);
+            File.Delete(output);
+            Check(Patcher.CreateCopy(source) == output && OwnedFiles.IsOwned(output, source), "copy deleted by hand can be created again");
+            OwnedFiles.Remove(output, source);
             string orphan = output + ".vatenThu-receipt";
             File.WriteAllText(orphan, "interrupted receipt");
             Refuse(() => Patcher.CreateCopy(source), "interrupted receipt is not overwritten");
@@ -125,7 +135,6 @@ class SafetyTests
             Check(Shortcuts.Remove(source, desktop), "owned shortcut removed");
             Check(Patcher.Sha256(File.ReadAllBytes(existing)) == existingSha, "other preexisting shortcut unchanged");
             OwnedFiles.Remove(output, source);
-            if (args.Length > 2) CalendarChecks(root, source, source2, args[2]);
             InPlaceChecks(root, original);
             Check(Patcher.Sha256(File.ReadAllBytes(source)) == sha, "original executable byte-identical throughout");
             Check(!Directory.GetFiles(root, "*.tmp", SearchOption.AllDirectories).Any(), "no partial temporary output remains");
@@ -226,6 +235,54 @@ class SafetyTests
         Throws(() => InPlace.PatchInPlace(exe), "read-only target makes patch fail");
         File.SetAttributes(exe, FileAttributes.Normal);
         Check(Hash(exe) == originalSha && NoTemp(dir) && !File.Exists(backup) && !File.Exists(receipt), "read-only failure leaves exe byte-identical, no temp, no backup or receipt");
+        // ReplaceFile can fail after it removed the exe: the operation still ends with a working exe.
+        // The hook only simulates that state (it deletes the exe, then throws); a real ReplaceFile failure is not produced here.
+        InPlace.FailAt = "lost";
+        Check(InPlace.PatchInPlace(exe) == exe && Hash(exe) == Patcher.Sha256(expected) && Hash(backup) == originalSha && NoTemp(dir), "exe lost during the patch swap is put back patched");
+        Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha && !File.Exists(backup) && NoTemp(dir), "exe lost during the restore swap is put back original");
+        InPlace.FailAt = "lost-for-good";
+        Throws(() => InPlace.PatchInPlace(exe), "exe lost and not replaceable makes patch fail");
+        InPlace.FailAt = null;
+        Check(!File.Exists(exe) && Hash(backup) == originalSha && File.Exists(receipt), "backup and receipt survive a lost exe");
+        Check(MainForm.Candidates(dir).Single() == exe, "folder with only the backup is still offered");
+        Refuse(() => InPlace.PatchInPlace(exe), "patch refused while the exe is missing");
+        byte[] keep = File.ReadAllBytes(backup); byte[] bad = (byte[])keep.Clone(); bad[5000] ^= 1;
+        File.WriteAllBytes(backup, bad);
+        Refuse(() => InPlace.Restore(exe), "missing exe is not restored from a backup that does not match the receipt");
+        File.WriteAllBytes(backup, keep);
+        Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha && !File.Exists(backup) && !File.Exists(receipt) && NoTemp(dir), "missing exe restored from the backup");
+        // a damaged exe is never mistaken for an updated one, so its backup stays
+        InPlace.PatchInPlace(exe);
+        byte[] zeroed = (byte[])expected.Clone();
+        Array.Clear(zeroed, record - 64, zeroed.Length - record + 64); // same size, valid headers
+        foreach (byte[] cut in new[] { new byte[0], expected.Take(1000000).ToArray(), zeroed })
+        {
+            string length = cut == zeroed ? "zeroed, still " + cut.Length : cut.Length.ToString();
+            File.WriteAllBytes(exe, cut);
+            bool stale = false;
+            try { InPlace.Restore(exe); } catch (StalePatchException) { stale = true; } catch (PatchException) { }
+            Check(!stale, "damaged exe (" + length + " bytes) is not reported as updated");
+            Refuse(() => InPlace.DeleteStale(exe), "backup cleanup refused for a damaged exe (" + length + " bytes)");
+            Check(Hash(exe) == Patcher.Sha256(cut) && Hash(backup) == originalSha && File.Exists(receipt) && NoTemp(dir), "damaged exe, backup and receipt untouched");
+        }
+        File.Delete(exe);
+        Check(InPlace.Restore(exe) == exe && Hash(exe) == originalSha, "after moving the damaged exe away the backup is restored");
+        // another program replaces the exe between the check and the swap
+        byte[] newerExe = (byte[])original.Clone(); newerExe[1000000] ^= 1;
+        InPlace.BeforeSwap = () => File.WriteAllBytes(exe, newerExe);
+        Refuse(() => InPlace.PatchInPlace(exe), "patch refused when the exe changed before the swap");
+        Check(Hash(exe) == Patcher.Sha256(newerExe) && NoTemp(dir), "newer exe not overwritten by the patch");
+        InPlace.BeforeSwap = null;
+        File.Delete(backup); File.Delete(receipt); File.WriteAllBytes(exe, original);
+        InPlace.PatchInPlace(exe);
+        InPlace.BeforeSwap = () => File.WriteAllBytes(exe, newerExe);
+        Refuse(() => InPlace.Restore(exe), "restore refused when the exe changed before the swap");
+        Check(Hash(exe) == Patcher.Sha256(newerExe) && Hash(backup) == originalSha && NoTemp(dir), "newer exe not overwritten by the restore");
+        File.Delete(exe);
+        Refuse(() => InPlace.Restore(exe), "restore refused when a missing exe came back before the swap");
+        Check(Hash(exe) == Patcher.Sha256(newerExe) && Hash(backup) == originalSha && NoTemp(dir), "returned exe not overwritten by the restore");
+        InPlace.BeforeSwap = null;
+        File.Delete(backup); File.Delete(receipt); File.WriteAllBytes(exe, original);
         // update scenario: patched exe replaced by a different unpatched original (game update or Repair)
         InPlace.PatchInPlace(exe);
         byte[] updated = (byte[])original.Clone();
@@ -241,6 +298,10 @@ class SafetyTests
         Throws(() => InPlace.PatchInPlace(exe), "injected failure while patching the updated exe");
         InPlace.FailAt = null;
         Check(Hash(exe) == updatedSha && Hash(backup) == originalSha && NoTemp(dir), "stale backup kept until the new patch is built and verified");
+        InPlace.FailAt = "backup";
+        Throws(() => InPlace.PatchInPlace(exe), "injected failure after the older backup was refreshed");
+        InPlace.FailAt = null;
+        Check(Hash(exe) == updatedSha && Hash(backup) == updatedSha && NoTemp(dir), "that failure keeps the updated exe and its new backup");
         Check(InPlace.PatchInPlace(exe) == exe && Hash(backup) == updatedSha, "after update, patching again refreshes the backup to the new original");
         Check(Patcher.Sha256(File.ReadAllBytes(exe)) == Patcher.Sha256(Patcher.Patch(updated)) && File.ReadAllText(receipt).Contains("OriginalSha256=" + updatedSha) && NoTemp(dir), "updated exe patched and receipt refreshed");
         Check(InPlace.Restore(exe) == exe && Hash(exe) == updatedSha, "restore after refresh gives back the updated original");
@@ -255,33 +316,25 @@ class SafetyTests
         InPlace.Restore(exe);
         Check(Hash(exe) == originalSha && NoTemp(dir) && Directory.GetFiles(dir).Length == 1, "in-place scenarios end with only the original exe");
     }
-    static void CalendarChecks(string root, string source, string source2, string package)
+    /// <summary>A small x64 PE that holds only the locale record the patcher looks for, so the checks need no game file.</summary>
+    static byte[] Synthetic()
     {
-        string documents = Path.Combine(root, "Documents"), mods = CalendarMod.ModsDir(documents);
-        string installed = Path.Combine(mods, CalendarMod.FileName);
-        Refuse(() => CalendarMod.Install(source, package, documents), "calendar refused when Mods folder is missing");
-        Directory.CreateDirectory(mods);
-        string other = Path.Combine(mods, "player_mod.package");
-        File.WriteAllText(other, "player content");
-        Refuse(() => CalendarMod.Install(Assembly.GetExecutingAssembly().Location, package, documents), "calendar refused for another game version");
-        string bad = Path.Combine(root, "bad.package");
-        byte[] wrong = File.ReadAllBytes(package); wrong[wrong.Length - 1] ^= 1; File.WriteAllBytes(bad, wrong);
-        Refuse(() => CalendarMod.Install(source, bad, documents), "calendar refused for a package with another hash");
-        Refuse(() => CalendarMod.Install(source, Path.Combine(root, "missing.package"), documents), "calendar refused when package missing");
-        Check(!File.Exists(installed), "refusals write nothing to Mods");
-        File.WriteAllText(installed, "player file with same name");
-        Refuse(() => CalendarMod.Install(source, package, documents), "same-name player file not overwritten");
-        Refuse(() => CalendarMod.Remove(source, documents), "same-name player file not deleted");
-        Check(File.ReadAllText(installed) == "player file with same name", "same-name player file unchanged");
-        File.Delete(installed);
-        Check(CalendarMod.Install(source, package, documents) == installed && OwnedFiles.IsOwned(installed, source), "calendar installed with receipt");
-        Check(Patcher.Sha256(File.ReadAllBytes(installed)) == CalendarMod.PackageSha, "installed calendar matches release hash");
-        CalendarMod.Install(source, package, documents);
-        Check(OwnedFiles.IsOwned(installed, source), "second calendar install is idempotent");
-        Refuse(() => CalendarMod.Remove(source2, documents), "other installation cannot remove calendar");
-        Check(CalendarMod.Remove(source, documents) && !File.Exists(installed) && !File.Exists(installed + ".vatenThu-receipt"), "calendar and receipt removed");
-        Check(!CalendarMod.Remove(source, documents), "second calendar remove is idempotent");
-        Check(File.ReadAllText(other) == "player content" && Directory.GetFiles(mods).Length == 1, "other Mods content untouched");
+        const int size = 0x200000, pe = 0x80, section = pe + 264, record = 0x50000, cert = 0x400 + size;
+        byte[] b = new byte[cert + 512];
+        Action<int, int> int32 = (at, value) => BitConverter.GetBytes(value).CopyTo(b, at);
+        Action<int, int> int16 = (at, value) => BitConverter.GetBytes((ushort)value).CopyTo(b, at);
+        for (int i = 0x400; i < cert; i += 7) b[i] = (byte)(0x41 + i % 23);
+        b[0] = (byte)'M'; b[1] = (byte)'Z'; int32(60, pe); int32(pe, 0x4550);
+        int16(pe + 4, 0x8664); int16(pe + 6, 1); int16(pe + 20, 240); int16(pe + 24, 0x20b);
+        int32(pe + 24 + 60, 0x400); int32(pe + 24 + 144, cert); int32(pe + 24 + 148, 512);
+        Encoding.ASCII.GetBytes(".data").CopyTo(b, section);
+        int32(section + 8, size); int32(section + 12, 0x1000); int32(section + 16, size); int32(section + 20, 0x400);
+        byte[] locale = Encoding.Unicode.GetBytes("en^English^English^Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday^" +
+            "Mon.,Tue.,Wed.,Thur.,Fri.,Sat.,Sun.^January,February,March,April,May,June,July,August,September,October,November,December^" +
+            "Jan.,Feb.,Mar.,Apr.,May,June,July,Aug.,Sept.,Oct.,Nov.,Dec.^0^%f %l^^2^");
+        Array.Clear(b, record - 8, locale.Length + 16);
+        locale.CopyTo(b, record);
+        return b;
     }
     static int Find(byte[] data, byte[] needle)
     {
