@@ -153,7 +153,7 @@ chữ thường. Ví dụ với file `SimsVietHoa-20261225.zip` nằm trong thư
 
 ## Ghi công và giấy phép
 
-- Bản dịch được làm và kiểm tra bằng [sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
+- Dự án do [huuhungn](https://github.com/huuhungn) thực hiện và duy trì. Bản dịch được làm và kiểm tra bằng [sims4-translation-hub](https://github.com/huuhungn/sims4-translation-hub).
 - Phông chữ dựng từ [Public Sans](https://github.com/uswds/public-sans), [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) và
   [Noto Sans CJK](https://github.com/notofonts/noto-cjk), giấy phép SIL OFL 1.1. Chi tiết, gồm cả phần giữ nguyên của EA: [FONT-LICENSES.txt](tools/SimsVietHoa_Font/FONT-LICENSES.txt).
 - Mã nguồn các công cụ theo [giấy phép MIT](LICENSE).
