@@ -11,7 +11,7 @@ Needs PowerShell 7.5 or newer (.NET 9).
 param(
     [Parameter(Mandatory)][string]$Source, [Parameter(Mandatory)][string]$Out,
     [Parameter(Mandatory)][ValidatePattern('^\d{4}\.\d{2}\.\d{2}(\.\d+)?$')][string]$Version,
-    [string]$Earlier, [string]$Lib = (Join-Path ([IO.Path]::GetTempPath()) 'svh-manifest-lib')
+    [string]$Earlier, [string]$Lib = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'svh-manifest-lib')
 )
 $ErrorActionPreference = 'Stop'
 if (Test-Path $Out) { throw "$Out exists" }
@@ -21,11 +21,11 @@ $repo = 'https://github.com/huuhungn/sims4-viet-hoa'
 foreach ($p in & ([scriptblock]::Create((Get-Content -Raw "$PSScriptRoot/packages.psd1")))) {
     $id = $p.Id.ToLower(); $file = Join-Path $Lib "$id.$($p.Version).nupkg"
     if (-not (Test-Path $file)) { Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/$id/$($p.Version)/$id.$($p.Version).nupkg" -OutFile $file }
-    if ((Get-FileHash $file).Hash -ne $p.Sha256) { Remove-Item $file; throw "$($p.Id): wrong SHA-256" }
-    $zip = [IO.Compression.ZipFile]::OpenRead($file)
+    $bytes = [IO.File]::ReadAllBytes($file)   # read once: what is checked is what is loaded
+    if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)) -ne $p.Sha256) { Remove-Item $file; throw "$($p.Id): wrong SHA-256" }
+    $zip = [IO.Compression.ZipArchive]::new([IO.MemoryStream]::new($bytes))
     try {
         foreach ($e in $zip.Entries | Where-Object FullName -Like "lib/$($p.Lib)/*.dll") {
-            # Loaded from the bytes just checked, so a changed .dll next to the package is never used.
             $m = [IO.MemoryStream]::new(); $s = $e.Open(); $s.CopyTo($m); $s.Dispose(); $m.Position = 0
             if ($e.Name -notin ([AppDomain]::CurrentDomain.GetAssemblies() | ForEach-Object { "$($_.GetName().Name).dll" })) { [void][Runtime.Loader.AssemblyLoadContext]::Default.LoadFromStream($m) }
         }
