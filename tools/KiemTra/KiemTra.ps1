@@ -98,7 +98,9 @@ try {
     Add-Bad "Không kiểm tra hết được (lỗi $($_.Exception.GetType().Name)). Hãy thoát game rồi kiểm tra lại."
 }
 $head = if ($bad) { "Có $bad chỗ cần sửa." } elseif ($warn) { 'Không thấy lỗi, có chỗ nên xem lại.' } else { 'Bản cài đúng. Mở game là có chữ tiếng Việt.' }
-$report = "$head`r`n`r`n" + ($lines -join "`r`n")
+# Problems first, then hints, then what is fine: a long report hid the lines that need work.
+$groups = '[SAI]', '[CHÚ Ý]', '[ĐÚNG]' | ForEach-Object { $tag = $_; ($lines | Where-Object { $_.StartsWith($tag) }) -join "`r`n" } | Where-Object { $_ }
+$report = "$head`r`n`r`n" + ($groups -join "`r`n`r`n")
 if ($Text) { $report }
 else {
     Add-Type -AssemblyName System.Windows.Forms
