@@ -34,10 +34,14 @@ dynamics, death and ghost screens, plus a sample of the edited lines). Release 2
 and adds the stars, hearts, music notes and the few Korean, Chinese and Japanese characters the text uses, which showed
 as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). Release 2026-12-23.2 changes 181 strings (all shown in a test dialog on
 1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. Release 2026-12-25
-rewords about 53,000 strings (checked in game on 1.130.87.1020: career, aspiration and preference panels, family trees,
+rewords about 54,000 strings (checked in game on 1.130.87.1020: career, aspiration and preference panels, family trees,
 gig cards, lessons and five premade households), removes the English she/her/hers from sentences about premade Sims,
 and fixes the package name to `SimsVietHoa.package`. The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
+
+`docs/THUAT-NGU.md` lists terms the translation uses. The terms come from the maintainer's glossary, the Vietnamese from
+the labels the release ships; a term is left out when under 80% of the released sentences use that wording. The maintainer
+regenerates it with a tool that needs the translation database (not in this repository), so do not edit it by hand.
 
 ## Verifying downloads
 

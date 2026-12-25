@@ -136,6 +136,8 @@ của mod khác. Nếu không phải các trường hợp này, hãy [báo lại
 [Mở phiếu báo lỗi](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) (cần tài khoản GitHub) và chọn loại phiếu. Ảnh chụp màn hình cùng
 câu tiếng Việt bạn thấy là đủ để tìm ra câu đó; có thêm câu tiếng Anh gốc thì sửa nhanh hơn.
 
+Muốn biết một thuật ngữ được dịch thống nhất ra sao, xem [bảng thuật ngữ](docs/THUAT-NGU.md).
+
 ## Kiểm tra file tải về (verifying downloads)
 
 Chỉ tải từ [trang phát hành của repo này](https://github.com/huuhungn/sims4-viet-hoa/releases). Gói chính chỉ có file mod và file chữ, không có chương trình nào để chạy.
