@@ -1,6 +1,6 @@
 <#
-Copies a release's Mods and TuyChon folders and adds a Llama Logic manifest to each mod file, so PlumbBuddy can name the
-mod, warn when the font is missing and warn when two builds of the translation are installed. The source files stay as they are.
+Copies an unpacked release, adds a Llama Logic manifest to each mod file and updates SHA256SUMS.txt, so PlumbBuddy can name
+the mod, warn when the font is missing and warn when two builds of the translation are installed. The source files stay as they are.
 
   pwsh tools/PlumbBuddy/Add-Manifest.ps1 -Source <unpacked release> -Out <new folder> -Version 2026.12.25 [-Earlier hashes.json]
 
@@ -14,7 +14,10 @@ param(
     [string]$Earlier, [string]$Lib = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'svh-manifest-lib')
 )
 $ErrorActionPreference = 'Stop'
+# Absolute paths: .NET resolves relative ones against the folder the process started in, not the current one.
+$Source, $Out, $Lib = $Source, $Out, $Lib | ForEach-Object { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($_) }
 if (Test-Path $Out) { throw "$Out exists" }
+$work = "$Out.partial"; if (Test-Path $work) { throw "$work is left from a run that failed: delete it first" }
 $repo = 'https://github.com/huuhungn/sims4-viet-hoa'
 
 [void](New-Item -ItemType Directory -Force $Lib)
@@ -34,6 +37,7 @@ foreach ($p in & ([scriptblock]::Create((Get-Content -Raw "$PSScriptRoot/package
 
 $model = [LlamaLogic.Packages.Models.ModFileManifest.ModFileManifestModel]
 $old = if ($Earlier) { Get-Content -Raw $Earlier | ConvertFrom-Json -AsHashtable } else { @{} }
+if ($Earlier -and ('SimsVietHoa', 'SimsVietHoa_Font', 'SimsVietHoa_SaveText' | Where-Object { $_ -notin $old.Keys })) { throw "$Earlier is not a manifest-hashes.json" }
 $hashes = [ordered]@{}
 function New-Manifest($key, $name, $description) {
     $m = $model::new()
@@ -63,9 +67,9 @@ function Add-PackageManifest($path, $m, $key) {
     } finally { $pkg.Dispose() }
 }
 
-Copy-Item -Recurse $Source $Out
+Copy-Item -Recurse $Source $work
 $font = New-Manifest 'SimsVietHoa_Font' 'Sims Việt Hoá - Phông chữ' 'Phông có đủ dấu tiếng Việt cho bản Việt hoá The Sims 4.'
-Add-PackageManifest "$Out/Mods/SimsVietHoa_Font.package" $font 'SimsVietHoa_Font'
+Add-PackageManifest "$work/Mods/SimsVietHoa_Font.package" $font 'SimsVietHoa_Font'
 
 $main = New-Manifest 'SimsVietHoa' 'Sims Việt Hoá' 'Bản dịch tiếng Việt cho The Sims 4. Để ngôn ngữ game là English.'
 $l = [LlamaLogic.Packages.Models.ModFileManifest.ModFileManifestModelRepurposedLanguage]::new(); $l.GameLocale = 'en-US'; $l.ActualLocale = 'vi-VN'
@@ -73,14 +77,19 @@ $main.RepurposedLanguages.Add($l)
 $r = [LlamaLogic.Packages.Models.ModFileManifest.ModFileManifestModelRequiredMod]::new()
 $r.Name = $font.Name; $r.Creators.Add('huuhungn'); $r.Url = $font.Url; [void]$r.Hashes.Add($font.Hash)
 $main.RequiredMods.Add($r)
-Add-PackageManifest "$Out/Mods/SimsVietHoa.package" $main 'SimsVietHoa'
+Add-PackageManifest "$work/Mods/SimsVietHoa.package" $main 'SimsVietHoa'
 
-$path = "$Out/TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script"
+$path = "$work/TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script"
 $m = New-Manifest 'SimsVietHoa_SaveText' 'Sims Việt Hoá - SaveText' 'Đổi mô tả tiếng Anh có sẵn trong save cũ sang tiếng Việt. Tùy chọn.'
 $zip = [ICSharpCode.SharpZipLib.Zip.ZipFile]::new($path)
 try {
     Complete-Manifest $m 'SimsVietHoa_SaveText' ($model::GetModFileHash($zip, $m.ExcludedEntries))
     $model::SetModFileManifest($zip, $m)
 } finally { $zip.Close() }
-$hashes | ConvertTo-Json | Set-Content "$Out/manifest-hashes.json"
+$sums = Get-Content "$work/SHA256SUMS.txt" | ForEach-Object {
+    $name = $_.Substring(66); "$((Get-FileHash -LiteralPath "$work/$name").Hash.ToLower())  $name"
+}
+[IO.File]::WriteAllText("$work/SHA256SUMS.txt", ($sums -join "`n") + "`n")
+$hashes | ConvertTo-Json | Set-Content "$work/manifest-hashes.json"
+Move-Item $work $Out   # last: a folder with the final name is always complete
 $hashes.GetEnumerator() | ForEach-Object { "$($_.Key) $($_.Value[0]) replaces $($_.Value.Count - 1)" }

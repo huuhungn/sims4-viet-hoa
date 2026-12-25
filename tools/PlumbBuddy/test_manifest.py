@@ -112,9 +112,14 @@ def check(source, out, version, replaced):
         assert all(x in yml for x in replaced.get(key, []))
 
 
-def run(source, out, version, *more):
-    subprocess.run(['pwsh', '-NoProfile', '-File', str(HERE / 'Add-Manifest.ps1'), '-Source', str(source), '-Out', str(out), '-Version', version, *more],
-                   check=True, stdout=subprocess.DEVNULL)
+    listed = dict(reversed(line.split('  ', 1)) for line in (out / 'SHA256SUMS.txt').read_text().splitlines())
+    assert listed.keys() == dict(reversed(line.split('  ', 1)) for line in (source / 'SHA256SUMS.txt').read_text().splitlines()).keys()
+    assert all(hashlib.sha256((out / name).read_bytes()).hexdigest() == sha for name, sha in listed.items()), 'SHA256SUMS.txt'
+
+
+def run(source, out, version, *more, check=True):
+    return subprocess.run(['pwsh', '-NoProfile', '-File', str(HERE / 'Add-Manifest.ps1'), '-Source', str(source), '-Out', str(out), '-Version', version, *more],
+                          check=check, stdout=subprocess.PIPE, stderr=None if check else subprocess.PIPE, text=True, encoding='utf-8')
 
 
 def synthetic(folder, word):
@@ -125,6 +130,7 @@ def synthetic(folder, word):
     with zipfile.ZipFile(path, 'w') as z:
         z.writestr('vi_savetext/__init__.pyc', word)
         z.writestr('vi_savetext/texts.pyc', word * 2)
+    (folder / 'SHA256SUMS.txt').write_text(''.join(f'{hashlib.sha256((folder / f).read_bytes()).hexdigest()}  {f}\n' for f in FILES.values()))
 
 
 if __name__ == '__main__':
@@ -143,6 +149,20 @@ if __name__ == '__main__':
             first = json.loads((t / 'a2/manifest-hashes.json').read_text())
             run(t / 'b', t / 'b2', '2027.01.02.1', '-Earlier', str(t / 'a2/manifest-hashes.json'))
             check(t / 'b', t / 'b2', '2027.01.02.1', first)
+            # Nothing changed since the last release: a file must not replace itself, or PlumbBuddy reports it as two builds.
+            run(t / 'a', t / 'a4', '2026.12.26', '-Earlier', str(t / 'a2/manifest-hashes.json'))
+            check(t / 'a', t / 'a4', '2026.12.26', {})
+            # Relative paths follow the current folder, not the one PowerShell started in.
+            subprocess.run(['pwsh', '-NoProfile', '-Command', f"Set-Location '{t}'; & '{(HERE / 'Add-Manifest.ps1').resolve()}' -Source a -Out rel -Version 2026.12.25"],
+                           check=True, stdout=subprocess.DEVNULL)
+            check(t / 'a', t / 'rel', '2026.12.25', {})
+            # A run that fails leaves no folder with the final name; a wrong -Earlier file is refused.
+            (t / 'b' / FILES['SimsVietHoa_SaveText']).unlink()
+            (t / 'wrong.json').write_text('{}')
+            for out, source, more, why in (('bad1', 'b', (), 'SaveText'), ('bad2', 'a', ('-Earlier', str(t / 'wrong.json')), 'is not a manifest-hashes')):
+                r = run(t / source, t / out, '2026.12.25', *more, check=False)
+                assert r.returncode and why in r.stderr + r.stdout and not (t / out).exists(), (out, r.stderr)
+            assert not (t / 'bad2.partial').exists()
             # A build made from files that already carry a manifest replaces it and keeps the same content hash.
             run(t / 'a2', t / 'a3', '2026.12.25')
             assert json.loads((t / 'a3/manifest-hashes.json').read_text()) == first, 'the old manifest was hashed too'

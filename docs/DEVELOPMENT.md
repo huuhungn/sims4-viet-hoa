@@ -87,6 +87,7 @@ scripts is not drawn while the font package is installed. Details and licences: 
   a warning when the font package is missing, and a warning when two builds with manifests are installed together. Packages
   from before the first release with manifests cannot be recognised, and PlumbBuddy does not announce new versions.
   Pass the `manifest-hashes.json` of the last release with `-Earlier`: without it a newer font looks like a missing one.
+  Someone who updates only the text after the font changed is told that the font is missing: both files must be updated.
   The library (LlamaLogic.Packages, MIT) comes from NuGet, pinned by hash. `test_manifest.py` checks the result on its own.
 - `tools/VaTenThu`: C# source, `Build.ps1` compiles it with the .NET Framework 4 compiler that ships with Windows.
   `SafetyTests.exe <new scratch dir>` runs the safety checks on a small synthetic exe, as CI does on every pull request.
