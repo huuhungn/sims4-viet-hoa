@@ -53,10 +53,33 @@ manager = {1: live, 2: custom, 3: empty}
 save = types.SimpleNamespace(households=[saved], zones=[lot], neighborhoods=[world])
 services.household_manager = lambda: manager
 services.get_persistence_service = lambda: types.SimpleNamespace(get_save_game_data_proto=lambda: save)
-assert mod.translate_save_texts() == {'households': 1, 'saved_households': 1, 'lots': 1, 'worlds': 1}
+assert mod.translate_save_texts() == {'households': 1, 'saved_households': 1, 'lots': 1, 'worlds': 1, 'dynasties': 0}  # a game without dynasties
 assert all(x.description == value and x.untouched == 42 for x in (live, saved, lot, world))
 assert custom.description == key + ' Player addition.' and empty.description == ''
 assert not any(mod.translate_save_texts().values())
+
+
+class Dynasty:
+    def __init__(self, name, description):
+        self.name, self.description, self.sent = name, description, []
+
+    def set_name_and_description(self, name, description):
+        self.name, self.description = name, description
+
+    def distribute_dynasty_msg(self, message_type):
+        self.sent.append(message_type)
+
+
+dynasty_module = types.ModuleType('dynasty.dynasty')
+dynasty_module.DynastyMessageType = types.SimpleNamespace(UPDATE=2)
+sys.modules['dynasty'], sys.modules['dynasty.dynasty'] = types.ModuleType('dynasty'), dynasty_module
+premade, own = Dynasty('Example', key), Dynasty('Mine', key + ' Player addition.')
+services.dynasty_service = lambda: types.SimpleNamespace(_dynasties={1: premade, 2: own})
+assert mod.translate_save_texts()['dynasties'] == 1
+assert (premade.name, premade.description, premade.sent) == ('Example', value, [2])
+assert own.description == key + ' Player addition.' and own.sent == []
+assert mod.translate_save_texts()['dynasties'] == 0 and premade.sent == [2]
+services.dynasty_service = lambda: None
 services.household_manager = lambda: None
 saved.description = key
 assert mod.translate_save_texts()['saved_households'] == 1
@@ -69,7 +92,7 @@ assert Zone().on_loading_screen_animation_finished() == 'original-result' and lo
 services.get_persistence_service = lambda: types.SimpleNamespace(get_save_game_data_proto=lambda: None)
 services.household_manager = lambda: {9: item(key)}
 mod._vi_savetext()
-assert printed[-1].startswith('vi.savetext: 1 live households, 0 saved households, 0 lots, 0 worlds'), printed[-1]
+assert printed[-1].startswith('vi.savetext: 1 live households, 0 saved households, 0 lots, 0 worlds, 0 dynasties'), printed[-1]
 services.household_manager = lambda: 1 / 0
 mod._vi_savetext()
 assert printed[-1].startswith('vi.savetext failed: ZeroDivisionError'), printed[-1]
@@ -78,5 +101,5 @@ if len(sys.argv) > 1:
     for en, vi in runpy.run_path(sys.argv[1])['TEXTS'].items():
         assert mod._vi(en) == vi, en[:60]
         checked += 1
-print('PASS: hash keys, translation, custom/empty preservation, field isolation, idempotence, proto-only counts, '
+print('PASS: hash keys, translation, custom/empty preservation, field isolation, dynasties, idempotence, proto-only counts, '
       'whitespace contract, hook chaining, error isolation, console command, Python 3.7 syntax; {} known texts, {} cross-checked'.format(len(mod.TEXTS) - 1, checked))
