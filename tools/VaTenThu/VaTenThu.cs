@@ -60,7 +60,7 @@ namespace VaTenThu
             return end;
         }
 
-        static void ValidatePe(byte[] data)
+        internal static void ValidatePe(byte[] data)
         {
             if (data.Length < 64 || data[0] != 'M' || data[1] != 'Z')
                 throw new PatchException("Không phải file thực thi Windows hợp lệ.");
@@ -451,6 +451,39 @@ namespace VaTenThu
             return exe;
         }
 
+        /// <summary>One line on the state of this exe, for the player. Only reads, and lets a launcher write or replace the exe meanwhile.</summary>
+        public static string Status(string exe)
+        {
+            string backup = exe + BackupSuffix, copy = Path.Combine(Path.GetDirectoryName(exe), Patcher.OutputName);
+            try
+            {
+                foreach (string path in new[] { exe, backup, exe + ReceiptSuffix }) OwnedFiles.CheckPath(path);
+                bool hasReceipt = ReadReceipt(exe + ReceiptSuffix) != null, hasBackup = File.Exists(backup);
+                if (!File.Exists(exe))
+                    return hasBackup && hasReceipt ? "Mất TS4_x64.exe nhưng còn bản gốc đã lưu: bấm Khôi phục exe gốc." : "Không thấy TS4_x64.exe.";
+                byte[] data;
+                using (var stream = new FileStream(exe, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var memory = new MemoryStream()) { stream.CopyTo(memory); data = memory.ToArray(); }
+                if (Patcher.IsPatched(data))
+                {
+                    Patcher.ValidatePe(data);
+                    return "Đã vá: thứ trong game hiện tiếng Việt. " + (hasBackup && hasReceipt ? "Không cần làm gì thêm."
+                        : "Không còn bản gốc đã lưu: muốn bỏ bản vá thì dùng Repair của launcher.");
+                }
+                string patchedSha = Patcher.Sha256(Patcher.Patch(data));
+                if (File.Exists(copy))
+                    return Holds(copy, patchedSha) ? "File gốc chưa vá. Bản sao đã vá " + Patcher.OutputName + " khớp phiên bản game: mở game bằng bản sao đó thì thứ hiện tiếng Việt."
+                        : "Bản sao đã vá " + Patcher.OutputName + " không khớp phiên bản game hiện tại. Bấm Tạo bản sao đã vá để làm lại.";
+                if (hasBackup && !hasReceipt && !Holds(backup, Patcher.Sha256(data)))
+                    return "Chưa vá. Cạnh game có file " + Path.GetFileName(backup) + " không rõ nguồn: chuyển file đó sang nơi khác rồi bấm Vá trực tiếp.";
+                return hasBackup && hasReceipt ? "Chưa vá: game đã cập nhật hoặc Repair sau lần vá trước. Bấm Vá trực tiếp để vá lại."
+                    : "Chưa vá: thứ trong game còn tiếng Anh. Bấm Vá trực tiếp để vá.";
+            }
+            catch (PatchException e) { return "Không vá được: " + e.Message; }
+            // Only a hint at the start of the window: whatever goes wrong here must not close it. The buttons report the details.
+            catch (Exception) { return "Chưa đọc được file: chương trình khác đang dùng, hoặc thiếu quyền. Đóng launcher rồi mở lại công cụ này."; }
+        }
+
         /// <summary>Deletes only the backup and receipt this tool made, when the exe is no longer patched.</summary>
         public static bool DeleteStale(string exe)
         {
@@ -629,10 +662,19 @@ namespace VaTenThu
                 }
                 else if (File.Exists(preset)) Select(Path.GetFullPath(preset));
             }
+            Shown += delegate { ShowStatus(); exeBox.SelectedIndexChanged += delegate { ShowStatus(); }; };
             if (exeBox.Items.Count == 0) Write("Chưa tự tìm thấy game. Bấm \"Chọn…\" và chọn thư mục cài The Sims 4.");
         }
 
         void Write(string line) { log.AppendText(line + Environment.NewLine); }
+
+        void ShowStatus()
+        {
+            if (Selected == null) return;
+            Write(Selected);
+            Refresh();
+            Write("    " + InPlace.Status(Selected));
+        }
 
         string Selected { get { return exeBox.SelectedItem as string; } }
 

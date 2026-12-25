@@ -13,7 +13,7 @@ CÁCH DÙNG
 5. Mở game như bình thường (với ZLOrigin: nút Run game trong ZClient). Tên thứ hiện tiếng Việt ở lịch và đồng hồ.
 
 SAU MỖI LẦN GAME CẬP NHẬT HOẶC REPAIR
-- Game thay lại TS4_x64.exe gốc nên bản vá mất. Chỉ cần bấm "Vá trực tiếp" lần nữa; công cụ tự thay bản sao lưu cũ bằng bản gốc mới.
+- Game thay lại TS4_x64.exe gốc nên bản vá mất. Mở công cụ là thấy ngay "Đã vá" hay "Chưa vá". Chỉ cần bấm "Vá trực tiếp" lần nữa; công cụ tự thay bản sao lưu cũ bằng bản gốc mới.
 - Nếu dùng bản sao đã vá: bấm "Tạo bản sao đã vá" lần nữa. Bản sao cũ thuộc phiên bản game trước, đừng chạy tiếp.
 
 KHÔI PHỤC

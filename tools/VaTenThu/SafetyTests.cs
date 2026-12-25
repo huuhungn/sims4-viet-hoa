@@ -136,6 +136,7 @@ class SafetyTests
             Check(Patcher.Sha256(File.ReadAllBytes(existing)) == existingSha, "other preexisting shortcut unchanged");
             OwnedFiles.Remove(output, source);
             InPlaceChecks(root, original);
+            StatusChecks(root, original);
             Check(Patcher.Sha256(File.ReadAllBytes(source)) == sha, "original executable byte-identical throughout");
             Check(!Directory.GetFiles(root, "*.tmp", SearchOption.AllDirectories).Any(), "no partial temporary output remains");
             Console.WriteLine("TOTAL: " + count + " passed; 0 failed");
@@ -315,6 +316,52 @@ class SafetyTests
         Check(File.Exists(backup) && File.Exists(receipt), "refused cleanup kept the backup and receipt");
         InPlace.Restore(exe);
         Check(Hash(exe) == originalSha && NoTemp(dir) && Directory.GetFiles(dir).Length == 1, "in-place scenarios end with only the original exe");
+    }
+    static void StatusChecks(string root, byte[] original)
+    {
+        string dir = Path.Combine(root, "status");
+        Directory.CreateDirectory(dir);
+        string exe = Path.Combine(dir, "TS4_x64.exe"), backup = exe + InPlace.BackupSuffix;
+        Action<string, string> says = (start, name) => Check(InPlace.Status(exe).StartsWith(start), "status: " + name + " (" + InPlace.Status(exe) + ")");
+        says("Không thấy", "no exe");
+        File.WriteAllBytes(exe, original);
+        says("Chưa vá: thứ", "original exe");
+        File.WriteAllText(backup, "player file");
+        says("Chưa vá. Cạnh game có file", "a foreign backup file is not an earlier patch");
+        File.Delete(backup);
+        string copy = Patcher.CreateCopy(exe);
+        says("File gốc chưa vá. Bản sao", "patched copy of this version");
+        File.WriteAllBytes(copy, original);
+        says("Bản sao đã vá TS4_x64_vi_weekdays.exe không khớp", "copy of another version");
+        foreach (string file in Directory.GetFiles(dir, Patcher.OutputName + "*")) File.Delete(file);
+        InPlace.PatchInPlace(exe);
+        says("Đã vá: thứ trong game hiện tiếng Việt. Không cần", "patched exe");
+        string receipt = exe + InPlace.ReceiptSuffix, goodReceipt = File.ReadAllText(receipt);
+        File.WriteAllText(receipt, "garbage");
+        says("Không vá được: Biên nhận", "corrupt receipt");
+        File.WriteAllText(receipt, goodReceipt);
+        File.Move(backup, backup + "x");
+        says("Đã vá: thứ trong game hiện tiếng Việt. Không còn bản gốc", "patched exe, backup gone");
+        File.Move(backup + "x", backup);
+        using (new FileStream(exe, FileMode.Open, FileAccess.Read, FileShare.Read)) says("Đã vá", "exe held open by the running game");
+        using (new FileStream(exe, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite | FileShare.Delete)) says("Đã vá", "exe opened for writing by a launcher");
+        using (new FileStream(exe, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) says("Chưa đọc được", "exe locked by an update");
+        byte[] patched = File.ReadAllBytes(exe);
+        File.WriteAllBytes(exe, original);
+        says("Chưa vá: game đã cập nhật", "exe replaced by an update");
+        File.WriteAllBytes(exe, original.Take(3000).ToArray());
+        says("Không vá được", "damaged exe");
+        byte[] unknown = (byte[])original.Clone();
+        unknown[Find(original, Encoding.Unicode.GetBytes("en^English^English^"))] ^= 1;
+        File.WriteAllBytes(exe, unknown);
+        says("Không vá được: Không tìm thấy", "unsupported version");
+        File.WriteAllBytes(exe, patched.Take(patched.Length - 100).ToArray());
+        says("Không vá được", "patched exe cut short");
+        File.Delete(exe);
+        says("Mất TS4_x64.exe", "exe gone, backup kept");
+        File.WriteAllBytes(exe, patched);
+        InPlace.Restore(exe);
+        Check(Hash(exe) == Patcher.Sha256(original) && Directory.GetFiles(dir).Length == 1, "status only reads");
     }
     /// <summary>A small x64 PE that holds only the locale record the patcher looks for, so the checks need no game file.</summary>
     static byte[] Synthetic()
