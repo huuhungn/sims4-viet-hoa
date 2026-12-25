@@ -82,7 +82,7 @@ scripts is not drawn while the font package is installed. Details and licences: 
 ## Source and building
 
 - `tools/KiemTra`: the install check. `Test-KiemTra.ps1` runs it on synthetic game folders with Windows PowerShell 5.1.
-- `tools/PlumbBuddy` (trial, not used by any release yet): `Add-Manifest.ps1` copies an unpacked release and adds a
+- `tools/PlumbBuddy` (used from the first release after 2026-12-25): `Add-Manifest.ps1` copies an unpacked release and adds a
   [Llama Logic manifest](https://plumbbuddy.app) to its three mod files. PlumbBuddy users then see the mod's name and version,
   a warning when the font package is missing, and a warning when two builds with manifests are installed together. Packages
   from before the first release with manifests cannot be recognised, and PlumbBuddy does not announce new versions.
