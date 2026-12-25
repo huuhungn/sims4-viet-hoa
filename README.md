@@ -37,6 +37,10 @@ cùng loại file mod nhưng **chưa được kiểm tra**. Nếu bạn chơi tr
 1. **Để ngôn ngữ game là English** (đổi trong launcher bạn dùng để mở game). Bản dịch thay chữ tiếng Anh, nên game đang để
    ngôn ngữ khác sẽ không đổi gì.
 2. **Bật mod.** Mở game, vào *Game Options > Other*, tích *Enable Custom Content and Mods*, bấm *Apply Changes* rồi thoát game.
+   Lúc này chữ trong game còn là tiếng Anh, vị trí các mục giống ảnh dưới (chụp khi đã cài bản dịch).
+
+   ![Mục Khác trong Tùy Chọn Game, với Bật Nội Dung Tùy Chỉnh Và Mod và Cho Phép Script Mod đã tích](docs/images/game-options.jpg)
+
 3. **Giải nén** file zip vừa tải. Đừng chép thẳng file zip vào thư mục Mods.
 4. **Mở thư mục Mods của game:**
    - Windows: `Documents\Electronic Arts\The Sims 4\Mods`. Nếu máy dùng OneDrive, thư mục Documents có thể nằm trong
@@ -90,6 +94,13 @@ mục Mods. Nếu đã vá tên thứ, mở `VaTenThu.exe`, chọn đúng bản 
 đã vá thì bấm *Gỡ bản sao*).
 
 ## Lỗi thường gặp
+
+**Cách nhanh nhất trên Windows:** tải `KiemTra-<ngày>.zip` ở [trang tải về](https://github.com/huuhungn/sims4-viet-hoa/releases/latest),
+giải nén rồi mở `KiemTra.cmd`. Công cụ xem mod đã bật chưa, đủ file chưa, có đúng bản mới không, rồi chỉ chỗ cần sửa. Nó chỉ đọc,
+không thay đổi gì trên máy. Nếu Windows cảnh báo, bấm *More info* rồi *Run anyway*; mã nguồn nằm trong
+[`tools/KiemTra`](tools/KiemTra).
+
+Hoặc tự xem từng lỗi dưới đây.
 
 **Game vẫn toàn tiếng Anh.** Kiểm tra lần lượt:
 
