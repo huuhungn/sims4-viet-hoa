@@ -48,6 +48,7 @@ try {
     $x = New-Game; [void](Add-File $x 'a\b\c\d\e\f\SimsVietHoa.package'); [void](Add-File $x 'SimsVietHoa_Font.package'); Test-Case 'too many subfolders' $x 1 'nằm quá sâu'
     $x = New-Game "modsdisabled = 0`r`nscriptmodsenabled = 0"; Add-Good $x; [void](Add-File $x 'SimsVietHoa_SaveText\SimsVietHoa_SaveText.ts4script' 'PK..'); Test-Case 'script mods off with SaveText' $x 1 'Script Mods Allowed'
     $x = New-Game; Add-Good $x; [void](Add-File $x 'UI\Other_Font.package'); Test-Case 'another font' $x 0 'Có phông khác'
+    $x = New-Game "modsdisabled = 0`r`nscriptmodsenabled = 0"; Add-Good $x; [void](Add-File $x 'SimsVietHoa_SaveText\SimsVietHoa_SaveText.ts4script' 'PK..'); Test-Case 'problems come first' $x 1 "cần sửa.`r`n`r`n[SAI]"
 } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 if ($script:failed) { "$($script:failed) failed"; exit 1 }
 'All passed'
