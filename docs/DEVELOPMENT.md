@@ -19,6 +19,10 @@ Optional, separate download: `VaTenThu-<date>.zip`. Weekday names (Monday, "Thur
 `TS4_x64.exe`, which no mod can reach. `VaTenThu.exe` patches the player's own copy in place, with a backup and a
 restore button; it has to be run again after each game update or repair.
 
+Optional, separate download from the next release on: `KiemTra-<date>.zip` (`KiemTra.cmd`, `KiemTra.ps1` and the
+`SHA256SUMS.txt` of that release). It reads the player's game settings and Mods folder and says in Vietnamese what to fix.
+It changes nothing, and its report leaves out folder paths because players paste it into public issues.
+
 ## Game versions
 
 Release 2026-12-18 was checked in game on 1.130.87: translated menus, the OFL font (titles, small capitals, body
@@ -68,6 +72,7 @@ scripts is not drawn while the font package is installed. Details and licences: 
 
 ## Source and building
 
+- `tools/KiemTra`: the install check. `Test-KiemTra.ps1` runs it on synthetic game folders with Windows PowerShell 5.1.
 - `tools/VaTenThu`: C# source, `Build.ps1` compiles it with the .NET Framework 4 compiler that ships with Windows.
   `SafetyTests.exe <new scratch dir>` runs the safety checks on a small synthetic exe, as CI does on every pull request.
   Add the path of a copy of `TS4_x64.exe` to run them on real data; never point it at the game folder.
