@@ -1,4 +1,4 @@
-# Runs the SaveText, font and VaTenThu self-tests on every push and pull request.
+# Runs the SaveText, font, VaTenThu and KiemTra self-tests on every push and pull request.
 name: Test
 
 on:
@@ -45,3 +45,11 @@ jobs:
         run: |
           ./tools/VaTenThu/SafetyTests.exe "$env:RUNNER_TEMP/vatenthu-tests"
           if ($LASTEXITCODE -ne 0) { throw 'Safety tests failed.' }
+
+  kiemtra:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install check self-test on Windows PowerShell 5.1
+        shell: powershell
+        run: ./tools/KiemTra/Test-KiemTra.ps1
