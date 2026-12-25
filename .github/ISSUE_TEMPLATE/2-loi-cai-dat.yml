@@ -27,7 +27,7 @@ body:
     id: what
     attributes:
       label: Chuyện gì xảy ra?
-      description: Bạn đã làm gì, và game hiện ra sao? Nếu lỗi khi dùng VaTenThu, chép cả chữ trong khung trắng của công cụ vào đây.
+      description: Bạn đã làm gì, và game hiện ra sao? Nếu lỗi khi dùng VaTenThu, chép cả chữ trong khung trắng của công cụ vào đây. Trên Windows, chép thêm kết quả của KiemTra (KiemTra-<ngày>.zip ở trang tải về) nếu chạy được.
     validations:
       required: true
   - type: input
