@@ -75,7 +75,8 @@ $main = New-Manifest 'SimsVietHoa' 'Sims Việt Hoá' 'Bản dịch tiếng Vi�
 $l = [LlamaLogic.Packages.Models.ModFileManifest.ModFileManifestModelRepurposedLanguage]::new(); $l.GameLocale = 'en-US'; $l.ActualLocale = 'vi-VN'
 $main.RepurposedLanguages.Add($l)
 $r = [LlamaLogic.Packages.Models.ModFileManifest.ModFileManifestModelRequiredMod]::new()
-$r.Name = $font.Name; $r.Creators.Add('huuhungn'); $r.Url = $font.Url; [void]$r.Hashes.Add($font.Hash)
+$r.Name = "$($font.Name) (bản $Version)"   # the version also tells someone with an older font what is wrong
+$r.Creators.Add('huuhungn'); $r.Url = $font.Url; [void]$r.Hashes.Add($font.Hash)
 $main.RequiredMods.Add($r)
 Add-PackageManifest "$work/Mods/SimsVietHoa.package" $main 'SimsVietHoa'
 
