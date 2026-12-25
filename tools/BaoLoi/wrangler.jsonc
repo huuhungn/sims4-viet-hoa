@@ -1,0 +1,26 @@
+{
+  "name": "sims4-viet-hoa-bao-loi",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Off on purpose: invocation logs keep request details, and the page promises that no IP address is stored.
+  // Use `npx wrangler@4 tail` to watch live errors.
+  "observability": { "enabled": false },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sims4-viet-hoa-bao-loi",
+      // Printed by `wrangler d1 create`; see README.md. Local runs work with the placeholder.
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      // Any integer that no other Worker in the account uses.
+      "namespace_id": "20261225",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}
