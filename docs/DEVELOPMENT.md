@@ -9,7 +9,7 @@ The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to
 
 | File | What it does |
 | --- | --- |
-| `Mods/SimsVietHoa_<date>.package` | Translated game text (all packs). |
+| `Mods/SimsVietHoa.package` | Translated game text (all packs). Up to v2026.12.23.2 the name held the release date. |
 | `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans, Noto Sans CJK). |
 | `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
 | `HUONG-DAN.txt` | Install guide for players (Vietnamese). |
@@ -19,8 +19,8 @@ Optional, separate download: `VaTenThu-<date>.zip`. Weekday names (Monday, "Thur
 `TS4_x64.exe`, which no mod can reach. `VaTenThu.exe` patches the player's own copy in place, with a backup and a
 restore button; it has to be run again after each game update or repair.
 
-Optional, separate download from the next release on: `KiemTra-<date>.zip` (`KiemTra.cmd`, `KiemTra.ps1` and the
-`SHA256SUMS.txt` of that release). It reads the player's game settings and Mods folder and says in Vietnamese what to fix.
+Optional, separate download since release 2026-12-25: `KiemTra-<date>.zip` (`KiemTra.cmd`, `KiemTra.ps1` and the
+`SHA256SUMS.txt` from inside `SimsVietHoa-<date>.zip`, not the release-level one). It reads the player's game settings and Mods folder and says in Vietnamese what to fix.
 It changes nothing, and its report leaves out folder paths because players paste it into public issues.
 
 ## Game versions
@@ -33,7 +33,10 @@ Release 2026-12-22 updates the translated text only (checked in game on 1.130.87
 dynamics, death and ghost screens, plus a sample of the edited lines). Release 2026-12-23 updates the translated text
 and adds the stars, hearts, music notes and the few Korean, Chinese and Japanese characters the text uses, which showed
 as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). Release 2026-12-23.2 changes 181 strings (all shown in a test dialog on
-1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. The text package keeps
+1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. Release 2026-12-25
+rewords about 53,000 strings (checked in game on 1.130.87.1020: career, aspiration and preference panels, family trees,
+gig cards, lessons and five premade households), removes the English she/her/hers from sentences about premade Sims,
+and fixes the package name to `SimsVietHoa.package`. The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 ## Verifying downloads
@@ -44,15 +47,17 @@ No file in the releases is Authenticode-signed (there is no paid certificate), s
 - `VaTenThu-<date>.zip` is built by the `Build VaTenThu` workflow on a GitHub runner from `tools/VaTenThu`, and GitHub
   attests its build provenance. Check the zip or the exe with
   `gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
-- Every release lists SHA-256 checksums in `SHA256SUMS.txt`, and each zip carries its own copy.
+- Every release lists SHA-256 checksums in `SHA256SUMS.txt`, and each zip carries a list of its own files
+  (`KiemTra-<date>.zip` carries the list of the main zip instead).
 - The main zip holds no program at all, only mod files (`.package` and the optional `.ts4script`) and text.
 
 ## SaveText mod (optional)
 
 A save copies each premade household, lot and world description as plain text when the game creates it, so no
 `.package` can change those texts in an existing save. `tools/SimsVietHoa_SaveText` is a small script mod that, after a
-lot loads, replaces each description that exactly matches a known English original with its Vietnamese translation;
-differences in spacing and line breaks are ignored. It matches by a 64-bit FNV-1a hash of the normalised English text, so the mod carries no
+lot loads, replaces each description that exactly matches a known English original, or the Vietnamese text an earlier
+release of the mod wrote, with the current Vietnamese translation;
+differences in spacing and line breaks are ignored. It matches by a 64-bit FNV-1a hash of the normalised English or earlier Vietnamese text, so the mod carries no
 English game text; descriptions the player wrote are left alone. Cheat console command `vi.savetext` runs it again and
 prints counts.
 

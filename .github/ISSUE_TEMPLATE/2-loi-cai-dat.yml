@@ -27,14 +27,14 @@ body:
     id: what
     attributes:
       label: Chuyện gì xảy ra?
-      description: Bạn đã làm gì, và game hiện ra sao? Nếu lỗi khi dùng VaTenThu, chép cả chữ trong khung trắng của công cụ vào đây.
+      description: Bạn đã làm gì, và game hiện ra sao? Nếu lỗi khi dùng VaTenThu, chép cả chữ trong khung trắng của công cụ vào đây. Trên Windows, chép thêm kết quả của KiemTra (KiemTra-<ngày>.zip ở trang tải về) nếu chạy được.
     validations:
       required: true
   - type: input
     id: release
     attributes:
       label: Bản Việt hoá đang dùng
-      description: Tên file zip bạn đã tải. Nếu không còn, ghi tên file SimsVietHoa_<ngày>.package trong thư mục Mods.
+      description: Tên file zip bạn đã tải. Nếu không còn, ghi ngày bạn tải.
       placeholder: "Ví dụ: SimsVietHoa-20261223-2.zip"
     validations:
       required: true
