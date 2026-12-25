@@ -153,12 +153,12 @@ if __name__ == '__main__':
             run(t / 'a', t / 'a4', '2026.12.26', '-Earlier', str(t / 'a2/manifest-hashes.json'))
             check(t / 'a', t / 'a4', '2026.12.26', {})
             # Relative paths follow the current folder, not the one PowerShell started in.
-            subprocess.run(['pwsh', '-NoProfile', '-Command', f"Set-Location '{t}'; & '{(HERE / 'Add-Manifest.ps1').resolve()}' -Source a -Out rel -Version 2026.12.25"],
+            subprocess.run(['pwsh', '-NoProfile', '-Command', f"Set-Location '{t}'; & '{(HERE / 'Add-Manifest.ps1').resolve()}' -Source a -Out rel/ -Version 2026.12.25"],
                            check=True, stdout=subprocess.DEVNULL)
             check(t / 'a', t / 'rel', '2026.12.25', {})
             # A run that fails leaves no folder with the final name; a wrong -Earlier file is refused.
             (t / 'b' / FILES['SimsVietHoa_SaveText']).unlink()
-            (t / 'wrong.json').write_text('{}')
+            (t / 'wrong.json').write_text('{"SimsVietHoa": null, "SimsVietHoa_Font": null, "SimsVietHoa_SaveText": null}')
             for out, source, more, why in (('bad1', 'b', (), 'SaveText'), ('bad2', 'a', ('-Earlier', str(t / 'wrong.json')), 'is not a manifest-hashes')):
                 r = run(t / source, t / out, '2026.12.25', *more, check=False)
                 assert r.returncode and why in r.stderr + r.stdout and not (t / out).exists(), (out, r.stderr)

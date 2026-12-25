@@ -15,7 +15,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 # Absolute paths: .NET resolves relative ones against the folder the process started in, not the current one.
-$Source, $Out, $Lib = $Source, $Out, $Lib | ForEach-Object { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($_) }
+$Source, $Out, $Lib = $Source, $Out, $Lib | ForEach-Object { [IO.Path]::TrimEndingDirectorySeparator($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($_)) }
 if (Test-Path $Out) { throw "$Out exists" }
 $work = "$Out.partial"; if (Test-Path $work) { throw "$work is left from a run that failed: delete it first" }
 $repo = 'https://github.com/huuhungn/sims4-viet-hoa'
@@ -36,8 +36,8 @@ foreach ($p in & ([scriptblock]::Create((Get-Content -Raw "$PSScriptRoot/package
 }
 
 $model = [LlamaLogic.Packages.Models.ModFileManifest.ModFileManifestModel]
-$old = if ($Earlier) { Get-Content -Raw $Earlier | ConvertFrom-Json -AsHashtable } else { @{} }
-if ($Earlier -and ('SimsVietHoa', 'SimsVietHoa_Font', 'SimsVietHoa_SaveText' | Where-Object { $_ -notin $old.Keys })) { throw "$Earlier is not a manifest-hashes.json" }
+$old = if ($PSBoundParameters.ContainsKey('Earlier')) { Get-Content -Raw $Earlier | ConvertFrom-Json -AsHashtable } else { @{} }
+if ($PSBoundParameters.ContainsKey('Earlier') -and ('SimsVietHoa', 'SimsVietHoa_Font', 'SimsVietHoa_SaveText' | Where-Object { -not $old[$_] })) { throw "$Earlier is not a manifest-hashes.json" }
 $hashes = [ordered]@{}
 function New-Manifest($key, $name, $description) {
     $m = $model::new()
