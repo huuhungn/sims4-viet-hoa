@@ -19,7 +19,7 @@ Optional, separate download: `VaTenThu-<date>.zip`. Weekday names (Monday, "Thur
 `TS4_x64.exe`, which no mod can reach. `VaTenThu.exe` patches the player's own copy in place, with a backup and a
 restore button; it has to be run again after each game update or repair.
 
-Optional, separate download from the next release on: `KiemTra-<date>.zip` (`KiemTra.cmd`, `KiemTra.ps1` and the
+Optional, separate download since release 2026-12-25: `KiemTra-<date>.zip` (`KiemTra.cmd`, `KiemTra.ps1` and the
 `SHA256SUMS.txt` of that release). It reads the player's game settings and Mods folder and says in Vietnamese what to fix.
 It changes nothing, and its report leaves out folder paths because players paste it into public issues.
 
@@ -33,7 +33,10 @@ Release 2026-12-22 updates the translated text only (checked in game on 1.130.87
 dynamics, death and ghost screens, plus a sample of the edited lines). Release 2026-12-23 updates the translated text
 and adds the stars, hearts, music notes and the few Korean, Chinese and Japanese characters the text uses, which showed
 as empty boxes before (every line that uses them was checked in a dialog on 1.130.87). Release 2026-12-23.2 changes 181 strings (all shown in a test dialog on
-1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. The text package keeps
+1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. Release 2026-12-25
+rewords about 53,000 strings (checked in game on 1.130.87.1020: career, aspiration and preference panels, family trees,
+gig cards, lessons and five premade households), removes the English she/her/hers from sentences about premade Sims,
+and fixes the package name to `SimsVietHoa.package`. The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 ## Verifying downloads
