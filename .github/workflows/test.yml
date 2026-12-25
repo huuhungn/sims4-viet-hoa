@@ -53,3 +53,10 @@ jobs:
       - name: Install check self-test on Windows PowerShell 5.1
         shell: powershell
         run: ./tools/KiemTra/Test-KiemTra.ps1
+
+  manifest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Manifests on a synthetic release, checked without the library
+        run: python -I -X utf8 tools/PlumbBuddy/test_manifest.py
