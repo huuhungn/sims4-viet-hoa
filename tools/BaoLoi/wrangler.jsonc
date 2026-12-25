@@ -11,8 +11,8 @@
     {
       "binding": "DB",
       "database_name": "sims4-viet-hoa-bao-loi",
-      // Printed by `wrangler d1 create`; see README.md. Local runs work with the placeholder.
-      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID"
+      // Printed by `wrangler d1 create`; an identifier, not a secret. Local runs do not use it.
+      "database_id": "4c5719ff-f716-4a5d-ac2a-1f27a49e9648"
     }
   ],
   "ratelimits": [
