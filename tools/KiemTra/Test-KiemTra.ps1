@@ -52,3 +52,4 @@ try {
 } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 if ($script:failed) { "$($script:failed) failed"; exit 1 }
 'All passed'
+exit 0   # without it the exit code of the last checked case leaks to the caller
