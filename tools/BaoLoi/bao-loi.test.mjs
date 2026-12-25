@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
-import { lastFetchedId, toCsv } from './lay-bao-cao.mjs';
-import { LIMITS, MAX_BODY, MAX_PER_DAY } from './limits.mjs';
+import { lastFetchedId, newReportsSql, toCsv } from './lay-bao-cao.mjs';
+import { LIMITS, MAX_BODY, MAX_PER_DAY, MAX_STORED } from './limits.mjs';
 import * as entry from './worker.mjs';
 
 const worker = entry.default;
@@ -18,7 +18,7 @@ function makeEnv({ allow = true } = {}) {
   const keys = [];
   return {
     keys,
-    rows: () => db.prepare('SELECT * FROM reports ORDER BY id').all(),
+    rows: (sql = 'SELECT * FROM reports ORDER BY id') => db.prepare(sql).all(),
     exec: (sql) => db.exec(sql),
     LIMITER: { limit: async ({ key }) => (keys.push(key), { success: allow }) },
     DB: { prepare: (sql) => ({ bind: (...values) => ({ first: async () => db.prepare(sql).get(...values) ?? null }) }) },
@@ -45,18 +45,71 @@ test('the entry file exports only the handler, or the Workers runtime does not s
   assert.deepEqual(Object.keys(entry), ['default']);
 });
 
-test('the page renders with every field and strict headers', async () => {
+test('the page renders with every field and nothing to load', async () => {
   const response = await get(makeEnv(), '/');
   const page = await response.text();
   assert.equal(response.status, 200);
   for (const name of [...Object.keys(LIMITS), 'kind', 'link']) assert.match(page, new RegExp(` name="${name}"`));
   assert.match(page, /<html lang="vi">/);
   assert.doesNotMatch(page, /<script|<img|<link|\u2014|\u2013/);
-  const csp = response.headers.get('Content-Security-Policy');
-  assert.match(csp, /^default-src 'none'; style-src 'nonce-/);
-  assert.ok(page.includes(`<style nonce="${/nonce-([\w-]+)/.exec(csp)[1]}">`));
-  assert.equal(response.headers.get('Referrer-Policy'), 'same-origin');
-  assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff');
+});
+
+test('every page has the strict headers and its own nonce', async () => {
+  const env = makeEnv();
+  const nonces = new Set();
+  const responses = [await get(env, '/'), await get(env, '/'), await get(env, '/cam-on'), await get(env, '/x'), await post(env, {})];
+  for (const response of responses) {
+    const nonce = /<style nonce="([\w-]{20,})">/.exec(await response.text())[1];
+    nonces.add(nonce);
+    assert.equal(
+      response.headers.get('Content-Security-Policy'),
+      `default-src 'none'; style-src 'nonce-${nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+    );
+    assert.equal(response.headers.get('Strict-Transport-Security'), 'max-age=31536000');
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.equal(response.headers.get('Referrer-Policy'), 'same-origin');
+    assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff');
+  }
+  assert.equal(nonces.size, responses.length);
+  assert.equal((await post(env, valid)).headers.get('Cache-Control'), 'no-store');
+});
+
+test('the configuration stores no logs and keeps the rate limit', () => {
+  const text = readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8');
+  const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(config.observability, { enabled: false });
+  for (const name of ['logpush', 'tail_consumers', 'streaming_tail_consumers', 'env']) assert.equal(config[name], undefined, name);
+  assert.equal(config.preview_urls, false);
+  assert.deepEqual(config.ratelimits.map(({ name, simple }) => [name, simple]), [['LIMITER', { limit: 2, period: 60 }]]);
+});
+
+test('neither the report nor the IP address is logged', async (t) => {
+  const logged = [];
+  for (const name of ['log', 'info', 'warn', 'error', 'debug']) t.mock.method(console, name, (...args) => logged.push(...args));
+  const broken = makeEnv();
+  broken.exec('DROP TABLE reports');
+  await post(makeEnv(), valid);
+  await post(makeEnv(), { ...valid, seen: '' });
+  await post(makeEnv(), { ...valid, link: 'x' });
+  await post(makeEnv({ allow: false }), valid);
+  await post(broken, valid);
+  const text = logged.map((item) => (item instanceof Error ? item.stack : JSON.stringify(item))).join('\n');
+  assert.match(text, /no such table/);
+  for (const secret of [IP, ...Object.values(valid).slice(1)]) assert.ok(!text.includes(secret), secret);
+});
+
+test('without the rate limiter nothing is accepted', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const env = makeEnv();
+  delete env.LIMITER;
+  assert.equal((await post(env, valid)).status, 500);
+  assert.equal(env.rows().length, 0);
+});
+
+test('control characters are dropped, tabs and line breaks stay', async () => {
+  const env = makeEnv();
+  await post(env, { ...valid, seen: 'a\0b\x07c\x1b[0m\x7f\td\r\ne' });
+  assert.equal(env.rows()[0].seen, 'abc[0m\td\ne');
 });
 
 test('a valid report is stored without the IP address and redirects to the thank-you page', async () => {
@@ -106,10 +159,12 @@ test('other sites, missing origin headers and other content types are refused', 
   assert.equal((await post(env, valid, { Origin: 'https://evil.example' })).status, 403);
   assert.equal((await post(env, valid, { Origin: 'null' })).status, 403);
   assert.equal((await post(env, valid, { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
+  assert.equal((await post(env, valid, { 'Sec-Fetch-Site': 'same-site' })).status, 403);
   const bare = new Request(`${SITE}/`, { method: 'POST', body: new URLSearchParams(valid) });
   assert.equal((await worker.fetch(bare, env)).status, 403);
   assert.equal((await post(env, '{}', { 'Content-Type': 'application/json' })).status, 415);
   assert.equal(env.rows().length, 0);
+  assert.equal((await post(env, valid, { 'Sec-Fetch-Site': 'same-origin' })).status, 303);
 });
 
 test('a filled honeypot looks accepted and stores nothing', async () => {
@@ -133,17 +188,32 @@ test('one IPv6 network shares a rate limit', async () => {
   assert.deepEqual(env.keys, ['2001:db8:1:2', '2001:db8:1:2']);
 });
 
-test('the daily cap counts today only', async () => {
+test('the daily cap counts the UTC day only', async () => {
   const env = makeEnv();
   const fill = (when, count) =>
     env.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ${count})
       INSERT INTO reports (created_at, kind, seen, fix, place, english, release, details)
-      SELECT datetime('now', '${when}'), 'dich', 'x', '', '', '', '', '' FROM n`);
-  fill('-1 day', MAX_PER_DAY);
-  fill('+0 day', MAX_PER_DAY - 1);
+      SELECT datetime(date('now'), '${when}'), 'dich', 'x', '', '', '', '', '' FROM n`);
+  fill('-1 second', MAX_PER_DAY);
+  fill('+0 seconds', MAX_PER_DAY - 1);
+  assert.equal((await post(env, valid)).status, 303);
+  const refused = await post(env, valid);
+  assert.equal(refused.status, 503);
+  assert.match(await refused.text(), /gửi lại sau 7 giờ sáng \(giờ Việt Nam\)/);
+  assert.equal(env.rows().length, 2 * MAX_PER_DAY);
+});
+
+test('the total cap points to GitHub until the oldest reports are deleted', async () => {
+  const env = makeEnv();
+  env.exec(`INSERT INTO reports SELECT value, '2026-01-01 00:00:00', 'dich', 'x', '', '', '', '', ''
+    FROM json_each('[1, 2, ${MAX_STORED - 1}]')`);
+  assert.equal((await post(env, valid)).status, 303);
+  const refused = await post(env, valid);
+  assert.equal(refused.status, 503);
+  assert.match(await refused.text(), /gửi qua phiếu trên GitHub/);
+  env.exec('DELETE FROM reports WHERE id = 1');
   assert.equal((await post(env, valid)).status, 303);
   assert.equal((await post(env, valid)).status, 503);
-  assert.equal(env.rows().length, 2 * MAX_PER_DAY);
 });
 
 test('a database failure keeps the text and does not leak the error', async (t) => {
@@ -199,6 +269,15 @@ test('a quote after a separator cannot open a formula cell in the CSV', () => {
       }
     }
   }
+});
+
+test('the export reads only newer reports, oldest first', () => {
+  const env = makeEnv();
+  env.exec(`INSERT INTO reports (kind, seen, fix, place, english, release, details)
+    SELECT 'dich', value, '', '', '', '', '' FROM json_each('["a", "b", "c", "d"]')`);
+  // SQLite then returns rows backwards wherever ORDER BY is missing.
+  env.exec('PRAGMA reverse_unordered_selects = ON');
+  assert.deepEqual(env.rows(newReportsSql(1)).map((row) => row.seen), ['b', 'c', 'd']);
 });
 
 test('the next fetch starts after the newest file', () => {

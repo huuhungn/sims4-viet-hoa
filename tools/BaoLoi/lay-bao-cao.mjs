@@ -1,8 +1,8 @@
 // Saves the reports that were not fetched yet to a CSV file for Excel. For the maintainer only, see README.md.
-//   node lay-bao-cao.mjs            reads the live database (needs `npx wrangler@4 login`)
+//   node lay-bao-cao.mjs            reads the live database (needs `npx wrangler@4.177.0 login`)
 //   node lay-bao-cao.mjs --local    reads the database of `wrangler dev`
 import { execSync } from 'node:child_process';
-import { mkdirSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,15 +23,18 @@ export function lastFetchedId(names) {
   return Math.max(0, ...names.map((name) => Number(/^bao-cao-\d+-(\d+)\.csv$/.exec(name)?.[1] ?? 0)));
 }
 
+export function newReportsSql(last) {
+  return `SELECT ${COLUMNS.join(', ')} FROM reports WHERE id > ${last} ORDER BY id LIMIT ${PER_RUN}`;
+}
+
 function main() {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const source = process.argv.includes('--local') ? 'local' : 'remote';
   const folder = path.join(here, 'bao-cao', source);
   mkdirSync(folder, { recursive: true });
 
-  const last = lastFetchedId(readdirSync(folder));
-  const sql = `SELECT ${COLUMNS.join(', ')} FROM reports WHERE id > ${last} ORDER BY id LIMIT ${PER_RUN}`;
-  const output = execSync(`npx --yes wrangler@4 d1 execute DB --${source} --json --command "${sql}"`, {
+  const sql = newReportsSql(lastFetchedId(readdirSync(folder)));
+  const output = execSync(`npx --yes wrangler@4.177.0 d1 execute DB --${source} --json --command "${sql}"`, {
     cwd: here,
     encoding: 'utf8',
     maxBuffer: Infinity,
@@ -48,4 +51,5 @@ function main() {
   if (rows.length === PER_RUN) console.log('There may be more, run this again.');
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+// realpath: Node resolves junctions and symbolic links in import.meta.url, but not in argv.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

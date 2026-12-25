@@ -1,5 +1,5 @@
 // "Report a mistake" form: one page, one D1 table, no way to read reports from the web.
-import { LIMITS, MAX_BODY, MAX_PER_DAY } from './limits.mjs';
+import { LIMITS, MAX_BODY, MAX_PER_DAY, MAX_STORED } from './limits.mjs';
 import { errorPage, formPage, thanksPage } from './pages.mjs';
 
 const REQUIRED = {
@@ -62,7 +62,12 @@ async function submit(request, env) {
       return retry(429, 'Bạn gửi hơi nhanh. Nội dung vẫn còn bên dưới, chờ một phút rồi bấm gửi lại.', { 'Retry-After': '60' });
     }
     if (!(await store(env.DB, values))) {
-      return retry(503, 'Hôm nay phiếu đã nhận đủ số báo lỗi trong ngày. Hãy chép lại nội dung bên dưới để gửi vào ngày mai.');
+      return retry(
+        503,
+        (await isFull(env.DB))
+          ? 'Phiếu này tạm thời không nhận thêm báo lỗi. Hãy chép lại nội dung bên dưới và gửi qua phiếu trên GitHub ở đầu trang.'
+          : 'Hôm nay phiếu đã nhận đủ số báo lỗi trong ngày. Hãy chép lại nội dung bên dưới và gửi lại sau 7 giờ sáng (giờ Việt Nam).',
+      );
     }
   } catch (error) {
     console.error('Report not stored:', error.message);
@@ -71,18 +76,26 @@ async function submit(request, env) {
   return thanks();
 }
 
-// One statement, so two reports sent at the same moment cannot both take the last place of the day.
+// Reads two rows instead of the whole table. Rows deleted between the oldest and the newest still count.
+const STORED = 'coalesce((SELECT max(id) FROM reports) - (SELECT min(id) FROM reports) + 1, 0)';
+
+// One statement, so two reports sent at the same moment cannot both take the last place.
 async function store(db, { kind, seen, fix, place, english, release, details }) {
   const row = await db
     .prepare(
       `INSERT INTO reports (kind, seen, fix, place, english, release, details)
        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
        WHERE (SELECT count(*) FROM reports WHERE created_at >= date('now')) < ?8
+         AND ${STORED} < ?9
        RETURNING id`,
     )
-    .bind(kind, seen, fix, place, english, release, details, MAX_PER_DAY)
+    .bind(kind, seen, fix, place, english, release, details, MAX_PER_DAY, MAX_STORED)
     .first();
   return row !== null;
+}
+
+async function isFull(db) {
+  return (await db.prepare(`SELECT ${STORED} >= ?1 AS yes`).bind(MAX_STORED).first()).yes === 1;
 }
 
 // Every current browser sends at least one of the two headers with a form; a request with neither is refused.

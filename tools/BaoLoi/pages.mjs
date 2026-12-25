@@ -153,7 +153,7 @@ ${field('english', 'Câu tiếng Anh gốc (nếu biết)', { rows: 2, attribute
 <h2>Lỗi cài đặt</h2>
 <p class="hint">Hãy xem mục <a href="${FAQ}" target="_blank" rel="noopener">Lỗi thường gặp (mở thẻ mới)</a> trước, phần lớn trường hợp có cách sửa ở đó. Trên Windows, công cụ KiemTra ở <a href="${REPO}/releases/latest" target="_blank" rel="noopener">trang tải về (mở thẻ mới)</a> tự tìm chỗ sai.</p>
 ${field('details', 'Chuyện gì xảy ra? (bắt buộc)', {
-  hint: 'Bạn đã làm gì, và game hiện ra sao? Nếu có kết quả của KiemTra hoặc chữ trong khung trắng của VaTenThu, dán cả vào đây.',
+  hint: 'Bạn đã làm gì, và game hiện ra sao? Nếu có kết quả của KiemTra hoặc chữ trong khung trắng của VaTenThu, dán cả vào đây. Xoá tên người dùng Windows nếu có trong đường dẫn (C:\\Users\\...).',
   rows: 8,
 })}
 </section>
