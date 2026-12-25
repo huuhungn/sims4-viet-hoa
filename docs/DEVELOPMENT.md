@@ -39,8 +39,9 @@ gig cards, lessons and five premade households), removes the English she/her/her
 and fixes the package name to `SimsVietHoa.package`. The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
-`docs/THUAT-NGU.md` lists the terms the translation uses. It is generated from the labels the release ships, so a term
-appears only when the released text uses it uniformly. Regenerate it with each release instead of editing it.
+`docs/THUAT-NGU.md` lists terms the translation uses. The terms come from the maintainer's glossary, the Vietnamese from
+the labels the release ships; a term is left out when under 80% of the released sentences use that wording. The maintainer
+regenerates it with a tool that needs the translation database (not in this repository), so do not edit it by hand.
 
 ## Verifying downloads
 

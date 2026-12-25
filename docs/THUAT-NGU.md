@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 25/12/2026, gồm 291 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 25/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -16,7 +16,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Arts Center | Trung Tâm Nghệ Thuật |
 | Aspiration | Khát Vọng |
 | Bassinet | Nôi |
-| Bell Tower | Tháp Chuông |
 | Bluebells | Hoa Chuông Xanh |
 | Bonfire | Lửa Trại |
 | Bubble Blower | Máy Thổi Bong Bóng |
@@ -36,7 +35,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Christmas | Giáng Sinh |
 | Civil Designer | Nhà Thiết Kế Dân Dụng |
 | Cloning Machine | Máy Nhân Bản |
-| Close Sentiment | Cảm Xúc Đọng Lại Thân Thiết |
 | Club | Câu Lạc Bộ |
 | Club Perks | Đặc Quyền Câu Lạc Bộ |
 | Club Vibe | Rung Cảm Câu Lạc Bộ |
@@ -104,7 +102,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Foxbury Spirit Squad | Đội Cổ Vũ Foxbury |
 | FutureSim Labs | Phòng Thí Nghiệm FutureSim |
 | Galactic Credits | Credit Ngân Hà |
-| Gallery | Thư Viện |
 | Gemology | Ngọc Học |
 | Glaswood Tree | Cây Glaswood |
 | Glow and Flow Festival | Lễ Hội Glow and Flow |
@@ -131,7 +128,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Infant | Trẻ Sơ Sinh |
 | Infection Scanner | Máy Quét Nhiễm Trùng |
 | Inheritance Lawyer | Luật Sư Thừa Kế |
-| Interior Decorator | Nhà Trang Trí Nội Thất |
 | Invention Constructor | Máy Sáng Chế |
 | Jelly Butterfly | Bướm Thạch |
 | Karaoke Machine | Máy Karaoke |
@@ -143,7 +139,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Live Houseplants | Cây Cảnh Sống |
 | Live Mode | Chế Độ Sống |
 | Loner | Thích Ở Một Mình |
-| Lordem | Lãnh Chúa |
 | Lost Legacies | Di Sản Thất Lạc |
 | Lot Challenge | Thử Thách Lô Đất |
 | Lovebug | Người Si Tình |
@@ -179,7 +174,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Nature Soundscapes | Âm Thanh Thiên Nhiên |
 | Naturopath Care | Chăm Sóc Tự Nhiên |
 | Naturopath Career | Sự Nghiệp Thầy Thuốc Tự Nhiên |
-| Newborn | Trẻ Mới Sinh |
 | Night Market | Chợ Đêm |
 | Noble | Quý Tộc |
 | Noble Career | Sự Nghiệp Quý Tộc |
@@ -189,14 +183,12 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Noncommittal | Không Ràng Buộc |
 | Omiscan Temple | Đền Omiscan |
 | Oracle | Nhà Tiên Tri |
-| Outlaw | Kẻ Ngoài Vòng Pháp Luật |
 | Pack Settings | Cài Đặt Gói |
 | Paint Mode | Chế Độ Vẽ |
 | Paranormal Investigator | Điều Tra Viên Tâm Linh |
 | Perfectionist | Cầu Toàn |
 | Pet Training | Huấn Luyện Thú Cưng |
 | Pipe Organ | Đàn Organ Ống |
-| Planter Box | Thùng Trồng Cây |
 | PlantSim | Sim Thực Vật |
 | PlantSim Challenge | Thử Thách Sim Thực Vật |
 | Plasma Pack | Gói Huyết |
@@ -205,7 +197,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Professional Athlete | Vận Động Viên Chuyên Nghiệp |
 | Professorial | Uyên Bác |
 | Project Manager | Quản Lý Dự Án |
-| Property Owner | Chủ Sở Hữu |
 | Pub Owner | Chủ Quán Rượu |
 | Public Relations | Quan Hệ Công Chúng |
 | Pufferfish | Cá Nóc |
@@ -245,7 +236,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Sim of Honor | Sim Danh Dự |
 | Simoleons | Simoleon |
 | Sims | Sim |
-| Sims Delivery | Chuyển Phát Sim |
 | Skating Rink | Sân Trượt |
 | Skill | Kỹ Năng |
 | Small Business | Doanh Nghiệp Nhỏ |
@@ -259,14 +249,11 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Spellcaster | Pháp Sư |
 | Spellcaster Charge | Nạp Phép Pháp Sư |
 | Spice Festival | Lễ Hội Gia Vị |
-| Spicy Treat | Bánh Thưởng Vị Cay |
 | Spore Filter | Bộ Lọc Bào Tử |
 | Squeamish | Dễ Kinh Tởm |
-| Starlight Accolade | Giải Starlight |
 | Statue of Madre Cosecha | Tượng Madre Cosecha |
 | Storyteller | Người Kể Chuyện |
 | Sugar Skull | Đầu Lâu Đường |
-| Sugar Skulls | Đầu Lâu Đường |
 | Sun Resistance | Kháng Nắng |
 | Survivalist | Người Sinh Tồn |
 | Swordsmanship | Kiếm Thuật |
