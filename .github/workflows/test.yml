@@ -1,4 +1,4 @@
-# Runs the SaveText, font, VaTenThu and KiemTra self-tests on every push and pull request.
+# Runs the SaveText, font, VaTenThu, KiemTra and report form self-tests on every push and pull request.
 name: Test
 
 on:
@@ -60,3 +60,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Manifests on a synthetic release, checked without the library
         run: python -I -X utf8 tools/PlumbBuddy/test_manifest.py
+
+  baoloi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Report form self-test on an in-memory database
+        run: node --test tools/BaoLoi/bao-loi.test.mjs
