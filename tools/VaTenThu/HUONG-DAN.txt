@@ -1,4 +1,4 @@
-﻿VÁ TÊN THỨ TIẾNG VIỆT - THE SIMS 4 (bản 3.1)
+﻿VÁ TÊN THỨ TIẾNG VIỆT - THE SIMS 4 (bản 3.2)
 
 CHỌN CÁCH NÀO
 - Đã thử trong game khi mở bằng ZLOrigin. EA App và Steam CHƯA được thử: nếu launcher không chịu mở game sau khi vá, bấm "Khôi phục exe gốc".
@@ -38,7 +38,7 @@ KIỂM NGUỒN GỐC
       gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa
   Kết quả "Verification succeeded" nghĩa là file đúng do workflow của repo đó build, không bị sửa sau đó.
 - Không có GitHub CLI: đối chiếu mã SHA-256 của file với SHA256SUMS.txt (PowerShell: Get-FileHash VaTenThu.exe).
-- Chuột phải VaTenThu.exe > Properties > Details: ghi SimsVietHoa, phiên bản 3.1.0.0.
+- Chuột phải VaTenThu.exe > Properties > Details: ghi SimsVietHoa, phiên bản 3.2.0.0.
 
 MÃ NGUỒN
 - Mã nguồn và bộ kiểm thử nằm trong repo phát hành, thư mục tools/VaTenThu.
