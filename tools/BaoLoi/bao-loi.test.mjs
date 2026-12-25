@@ -180,8 +180,24 @@ test('the CSV opens in Excel without running formulas', () => {
   const csv = toCsv([row]);
   assert.ok(csv.startsWith('\uFEFF"id","created_at",'));
   assert.ok(csv.endsWith('\r\n'));
-  for (const cell of [`"'=1+1"`, `"' @SUM(A1)"`, `"a;'=cmd|x"`, `"He said ""hi"""`, `"\t'-1"`, `"dòng 1\n\n'+2"`]) {
+  for (const cell of [`"'=1+1"`, `" '@SUM(A1)"`, `"a;'=cmd|x"`, `"He said ”hi”"`, `"\t'-1"`, `"dòng 1\n\n'+2"`]) {
     assert.ok(csv.includes(cell), cell);
+  }
+});
+
+test('a quote after a separator cannot open a formula cell in the CSV', () => {
+  const cellOf = (seen) => toCsv([{ id: 1, seen }]).split('"1","undefined","undefined",')[1].split(',"undefined"')[0];
+  assert.equal(cellOf('a;"=1+1'), `"a;”'=1+1"`);
+  assert.equal(cellOf('a\n"=1+1'), `"a\n”'=1+1"`);
+  for (const start of ['', ';', '\t', '\n', '\r\n']) {
+    for (const gap of ['', '"', '""', ' "', '" ', '\n"', '" ;"']) {
+      for (const sign of '=+-@') {
+        const cell = cellOf(`${start}${gap}${sign}1`).slice(1, -1);
+        assert.ok(!cell.includes('"'));
+        // Every place where a new cell can start, whichever way the file is split.
+        for (const part of cell.split(/[;\t\r\n]/)) assert.doesNotMatch(part, /^[\s”]*[=+\-@]/);
+      }
+    }
   }
 });
 

@@ -44,8 +44,8 @@ For a later change to the code, only step 5 is needed; after a new file in `migr
 
 `node lay-bao-cao.mjs` saves the reports that were not fetched yet to `bao-cao/remote/bao-cao-<first id>-<last id>.csv`.
 Keep these files (or at least the newest): their names tell the script where to continue. Delete the folder to fetch everything again.
-The files open in Excel. If everything lands in one column, use *Data > From Text/CSV*. A `'` before `=`, `+`, `-` or `@` was added
-by the script so that Excel does not run the text as a formula.
+The files open in Excel. If everything lands in one column, use *Data > From Text/CSV*. The script writes every `"` as `”`
+and adds a `'` before a leading `=`, `+`, `-` or `@`, so that Excel does not run the text as a formula. D1 keeps the original text.
 
 ## Delete old reports
 

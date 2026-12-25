@@ -9,11 +9,12 @@ import { fileURLToPath } from 'node:url';
 const COLUMNS = ['id', 'created_at', 'kind', 'seen', 'fix', 'place', 'english', 'release', 'details'];
 const PER_RUN = 500;
 
-// Excel runs a cell that starts with one of these characters as a formula. The quote mark goes after every ";", tab and
-// line break too: where Excel's list separator is ";" it would start a new cell there. D1 keeps the untouched text.
+// Excel runs a cell that starts with one of these characters as a formula, so they get a ' in front. That happens after
+// every ";", tab and line break too: where Excel's list separator is ";" a new cell would start there. A " becomes a
+// typographic quote, so no value can open or close a quoted cell under either separator. D1 keeps the untouched text.
 export function toCsv(rows) {
   const cell = (value) =>
-    `"${String(value).replace(/(^|[;\t\r\n])([^\S\t\r\n]*[=+\-@＝＋－＠])/g, "$1'$2").replaceAll('"', '""')}"`;
+    `"${String(value).replaceAll('"', '”').replace(/(?<=(?:^|[;\t\r\n])[\s”]*)[=+\-@＝＋－＠]/g, "'$&")}"`;
   return `\uFEFF${[COLUMNS, ...rows.map((row) => COLUMNS.map((name) => row[name]))].map((line) => `${line.map(cell).join(',')}\r\n`).join('')}`;
 }
 
