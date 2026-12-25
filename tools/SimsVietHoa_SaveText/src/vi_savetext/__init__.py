@@ -1,6 +1,6 @@
 """SimsVietHoa SaveText: Vietnamese for the premade texts a save stores as literal English.
 
-A save copies premade household, lot and world descriptions as plain text when the game creates it, so the
+A save copies premade household, lot, world and dynasty descriptions as plain text when the game creates it, so the
 translation package cannot reach them. After each zone load this replaces every text that exactly matches a known
 English original, or the Vietnamese text of an earlier release (whitespace ignored, matched by hash), with its
 current Vietnamese translation, in the live households and in the save data
@@ -31,7 +31,7 @@ def _vi(text):
 
 
 def translate_save_texts():
-    counts = {'households': 0, 'saved_households': 0, 'lots': 0, 'worlds': 0}
+    counts = {'households': 0, 'saved_households': 0, 'lots': 0, 'worlds': 0, 'dynasties': 0}
     household_manager = services.household_manager()
     if household_manager is not None:
         for household in household_manager.values():
@@ -47,7 +47,24 @@ def translate_save_texts():
                 if new:
                     item.description = new
                     counts[key] += 1
+    counts['dynasties'] = _translate_dynasties()
     return counts
+
+
+def _translate_dynasties():
+    """Live dynasties only: the game writes them into the save itself. Older game versions have no dynasty service."""
+    service = getattr(services, 'dynasty_service', lambda: None)()
+    if service is None:
+        return 0
+    from dynasty.dynasty import DynastyMessageType
+    count = 0
+    for dynasty in list(service._dynasties.values()):
+        new = _vi(dynasty.description)
+        if new:
+            dynasty.set_name_and_description(dynasty.name, new)
+            dynasty.distribute_dynasty_msg(DynastyMessageType.UPDATE)  # the interface keeps its own copy
+            count += 1
+    return count
 
 
 _original = Zone.on_loading_screen_animation_finished
@@ -70,7 +87,7 @@ def _vi_savetext(_connection=None):
     output = sims4.commands.CheatOutput(_connection)
     try:
         counts = translate_save_texts()
-        output('vi.savetext: {} live households, {} saved households, {} lots, {} worlds -> Vietnamese ({} known texts)'.format(
-            counts['households'], counts['saved_households'], counts['lots'], counts['worlds'], len(TEXTS)))
+        output('vi.savetext: {} live households, {} saved households, {} lots, {} worlds, {} dynasties -> Vietnamese ({} known texts)'.format(
+            counts['households'], counts['saved_households'], counts['lots'], counts['worlds'], counts['dynasties'], len(TEXTS)))
     except Exception as error:
         output('vi.savetext failed: {!r}'.format(error))

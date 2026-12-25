@@ -11,7 +11,7 @@ The main download, `SimsVietHoa-<date>.zip`, holds only mod files: no program to
 | --- | --- |
 | `Mods/SimsVietHoa.package` | Translated game text (all packs). Up to v2026.12.23.2 the name held the release date. |
 | `Mods/SimsVietHoa_Font.package` | Vietnamese UI font, drawn only from SIL OFL fonts (Public Sans, Noto Sans, Noto Sans CJK). |
-| `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot and world descriptions that a save stores as English text. |
+| `TuyChon/SimsVietHoa_SaveText/SimsVietHoa_SaveText.ts4script` | Optional script mod: translates the premade household, lot, world and dynasty descriptions that a save stores as plain text. |
 | `HUONG-DAN.txt` | Install guide for players (Vietnamese). |
 | `FONT-LICENSES.txt`, `SHA256SUMS.txt` | Font licences and checksums. |
 
@@ -57,7 +57,7 @@ No file in the releases is Authenticode-signed (there is no paid certificate), s
 
 ## SaveText mod (optional)
 
-A save copies each premade household, lot and world description as plain text when the game creates it, so no
+A save copies each premade household, lot, world and dynasty description as plain text when the game creates it, so no
 `.package` can change those texts in an existing save. `tools/SimsVietHoa_SaveText` is a small script mod that, after a
 lot loads, replaces each description that exactly matches a known English original, or the Vietnamese text an earlier
 release of the mod wrote, with the current Vietnamese translation;
