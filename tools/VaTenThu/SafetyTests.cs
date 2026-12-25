@@ -136,6 +136,7 @@ class SafetyTests
             Check(Patcher.Sha256(File.ReadAllBytes(existing)) == existingSha, "other preexisting shortcut unchanged");
             OwnedFiles.Remove(output, source);
             InPlaceChecks(root, original);
+            StatusChecks(root, original);
             Check(Patcher.Sha256(File.ReadAllBytes(source)) == sha, "original executable byte-identical throughout");
             Check(!Directory.GetFiles(root, "*.tmp", SearchOption.AllDirectories).Any(), "no partial temporary output remains");
             Console.WriteLine("TOTAL: " + count + " passed; 0 failed");
@@ -315,6 +316,33 @@ class SafetyTests
         Check(File.Exists(backup) && File.Exists(receipt), "refused cleanup kept the backup and receipt");
         InPlace.Restore(exe);
         Check(Hash(exe) == originalSha && NoTemp(dir) && Directory.GetFiles(dir).Length == 1, "in-place scenarios end with only the original exe");
+    }
+    static void StatusChecks(string root, byte[] original)
+    {
+        string dir = Path.Combine(root, "status");
+        Directory.CreateDirectory(dir);
+        string exe = Path.Combine(dir, "TS4_x64.exe"), backup = exe + InPlace.BackupSuffix;
+        Action<string, string> says = (start, name) => Check(InPlace.Status(exe).StartsWith(start), "status: " + name + " (" + InPlace.Status(exe) + ")");
+        says("Không thấy", "no exe");
+        File.WriteAllBytes(exe, original);
+        says("Chưa vá: thứ", "original exe");
+        File.WriteAllText(backup, "player file");
+        says("Chưa vá: thứ", "a foreign backup file is not an earlier patch");
+        File.Delete(backup);
+        InPlace.PatchInPlace(exe);
+        says("Đã vá", "patched exe");
+        using (new FileStream(exe, FileMode.Open, FileAccess.Read, FileShare.Read)) says("Đã vá", "exe held open by the running game");
+        using (new FileStream(exe, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) says("Chưa đọc được", "exe locked by an update");
+        byte[] patched = File.ReadAllBytes(exe);
+        File.WriteAllBytes(exe, original);
+        says("Chưa vá: game đã cập nhật", "exe replaced by an update");
+        File.WriteAllBytes(exe, original.Take(3000).ToArray());
+        says("Không vá được", "damaged exe");
+        File.Delete(exe);
+        says("Mất TS4_x64.exe", "exe gone, backup kept");
+        File.WriteAllBytes(exe, patched);
+        InPlace.Restore(exe);
+        Check(Hash(exe) == Patcher.Sha256(original) && Directory.GetFiles(dir).Length == 1, "status only reads");
     }
     /// <summary>A small x64 PE that holds only the locale record the patcher looks for, so the checks need no game file.</summary>
     static byte[] Synthetic()

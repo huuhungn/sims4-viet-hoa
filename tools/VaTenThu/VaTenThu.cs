@@ -451,6 +451,25 @@ namespace VaTenThu
             return exe;
         }
 
+        /// <summary>One line on the state of this exe, for the player. Only reads, also while the game runs.</summary>
+        public static string Status(string exe)
+        {
+            bool backup = File.Exists(exe + BackupSuffix) && File.Exists(exe + ReceiptSuffix);
+            if (!File.Exists(exe))
+                return backup ? "Mất TS4_x64.exe nhưng còn bản gốc đã lưu: bấm Khôi phục exe gốc." : "Không thấy TS4_x64.exe.";
+            try
+            {
+                byte[] data = ReadExe(exe);
+                if (Patcher.IsPatched(data)) return "Đã vá: thứ trong game hiện tiếng Việt. Không cần làm gì thêm.";
+                Patcher.Patch(data);
+                return backup ? "Chưa vá: game đã cập nhật hoặc Repair sau lần vá trước. Bấm Vá trực tiếp để vá lại."
+                    : "Chưa vá: thứ trong game còn tiếng Anh. Bấm Vá trực tiếp để vá.";
+            }
+            catch (PatchException e) { return "Không vá được file này: " + e.Message; }
+            catch (IOException e) { return "Chưa đọc được file: " + e.Message; }
+            catch (UnauthorizedAccessException e) { return "Chưa đọc được file: " + e.Message; }
+        }
+
         /// <summary>Deletes only the backup and receipt this tool made, when the exe is no longer patched.</summary>
         public static bool DeleteStale(string exe)
         {
@@ -629,10 +648,18 @@ namespace VaTenThu
                 }
                 else if (File.Exists(preset)) Select(Path.GetFullPath(preset));
             }
+            Shown += delegate { ShowStatus(); exeBox.SelectedIndexChanged += delegate { ShowStatus(); }; };
             if (exeBox.Items.Count == 0) Write("Chưa tự tìm thấy game. Bấm \"Chọn…\" và chọn thư mục cài The Sims 4.");
         }
 
         void Write(string line) { log.AppendText(line + Environment.NewLine); }
+
+        void ShowStatus()
+        {
+            if (Selected == null) return;
+            Refresh();
+            Write(Selected + Environment.NewLine + "    " + InPlace.Status(Selected));
+        }
 
         string Selected { get { return exeBox.SelectedItem as string; } }
 
