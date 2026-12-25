@@ -60,8 +60,8 @@ Hướng dẫn này cũng có trong file `HUONG-DAN.txt` của gói tải về.
 2. Chép hai file mới vào thư mục Mods, chọn ghi đè nếu máy hỏi. Tên file luôn giữ nguyên.
 3. Nếu bạn từng cài bản 23/12/2026 trở về trước: xoá file `SimsVietHoa_<ngày>.package` cũ (tên có ngày) trong thư mục Mods. Chỉ
    phải làm một lần này, nếu không thì hai bản dịch sẽ nằm cạnh nhau.
-4. Nếu đang dùng mod SaveText: chép đè cả file `SimsVietHoa_SaveText.ts4script` mới trong thư mục `TuyChon`. File cũ không biết
-   câu dịch mới.
+4. Nếu đang dùng mod SaveText: chép cả thư mục `TuyChon/SimsVietHoa_SaveText` mới vào thư mục Mods, chọn ghi đè. Đừng chép riêng file
+   `.ts4script` ra ngoài thư mục đó, nếu không thì bản cũ vẫn còn. File cũ không biết câu dịch mới.
 
 **Khi game cập nhật:** game tự tắt mod sau mỗi lần cập nhật. Hãy bật lại như bước 2 phần Cài đặt (thêm *Script Mods Allowed* nếu dùng SaveText)
 **trước khi lưu game**, vì lưu lúc mod đang tắt có thể làm mất đồ tùy chỉnh khác trong save
