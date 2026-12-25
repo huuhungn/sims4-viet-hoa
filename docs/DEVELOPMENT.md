@@ -81,7 +81,7 @@ scripts is not drawn while the font package is installed. Details and licences: 
 
 ## Source and building
 
-- `tools/BaoLoi`: a web form to report a mistake without a GitHub account, not deployed yet. See its [README](../tools/BaoLoi/README.md).
+- `tools/BaoLoi`: a web form to report a mistake without a GitHub account, live at <https://sims4-viet-hoa-bao-loi.huuhungn.workers.dev>. See its [README](../tools/BaoLoi/README.md).
 - `tools/KiemTra`: the install check. `Test-KiemTra.ps1` runs it on synthetic game folders with Windows PowerShell 5.1.
 - `tools/PlumbBuddy` (used from the first release after 2026-12-25): `Add-Manifest.ps1` copies an unpacked release and adds a
   [Llama Logic manifest](https://plumbbuddy.app) to its three mod files. PlumbBuddy users then see the mod's name and version,

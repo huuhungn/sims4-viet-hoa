@@ -133,8 +133,11 @@ của mod khác. Nếu không phải các trường hợp này, hãy [báo lại
 
 ## Báo câu dịch sai
 
-[Mở phiếu báo lỗi](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) (cần tài khoản GitHub) và chọn loại phiếu. Ảnh chụp màn hình cùng
-câu tiếng Việt bạn thấy là đủ để tìm ra câu đó; có thêm câu tiếng Anh gốc thì sửa nhanh hơn.
+- **Không cần tài khoản:** [điền phiếu báo lỗi trên web](https://sims4-viet-hoa-bao-loi.huuhungn.workers.dev). Phiếu chỉ nhận chữ, không nhận ảnh, và không có chỗ trả lời lại bạn.
+- **Có tài khoản GitHub:** [mở phiếu trên GitHub](https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose) và chọn loại phiếu. Phiếu này gửi được ảnh chụp
+  màn hình và bạn sẽ thấy câu trả lời.
+
+Câu tiếng Việt bạn thấy là đủ để tìm ra câu đó; có thêm câu tiếng Anh gốc thì sửa nhanh hơn.
 
 Muốn biết một thuật ngữ được dịch thống nhất ra sao, xem [bảng thuật ngữ](docs/THUAT-NGU.md).
 
