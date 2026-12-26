@@ -1095,24 +1095,29 @@ LOT_NAMES = {
 0xfdd45f6ceea597af: 'Số 1 Đường Mari Shores',
 }
 
-# Same hash, for the names of premade households. Family names stay as they are.
+# Same hash, for the names of premade households. Family names stay as they are. The game puts its own word for
+# family or household in front, so the names must not repeat it; the wording that did is replaced too.
 HOUSEHOLD_NAMES = {
 0x04ae2d034d5f6eb0: 'Ông Già Tuyết',
-0x06bd4cdae9f40c85: 'Gia Đình Grove',
+0x06bd4cdae9f40c85: 'Grove',
 0x134bb218fda4831e: 'Bộ Đôi Làm Nectar',
 0x15d14219b091792d: 'Bạn Thân Mãi Mãi',
 0x18dde68104c96e7d: 'Tinh Thần Tự Do',
 0x1c441bc9f559bb6f: 'Huyền Thoại Karaoke',
 0x1e610652a9cf78c7: 'Những Tín Đồ Thân Thiện',
 0x21916beeb28e5458: 'Đôi Bạn Huyền Ảo',
-0x353360e37c63e0c8: 'Hộ Gia Đình Nghệ Thuật Eclectic',
+0x353360e37c63e0c8: 'Nghệ Thuật Eclectic',
+0x49fabf2c1677b93f: 'Watson',
+0x503496cc2469bc9a: 'Charm',
 0x760e591c1397ea6e: 'Bá Tước Vladislaus Straud IV',
 0x7e3621948632c531: 'Thị Trưởng Whiskers',
-0x7ee1a97f20882100: 'Gia Đình Charm',
+0x7ee1a97f20882100: 'Charm',
 0x907541966eeef1c2: 'Những Người Ở Chung Nhà Sành Điệu',
-0x9cc8b8b966e497cb: 'Gia Đình Watson',
+0x98474d6bb2a42712: 'Grove',
+0x9cc8b8b966e497cb: 'Watson',
 0xa6dda6b651dfbb45: 'Những Người Hẹn Hò Năng Động',
 0xaa31ec2da1380d3c: 'Cộng Đồng Addam',
+0xac6e8fc88426337f: 'Nghệ Thuật Eclectic',
 0xbf9fe6ea0458d07d: 'Sammy Chú Gấu Giữ Nhẫn',
 0xc1d798e03ff20171: 'Khởi Đầu Mới',
 0xc2c5432bb121ddda: 'Trung Úy Agnon',
