@@ -73,7 +73,8 @@ cập nhật hiện tiếng Anh cho tới bản Việt hoá sau.
 ### Mô tả có sẵn trong save cũ (SaveText)
 
 Khi tạo save, game chép mô tả có sẵn của hộ gia đình, lô đất, thế giới và Triều Đại thẳng vào save, nên file dịch không đổi được
-chúng. Mod SaveText đổi các mô tả đó sang tiếng Việt. Mô tả bạn tự viết được giữ nguyên.
+chúng. Mod SaveText đổi các mô tả đó sang tiếng Việt, cùng với tên các lô đất có sẵn trên bản đồ. Mô tả bạn tự viết và tên lô bạn tự
+đặt được giữ nguyên.
 
 1. **Sao lưu save trước:** chép thư mục `Electronic Arts/The Sims 4/saves` ra chỗ khác. Khi bạn lưu game, bản dịch được ghi
    vào save, và gỡ mod không trả lại tiếng Anh.
