@@ -41,6 +41,7 @@ key = 'The Example family moved to Willow Creek.'
 value = 'Gia đình Example đã chuyển đến Willow Creek.'
 mod.TEXTS[mod._key(key)] = value
 mod.LOT_NAMES[mod._key('Example Corner')] = 'Góc Example'
+mod.HOUSEHOLD_NAMES[mod._key('Example Family')] = 'Gia Đình Example'
 
 
 def item(text):
@@ -51,14 +52,17 @@ custom = item(key + ' Player addition.')
 live, saved, lot, world = [item(key) for _ in range(4)]
 lot.name, renamed = 'Example Corner', item('')
 renamed.name = 'My Example Corner'
+live.name = saved.name = 'Example Family'
+custom.name = 'Example Family Two'
 empty = item('')
 manager = {1: live, 2: custom, 3: empty}
 save = types.SimpleNamespace(households=[saved], zones=[lot, renamed], neighborhoods=[world])
 services.household_manager = lambda: manager
 services.get_persistence_service = lambda: types.SimpleNamespace(get_save_game_data_proto=lambda: save)
-assert mod.translate_save_texts() == {'households': 1, 'saved_households': 1, 'lots': 1, 'lot_names': 1, 'worlds': 1, 'dynasties': 0}  # a game without dynasties
+assert mod.translate_save_texts() == {'households': 1, 'household_names': 2, 'saved_households': 1, 'lots': 1, 'lot_names': 1, 'worlds': 1, 'dynasties': 0}  # a game without dynasties
 assert all(x.description == value and x.untouched == 42 for x in (live, saved, lot, world))
 assert lot.name == 'Góc Example' and renamed.name == 'My Example Corner'
+assert live.name == saved.name == 'Gia Đình Example' and custom.name == 'Example Family Two'
 assert custom.description == key + ' Player addition.' and empty.description == ''
 assert not any(mod.translate_save_texts().values())
 
@@ -96,7 +100,7 @@ assert Zone().on_loading_screen_animation_finished() == 'original-result' and lo
 services.get_persistence_service = lambda: types.SimpleNamespace(get_save_game_data_proto=lambda: None)
 services.household_manager = lambda: {9: item(key)}
 mod._vi_savetext()
-assert printed[-1].startswith('vi.savetext: 1 live households, 0 saved households, 0 lots, 0 lot names, 0 worlds, 0 dynasties'), printed[-1]
+assert printed[-1].startswith('vi.savetext: 1 live households, 0 household names, 0 saved households, 0 lots, 0 lot names, 0 worlds, 0 dynasties'), printed[-1]
 services.household_manager = lambda: 1 / 0
 mod._vi_savetext()
 assert printed[-1].startswith('vi.savetext failed: ZeroDivisionError'), printed[-1]

@@ -1094,3 +1094,29 @@ LOT_NAMES = {
 0xf9fa6ea78fa12837: 'Đỉnh Hoàng Kim',
 0xfdd45f6ceea597af: 'Số 1 Đường Mari Shores',
 }
+
+# Same hash, for the names of premade households. Family names stay as they are.
+HOUSEHOLD_NAMES = {
+0x04ae2d034d5f6eb0: 'Ông Già Tuyết',
+0x06bd4cdae9f40c85: 'Gia Đình Grove',
+0x134bb218fda4831e: 'Bộ Đôi Làm Nectar',
+0x15d14219b091792d: 'Bạn Thân Mãi Mãi',
+0x18dde68104c96e7d: 'Tinh Thần Tự Do',
+0x1c441bc9f559bb6f: 'Huyền Thoại Karaoke',
+0x1e610652a9cf78c7: 'Những Tín Đồ Thân Thiện',
+0x21916beeb28e5458: 'Đôi Bạn Huyền Ảo',
+0x353360e37c63e0c8: 'Hộ Gia Đình Nghệ Thuật Eclectic',
+0x760e591c1397ea6e: 'Bá Tước Vladislaus Straud IV',
+0x7e3621948632c531: 'Thị Trưởng Whiskers',
+0x7ee1a97f20882100: 'Gia Đình Charm',
+0x907541966eeef1c2: 'Những Người Ở Chung Nhà Sành Điệu',
+0x9cc8b8b966e497cb: 'Gia Đình Watson',
+0xa6dda6b651dfbb45: 'Những Người Hẹn Hò Năng Động',
+0xaa31ec2da1380d3c: 'Cộng Đồng Addam',
+0xbf9fe6ea0458d07d: 'Sammy Chú Gấu Giữ Nhẫn',
+0xc1d798e03ff20171: 'Khởi Đầu Mới',
+0xc2c5432bb121ddda: 'Trung Úy Agnon',
+0xe0353c0eec4f7635: 'Bạn Cùng Phòng',
+0xf87cd92bcea6c9b9: 'Bạn Thân Nhất',
+0xfdfd4125a65e3412: 'Tình Nhân Huyền Ảo',
+}
