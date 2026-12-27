@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 27/12/2026, gồm 276 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 27/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -97,6 +97,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Flea Market | Chợ Trời |
 | Flower Arrangement | Bình Hoa |
 | Flower Arranging | Cắm Hoa |
+| Flower Bunny | Thỏ Hoa |
 | Foal | Ngựa Con |
 | Food Sale | Bán Thức Ăn |
 | Foxbury Spirit Squad | Đội Cổ Vũ Foxbury |
@@ -175,6 +176,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Naturopath Care | Chăm Sóc Tự Nhiên |
 | Naturopath Career | Sự Nghiệp Thầy Thuốc Tự Nhiên |
 | Night Market | Chợ Đêm |
+| Night Wraith | U Linh Bóng Đêm |
 | Noble | Quý Tộc |
 | Noble Career | Sự Nghiệp Quý Tộc |
 | Noble Favor | Thiện Cảm Quý Tộc |
