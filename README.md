@@ -1,5 +1,7 @@
 # Việt hoá The Sims 4
 
+![Ngôi nhà ban đêm dựng từ các dấu tiếng Việt, Thỏ Hoa bên cửa sổ tròn và U Linh Bóng Đêm ngoài hiên, với dòng chữ Chơi bằng tiếng Việt](docs/images/banner.png)
+
 Bản dịch tiếng Việt miễn phí cho The Sims 4, do người hâm mộ làm. Dịch chữ của bản gốc và các gói mở rộng, kèm phông chữ
 đủ dấu tiếng Việt.
 
