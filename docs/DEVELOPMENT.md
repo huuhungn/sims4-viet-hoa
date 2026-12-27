@@ -36,7 +36,9 @@ as empty boxes before (every line that uses them was checked in a dialog on 1.13
 1.130.87.1020) and keeps the package name `SimsVietHoa_20261223.package`. Release 2026-12-25
 rewords about 54,000 strings (checked in game on 1.130.87.1020: career, aspiration and preference panels, family trees,
 gig cards, lessons and five premade households), removes the English she/her/hers from sentences about premade Sims,
-and fixes the package name to `SimsVietHoa.package`. The text package keeps
+and fixes the package name to `SimsVietHoa.package`. Release 2026-12-27
+rewords about 4,800 strings, adds premade lot, household and dynasty names to SaveText, and is the first one with
+PlumbBuddy manifests (the released files themselves were loaded in game on 1.130.87.1020). The text package keeps
 working after game updates; strings added by newer patches stay in English until the next release.
 
 `docs/THUAT-NGU.md` lists terms the translation uses. The terms come from the maintainer's glossary, the Vietnamese from
