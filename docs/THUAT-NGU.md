@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 25/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 27/12/2026, gồm 276 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -26,7 +26,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Camp Director | Giám Đốc Trại |
 | Campground | Khu Cắm Trại |
 | Candle Making Table | Bàn Làm Nến |
-| Celebrity Tile | Bảng Danh Tiếng |
+| Celebrity Tile | Gạch Danh Tiếng |
 | Charisma | Thần Thái |
 | Charity Organizer | Người Tổ Chức Từ Thiện |
 | Chased by Death | Bị Thần Chết Truy Đuổi |
@@ -37,7 +37,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Cloning Machine | Máy Nhân Bản |
 | Club | Câu Lạc Bộ |
 | Club Perks | Đặc Quyền Câu Lạc Bộ |
-| Club Vibe | Rung Cảm Câu Lạc Bộ |
+| Club Vibe | Không Khí Câu Lạc Bộ |
 | Community Jobs | Công Việc Cộng Đồng |
 | Conflict Resolution | Giải Quyết Xung Đột |
 | Cootie Catcher | Bói Giấy |
@@ -126,7 +126,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Household Collections | Bộ Sưu Tập Hộ Gia Đình |
 | Humor and Hijinks Festival | Lễ Hội Hài Hước Và Nghịch Ngợm |
 | Infant | Trẻ Sơ Sinh |
-| Infection Scanner | Máy Quét Nhiễm Trùng |
+| Infection Scanner | Máy Quét Lây Nhiễm |
 | Inheritance Lawyer | Luật Sư Thừa Kế |
 | Invention Constructor | Máy Sáng Chế |
 | Jelly Butterfly | Bướm Thạch |
@@ -180,7 +180,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Noble Favor | Thiện Cảm Quý Tộc |
 | Noble Rival | Đối Thủ Quý Tộc |
 | Noble Sims | Sim Quý Tộc |
-| Noncommittal | Không Ràng Buộc |
+| Noncommittal | Ngại Ràng Buộc |
 | Omiscan Temple | Đền Omiscan |
 | Oracle | Nhà Tiên Tri |
 | Pack Settings | Cài Đặt Gói |
@@ -206,10 +206,8 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Reaper | Thần Chết |
 | Reaper Career | Sự Nghiệp Thần Chết |
 | Recycler | Máy Tái Chế |
-| Rent Per Day | Tiền Thuê Mỗi Ngày |
 | Repo Person | Người Thu Hồi |
 | Reputation | Uy Tín |
-| Rewards Store | Cửa Hàng Đổi Thưởng |
 | Ring Bearer | Người Giữ Nhẫn |
 | Rock Climbing Wall | Tường Leo Núi |
 | Rocket Science | Khoa Học Tên Lửa |
@@ -247,7 +245,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Social Networking | Mạng Xã Hội |
 | Soul Quota | Chỉ Tiêu Linh Hồn |
 | Spellcaster | Pháp Sư |
-| Spellcaster Charge | Nạp Phép Pháp Sư |
+| Spellcaster Charge | Năng Lượng Pháp Sư |
 | Spice Festival | Lễ Hội Gia Vị |
 | Spore Filter | Bộ Lọc Bào Tử |
 | Squeamish | Dễ Kinh Tởm |
