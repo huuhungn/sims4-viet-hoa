@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 27/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 29/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -30,7 +30,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Charisma | Thần Thái |
 | Charity Organizer | Người Tổ Chức Từ Thiện |
 | Chased by Death | Bị Thần Chết Truy Đuổi |
-| Chemistry Lab | Phòng Thí Nghiệm Hóa Học |
+| Chemistry Lab | Bàn Thí Nghiệm Hóa Học |
 | Chicken Coop | Chuồng Gà |
 | Christmas | Giáng Sinh |
 | Civil Designer | Nhà Thiết Kế Dân Dụng |
