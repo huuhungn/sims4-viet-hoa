@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 29/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 30/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -91,7 +91,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Festival of Light | Lễ Hội Ánh Sáng |
 | Festival of Snow | Lễ Hội Tuyết |
 | Find a Job | Tìm Việc Làm |
-| First Order Cargo | Hàng Hóa First Order |
+| First Order Cargo | Kho Hàng First Order |
 | Fitness Fest | Lễ Hội Thể Hình |
 | Flash Cards | Thẻ Học |
 | Flea Market | Chợ Trời |
