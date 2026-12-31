@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 31/12/2026, gồm 277 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 31/12/2026, gồm 280 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -114,6 +114,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Guided Meditation | Thiền Có Hướng Dẫn |
 | Handiness | Khéo Tay |
 | High Maintenance | Khó Chiều |
+| Hopeful Hustle | Mối Làm Ăn Đầy Hứa Hẹn |
 | Horse | Ngựa |
 | Horse Competition | Cuộc Thi Ngựa |
 | Horse Lover | Người Yêu Ngựa |
@@ -139,6 +140,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Live Houseplants | Cây Cảnh Thật |
 | Live Mode | Chế Độ Sống |
 | Loner | Thích Ở Một Mình |
+| Lost Adventurer | Nhà Thám Hiểm Mất Tích |
 | Lost Legacies | Di Sản Thất Lạc |
 | Lot Challenge | Thử Thách Lô Đất |
 | Lovebug | Người Si Tình |
@@ -190,6 +192,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Perfectionist | Cầu Toàn |
 | Pet Training | Huấn Luyện Thú Cưng |
 | Pipe Organ | Đàn Organ Ống |
+| Piranha | Cá Răng Đao |
 | PlantSim | Sim Thực Vật |
 | PlantSim Challenge | Thử Thách Sim Thực Vật |
 | Plasma Pack | Gói Huyết |
