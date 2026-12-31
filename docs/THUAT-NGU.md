@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 30/12/2026, gồm 278 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 31/12/2026, gồm 280 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -106,7 +106,6 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Gemology | Ngọc Học |
 | Glaswood Tree | Cây Glaswood |
 | Glow and Flow Festival | Lễ Hội Glow and Flow |
-| Good Manners | Lễ Phép |
 | Gourmet Cooking | Nấu Ăn Cao Cấp |
 | Green Fiend | Mê Sống Xanh |
 | Green Initiatives | Sáng Kiến Xanh |
@@ -115,6 +114,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Guided Meditation | Thiền Có Hướng Dẫn |
 | Handiness | Khéo Tay |
 | High Maintenance | Khó Chiều |
+| Hopeful Hustle | Mối Làm Ăn Đầy Hứa Hẹn |
 | Horse | Ngựa |
 | Horse Competition | Cuộc Thi Ngựa |
 | Horse Lover | Người Yêu Ngựa |
@@ -137,9 +137,10 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Lampoon Party | Tiệc Châm Chọc |
 | Lease Length | Thời Hạn Thuê |
 | Lightning Root | Rễ Sét |
-| Live Houseplants | Cây Cảnh Sống |
+| Live Houseplants | Cây Cảnh Thật |
 | Live Mode | Chế Độ Sống |
 | Loner | Thích Ở Một Mình |
+| Lost Adventurer | Nhà Thám Hiểm Mất Tích |
 | Lost Legacies | Di Sản Thất Lạc |
 | Lot Challenge | Thử Thách Lô Đất |
 | Lovebug | Người Si Tình |
@@ -167,13 +168,13 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Mischief Magic | Ma Thuật Tinh Quái |
 | Mixology | Pha Chế |
 | Modern Development | Phát Triển Hiện Đại |
-| Moody Shrub | Bụi Cảm Xúc |
+| Moody Shrub | Bụi Cây Cảm Xúc |
 | Mother Nature | Mẹ Thiên Nhiên |
 | Mysterious Challenger | Kẻ Thách Đấu Bí Ẩn |
 | Natural Living | Sống Tự Nhiên |
 | Natural Living Skill | Kỹ Năng Sống Tự Nhiên |
 | Nature Soundscapes | Âm Thanh Thiên Nhiên |
-| Naturopath Care | Chăm Sóc Tự Nhiên |
+| Naturopath Care | Chăm Sóc Theo Liệu Pháp Tự Nhiên |
 | Naturopath Career | Sự Nghiệp Thầy Thuốc Tự Nhiên |
 | Night Market | Chợ Đêm |
 | Night Wraith | U Linh Bóng Đêm |
@@ -183,7 +184,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Noble Rival | Đối Thủ Quý Tộc |
 | Noble Sims | Sim Quý Tộc |
 | Noncommittal | Ngại Ràng Buộc |
-| Omiscan Temple | Đền Omiscan |
+| Omiscan Temple | Đền Omisca |
 | Oracle | Nhà Tiên Tri |
 | Pack Settings | Cài Đặt Gói |
 | Paint Mode | Chế Độ Vẽ |
@@ -191,6 +192,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Perfectionist | Cầu Toàn |
 | Pet Training | Huấn Luyện Thú Cưng |
 | Pipe Organ | Đàn Organ Ống |
+| Piranha | Cá Răng Đao |
 | PlantSim | Sim Thực Vật |
 | PlantSim Challenge | Thử Thách Sim Thực Vật |
 | Plasma Pack | Gói Huyết |
@@ -208,7 +210,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Reaper | Thần Chết |
 | Reaper Career | Sự Nghiệp Thần Chết |
 | Recycler | Máy Tái Chế |
-| Repo Person | Người Thu Hồi |
+| Repo Person | Người Thu Hồi Tài Sản |
 | Reputation | Uy Tín |
 | Ring Bearer | Người Giữ Nhẫn |
 | Rock Climbing Wall | Tường Leo Núi |

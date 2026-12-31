@@ -149,10 +149,10 @@ Muốn biết một thuật ngữ được dịch thống nhất ra sao, xem [b�
 Chỉ tải từ [trang phát hành của repo này](https://github.com/huuhungn/sims4-viet-hoa/releases). Gói chính chỉ có file mod và file chữ, không có chương trình nào để chạy.
 
 Mỗi bản phát hành có file `SHA256SUMS.txt` ghi mã SHA-256 của các file zip. Tính mã của file bạn tải rồi so với mã trong đó, không phân biệt chữ hoa,
-chữ thường. Ví dụ với file `SimsVietHoa-20261230-3.zip` nằm trong thư mục Downloads:
+chữ thường. Ví dụ với file `SimsVietHoa-20261231.zip` nằm trong thư mục Downloads:
 
-- Windows (PowerShell): `Get-FileHash ~\Downloads\SimsVietHoa-20261230-3.zip`
-- Mac (Terminal): `shasum -a 256 ~/Downloads/SimsVietHoa-20261230-3.zip`
+- Windows (PowerShell): `Get-FileHash ~\Downloads\SimsVietHoa-20261231.zip`
+- Mac (Terminal): `shasum -a 256 ~/Downloads/SimsVietHoa-20261231.zip`
 
 `VaTenThu` được GitHub build từ mã nguồn trong repo này và có chứng thực nguồn gốc. Nếu có GitHub CLI, kiểm tra bằng
 `gh attestation verify VaTenThu.exe --repo huuhungn/sims4-viet-hoa`.
