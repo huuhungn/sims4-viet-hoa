@@ -32,6 +32,6 @@ body:
     attributes:
       label: Bản Việt hoá đang dùng
       description: Tên file zip bạn đã tải. Nếu không còn, ghi ngày bạn tải.
-      placeholder: "Ví dụ: SimsVietHoa-20270101-4.zip"
+      placeholder: "Ví dụ: SimsVietHoa-20270102.zip"
     validations:
       required: true
