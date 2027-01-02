@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Việt hóa The Sims 4: bản dịch tiếng Việt miễn phí, kèm phông đủ dấu</title>
+<meta name="description" content="Tải bản Việt hóa The Sims 4 miễn phí cho bản gốc và mọi gói mở rộng, kèm phông chữ đủ dấu. Để game ở tiếng Anh, bật mod, rồi chép hai file vào thư mục Mods.">
+<meta name="theme-color" content="#150a0c">
+<link rel="canonical" href="https://huuhungn.github.io/sims4-viet-hoa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Việt hóa The Sims 4">
+<meta property="og:description" content="Bản dịch cộng đồng, miễn phí, cho bản gốc và mọi gói mở rộng.">
+<meta property="og:url" content="https://huuhungn.github.io/sims4-viet-hoa/">
+<meta property="og:image" content="https://huuhungn.github.io/sims4-viet-hoa/images/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/window.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/BeVietnamPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(fonts/BeVietnamPro-Regular.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(fonts/BeVietnamPro-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(fonts/BeVietnamPro-ExtraBold.woff2) format("woff2")}
+:root{--ink:#150a0c;--plum:#23101c;--plum-2:#341a2d;--cream:#f4ead5;--dim:#cdbda9;--gold:#dfa53a;--gold-2:#f8d583;--red:#8c1f12;--paper:#f4ead5;--on-paper:#2a1218;--on-paper-dim:#6a4a45;--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;background:var(--ink)}
+body{margin:0;font:400 1.0625rem/1.65 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color:var(--cream);background:var(--ink);-webkit-text-size-adjust:100%}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--gold-2);text-underline-offset:.2em}
+h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h2{font-size:clamp(1.75rem,1.2rem + 2.2vw,2.75rem);line-height:1.18;font-weight:800;text-wrap:balance}
+h3{font-size:1.1875rem;line-height:1.35;font-weight:600}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+.wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--gold-2);color:var(--ink);padding:.75rem 1rem;border-radius:8px;z-index:9}
+.skip:focus{top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.7rem 1.6rem;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;transition:background-color .16s,transform .16s var(--out)}
+.btn:hover{background:var(--gold-2)}
+.btn:active{transform:scale(.97)}
+.more{display:inline-flex;align-items:center;min-height:3.25rem;color:var(--cream);font-weight:600}
+
+/* opening */
+.hero{position:relative;overflow:hidden;background:var(--ink)}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.hero .in{position:relative;min-height:min(50vw,46rem);display:flex;flex-direction:column;justify-content:center;padding:3rem 0 4rem}
+.word{width:min(41.5%,33rem);overflow:visible}
+.hero p{margin-top:1.25rem;max-width:27rem;font-size:1.1875rem;line-height:1.5}
+.act{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1.75rem}
+.m{animation:land .62s var(--out) both;animation-delay:calc(.25s + var(--i)*.11s)}
+@keyframes land{from{transform:translateY(-70px) rotate(-14deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+.m{transform-box:fill-box;transform-origin:center}
+
+section{padding:clamp(4rem,9vw,7.5rem) 0}
+.lead{margin-top:1rem;max-width:38rem;color:var(--dim)}
+
+/* language switch over the menu */
+.try{background:var(--plum)}
+.try .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 3rem}
+.switch[hidden]{display:none}
+.switch{display:inline-flex;border:0;margin:0;padding:.25rem;border-radius:999px;background:var(--ink)}
+.switch label{position:relative;cursor:pointer}
+.switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.switch span{display:flex;align-items:center;min-height:2.75rem;padding:0 1.25rem;border-radius:999px;font-weight:600;transition:background-color .18s,color .18s}
+.switch input:checked+span{background:var(--cream);color:var(--ink)}
+.switch input:focus-visible+span{outline:3px solid var(--gold-2);outline-offset:3px}
+.pie{position:relative;margin:3.5rem auto 0;max-width:60rem;aspect-ratio:60/30}
+.pie .win{position:absolute;left:50%;top:50%;width:33%;transform:translate(-50%,-50%)}
+.pie ul{list-style:none;padding:0}
+.pie li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:#fff;color:#1d3f9c;font-weight:600;border-radius:999px;padding:.55rem 1.25rem;white-space:nowrap;box-shadow:0 6px 18px rgb(0 0 0/.35);transition:opacity .16s}
+.note{margin:2.5rem auto 0;max-width:38rem;background:#fff;color:#21407f;border-radius:14px;padding:1.1rem 1.4rem;transition:opacity .16s}
+.swap li,.swap .note{opacity:0}
+
+/* same joke, two languages */
+.voice dl{display:grid;gap:0;margin-top:3rem}
+.voice dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:.5rem 3rem;padding:1.75rem 0;border-top:1px solid var(--plum-2)}
+.voice dt{color:var(--dim)}
+.voice dd{font-size:clamp(1.25rem,1rem + 1vw,1.625rem);line-height:1.4;font-weight:600}
+
+/* screens */
+.shots{background:var(--plum)}
+.shots .big{margin-top:3rem}
+.shots .row{display:grid;grid-template-columns:1011fr 920fr 696fr;gap:1.25rem;margin-top:1.25rem;align-items:start}
+.shots img{width:100%;border-radius:10px}
+figcaption{margin-top:.6rem;font-size:.9375rem;color:var(--dim)}
+
+/* install: daylight inside the house */
+.paper{background:var(--paper);color:var(--on-paper)}
+.paper .lead,.paper .dim{color:var(--on-paper-dim)}
+.paper a{color:#7a1a0f}
+.paper :focus-visible{outline-color:#7a1a0f}
+.steps{list-style:none;padding:0;margin-top:3rem;display:grid;gap:2.75rem}
+.steps>li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:1.5rem 4rem;align-items:start}
+.steps h3{font-size:1.375rem;font-weight:800}
+.steps p{margin-top:.6rem;max-width:36rem}
+.steps img{border-radius:10px;width:100%}
+.path{display:flex;align-items:center;gap:.5rem;background:#fff;border-radius:10px;padding:.5rem .5rem .5rem 1rem}
+.path code{flex:1;min-width:0;overflow-wrap:anywhere;font:400 .9375rem/1.5 Consolas,ui-monospace,monospace}
+.path button{font:600 .9375rem/1 inherit;font-family:inherit;min-height:2.75rem;padding:0 1rem;border:0;border-radius:8px;background:var(--on-paper);color:var(--cream);cursor:pointer}
+.path button:active{transform:scale(.97)}
+.files{list-style:none;padding:0;display:grid;gap:.9rem}
+.files b{display:block;font:400 1rem/1.5 Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+
+.patch{background:var(--red)}
+.patch .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 4rem}
+.patch p+p{margin-top:1rem}
+
+.opt .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 4rem;margin-top:3rem}
+.opt p{margin-top:.6rem;color:var(--dim)}
+
+.faq{background:var(--plum)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:2rem 4rem}
+details{border-top:1px solid #553046}
+details:last-child{border-bottom:1px solid #553046}
+summary{cursor:pointer;min-height:3.5rem;padding:1rem 2.5rem 1rem 0;font-weight:600;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.5rem;top:1.45rem;width:.6rem;height:.6rem;border:solid var(--gold-2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s var(--out)}
+details[open] summary::after{transform:translateY(.3rem) rotate(225deg)}
+details>p,details>ul{padding:0 2.5rem 1.25rem 0;color:var(--dim)}
+details>ul{padding-left:1.25rem}
+
+.help .act{margin-top:1.75rem}
+footer{position:relative;padding:3rem 0 3.5rem;background:var(--ink);color:var(--dim);font-size:.9375rem;border-top:1px solid var(--plum-2)}
+footer p+p{margin-top:.75rem}
+footer p{max-width:46rem}
+
+@media (max-width:56.25rem){
+  .hero .scene{position:static;height:auto;aspect-ratio:640/520;object-position:50% 100%}
+  .hero{display:flex;flex-direction:column}
+  .hero .in{min-height:0;padding:2.25rem 0 1.5rem}
+  .hero .scene-box{order:2}
+  .word{width:min(100%,24rem)}
+  .pie{aspect-ratio:auto;margin-top:2rem}
+  .pie .win{position:static;transform:none;width:min(62%,15rem);margin:0 auto 1.5rem}
+  .pie ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+  .pie li{position:static;transform:none;white-space:normal;text-align:center}
+  .voice dl div,.steps>li,.patch .wrap,.faq .wrap,.opt .two{grid-template-columns:minmax(0,1fr)}
+  .shots .row{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .m{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#cai-dat">Đến phần cài đặt</a>
+<header class="hero">
+  <div class="scene-box"><picture><source media="(max-width:56.25rem)" srcset="images/scene-phone.svg"><img class="scene" src="images/scene.svg" alt="" width="1280" height="640" fetchpriority="high"></picture></div>
+  <div class="wrap in">
+    <h1 style="margin:0"><span class="sr">Việt hóa The Sims 4: chơi bằng tiếng Việt</span><svg class="word" viewBox="72 148 522 266" aria-hidden="true"><path d="M114.3 253Q104.8 253 97.5 249.7Q90.2 246.3 85.4 240.6Q80.5 234.9 78.1 227.9Q75.6 220.8 75.6 213.4Q75.6 206.1 78.1 199.1Q80.5 192 85.4 186.4Q90.2 180.8 97.5 177.4Q104.8 174 114.3 174Q122.5 174 128.3 176Q134.1 178.1 138 181.3Q141.9 184.6 144.2 188.2Q146.6 191.8 147.7 195Q148.9 198.2 149.2 200.3Q149.6 202.4 149.6 202.4H131.8Q131.8 202.4 131.2 200.5Q130.7 198.6 128.9 196.2Q127.2 193.8 123.8 191.9Q120.4 190 114.5 190Q107.8 190 103.3 193.4Q98.7 196.9 96.5 202.2Q94.3 207.6 94.3 213.4Q94.3 219.2 96.5 224.6Q98.7 230.1 103.3 233.5Q107.8 236.9 114.5 236.9Q120.4 236.9 123.8 235Q127.2 233.2 128.9 230.8Q130.7 228.4 131.2 226.5Q131.8 224.6 131.8 224.6H149.6Q149.6 224.6 149.2 226.7Q148.9 228.7 147.7 232Q146.6 235.3 144.2 238.8Q141.9 242.4 138 245.7Q134.1 249 128.3 251Q122.5 253 114.3 253ZM157.3 252V173H175.1V204.7H175.6Q176.6 203 178.4 200.9Q180.3 198.9 183.3 197.3Q186.4 195.8 191 195.8Q197.6 195.8 201.6 198.9Q205.6 201.9 207.4 206.5Q209.2 211.1 209.2 216V252H191.4V219.3Q191.4 215.8 189.5 213.1Q187.6 210.3 183.4 210.3Q178.7 210.3 176.9 213.4Q175.1 216.4 175.1 220.1V252ZM245.8 253Q236.4 253 229.9 249.1Q223.3 245.1 219.8 238.6Q216.4 232 216.4 224.4Q216.4 216.8 219.8 210.3Q223.3 203.7 229.9 199.8Q236.4 195.8 245.8 195.8H258.7Q262.8 195.8 262.8 191.7V183.9H276.9V192.4Q276.9 202.9 267.4 204.3Q271.3 208.2 273.3 213.4Q275.3 218.6 275.3 224.4Q275.3 232 271.8 238.6Q268.4 245.1 261.8 249.1Q255.2 253 245.8 253ZM245.8 238.7Q251.3 238.7 254.4 234.5Q257.4 230.3 257.4 224.4Q257.4 218.6 254.4 214.4Q251.3 210.2 245.8 210.2Q240.4 210.2 237.3 214.4Q234.1 218.6 234.1 224.4Q234.1 230.3 237.3 234.5Q240.4 238.7 245.8 238.7ZM296.4 190.3Q292 190.3 289 187.4Q286.1 184.5 286.1 180.6Q286.1 176.4 289 173.5Q292 170.6 296.4 170.6Q300.9 170.6 303.8 173.5Q306.7 176.4 306.7 180.6Q306.7 184.5 303.8 187.4Q300.9 190.3 296.4 190.3ZM287.5 252V196.9H305.3V252ZM372 253Q366.7 253 363.3 251.3Q359.9 249.5 358.2 247.7Q356.5 245.9 356.3 245.4H355.5V252H337.7V173H355.5V203.4H356.3Q356.5 203 358.2 201.1Q359.9 199.3 363.3 197.6Q366.7 195.8 372 195.8Q378.2 195.8 382.6 198.3Q387.1 200.7 390.1 204.8Q393 208.9 394.6 214Q396.1 219.1 396.1 224.4Q396.1 229.7 394.6 234.8Q393 239.9 390.1 244Q387.1 248.2 382.6 250.6Q378.2 253 372 253ZM366.5 238.8Q370.4 238.8 373 236.7Q375.6 234.5 376.8 231.3Q378.1 228 378.1 224.4Q378.1 220.9 376.8 217.6Q375.6 214.4 373 212.2Q370.4 210.1 366.5 210.1Q362.7 210.1 360.1 212.2Q357.5 214.4 356.2 217.6Q355 220.9 355 224.4Q355 228 356.2 231.3Q357.5 234.5 360.1 236.7Q362.7 238.8 366.5 238.8ZM427 195.8Q432.4 195.8 435.7 197.6Q439.1 199.4 440.8 201.2Q442.6 203 442.8 203.4H443.6V196.9H461.4V252H443.6V245.4H442.8Q442.6 245.9 440.8 247.7Q439.1 249.6 435.7 251.3Q432.4 253 427 253Q420.9 253 416.4 250.6Q412 248.2 409 244Q405.9 239.9 404.5 234.8Q403 229.7 403 224.4Q403 219.1 404.5 214Q405.9 208.9 409 204.8Q412 200.7 416.4 198.3Q420.9 195.8 427 195.8ZM432.6 210.1Q428.7 210.1 426.1 212.2Q423.5 214.4 422.3 217.6Q421 220.9 421 224.4Q421 228 422.3 231.3Q423.5 234.5 426.1 236.7Q428.7 238.8 432.6 238.8Q436.4 238.8 439 236.7Q441.5 234.5 442.8 231.3Q444.1 228 444.1 224.4Q444.1 220.9 442.8 217.6Q441.5 214.4 439 212.2Q436.4 210.1 432.6 210.1ZM470.7 252V196.9H488.5V204.7H489Q490.1 203 491.9 200.9Q493.7 198.9 496.8 197.3Q499.9 195.8 504.4 195.8Q511.1 195.8 515.1 198.9Q519.1 201.9 520.9 206.5Q522.6 211.1 522.6 216V252H504.8V219.3Q504.8 215.8 503 213.1Q501.1 210.3 496.8 210.3Q492.2 210.3 490.3 213.4Q488.5 216.4 488.5 220.1V252ZM559.2 274.2Q551.4 274.2 546.3 272.2Q541.2 270.3 538.3 267.4Q535.3 264.6 534 261.7Q532.6 258.9 532.3 256.9Q531.9 255 531.9 255H549Q549 255 549.7 256.4Q550.4 257.7 552.5 259.1Q554.7 260.5 559 260.5Q564.6 260.5 567.6 257.3Q570.6 254.1 570.6 248.4V242.6H569.7Q568.7 244.3 566.7 246.2Q564.6 248 561.5 249.3Q558.4 250.6 554 250.6Q548 250.6 543.5 248.4Q539 246.1 535.9 242.1Q532.8 238.2 531.3 233.3Q529.8 228.4 529.8 223.3Q529.8 218.1 531.3 213.2Q532.8 208.3 535.9 204.4Q539 200.5 543.5 198.2Q548 195.8 554 195.8Q558.4 195.8 561.5 197.1Q564.6 198.4 566.7 200.3Q568.8 202.2 569.7 203.8H570.6V196.9H588.4V248.4Q588.4 255 585.3 260.9Q582.2 266.8 575.8 270.5Q569.4 274.2 559.2 274.2ZM559.3 236.8Q563.3 236.8 565.9 234.8Q568.5 232.9 569.8 229.7Q571.1 226.6 571.1 223.3Q571.1 219.8 569.8 216.7Q568.5 213.6 565.9 211.6Q563.3 209.7 559.3 209.7Q555.5 209.7 552.9 211.6Q550.3 213.6 548.9 216.7Q547.6 219.8 547.6 223.3Q547.6 226.6 548.9 229.7Q550.3 232.9 552.9 234.8Q555.5 236.8 559.3 236.8ZM104 387Q97 387 92.9 384.9Q88.7 382.7 86.9 379.4Q85 376.1 84.5 372.7Q84 369.4 84 367V345H74.8V330.9H84V317.3H101.7V330.9H113V345H101.7V366.4Q101.7 369.6 103.5 371.4Q105.2 373.2 109.3 373.2Q111.1 373.2 112.5 372.9Q113.8 372.7 113.8 372.7V386Q113.8 386 110.8 386.5Q107.9 387 104 387ZM131.2 324.3Q126.7 324.3 123.8 321.4Q120.9 318.5 120.9 314.6Q120.9 310.4 123.8 307.5Q126.7 304.6 131.2 304.6Q135.6 304.6 138.6 307.5Q141.5 310.4 141.5 314.6Q141.5 318.5 138.6 321.4Q135.6 324.3 131.2 324.3ZM122.2 386V330.9H140V386ZM178.2 387Q170.8 387 165.3 384.6Q159.9 382.2 156.3 378Q152.8 373.9 151.1 368.8Q149.4 363.7 149.4 358.3Q149.4 353.1 151 348Q152.7 342.9 156.1 338.8Q159.6 334.7 164.9 332.3Q170.3 329.8 177.6 329.8Q185.5 329.8 191.5 333.2Q197.5 336.6 200.9 343.1Q204.2 349.6 204.2 358.9V363H167.3Q167.6 367.3 170.3 370.5Q173.1 373.6 178.2 373.6Q182 373.6 184.1 372.2Q186.1 370.8 186.8 369.4Q187.5 367.9 187.5 367.9H203.9Q203.9 367.9 203.4 369.8Q202.8 371.8 201.4 374.6Q199.9 377.5 197.1 380.3Q194.2 383.2 189.6 385.1Q185 387 178.2 387ZM167.2 352.7H187.2Q187 347.8 184.3 345.3Q181.5 342.8 177.2 342.8Q173.3 342.8 170.4 345.3Q167.6 347.8 167.2 352.7ZM211.3 386V330.9H229V338.7H229.6Q230.6 337 232.4 334.9Q234.2 332.9 237.3 331.3Q240.4 329.8 245 329.8Q251.6 329.8 255.6 332.9Q259.6 335.9 261.4 340.5Q263.2 345.1 263.2 350V386H245.4V353.3Q245.4 349.8 243.5 347.1Q241.6 344.3 237.4 344.3Q232.7 344.3 230.9 347.4Q229 350.4 229 354.1V386ZM299.8 408.2Q292 408.2 286.9 406.2Q281.8 404.3 278.8 401.4Q275.8 398.6 274.5 395.7Q273.1 392.9 272.8 390.9Q272.4 389 272.4 389H289.6Q289.6 389 290.2 390.4Q290.9 391.7 293.1 393.1Q295.2 394.5 299.6 394.5Q305.2 394.5 308.1 391.3Q311.1 388.1 311.1 382.4V376.6H310.3Q309.2 378.3 307.2 380.2Q305.2 382 302 383.3Q298.9 384.6 294.6 384.6Q288.5 384.6 284 382.4Q279.5 380.1 276.4 376.1Q273.3 372.2 271.8 367.3Q270.3 362.4 270.3 357.3Q270.3 352.1 271.8 347.2Q273.3 342.3 276.4 338.4Q279.5 334.5 284 332.2Q288.5 329.8 294.6 329.8Q298.9 329.8 302 331.1Q305.2 332.4 307.2 334.3Q309.3 336.2 310.3 337.8H311.1V330.9H328.9V382.4Q328.9 389 325.8 394.9Q322.7 400.8 316.3 404.5Q310 408.2 299.8 408.2ZM299.9 370.8Q303.8 370.8 306.4 368.8Q309 366.9 310.3 363.7Q311.6 360.6 311.6 357.3Q311.6 353.8 310.3 350.7Q309 347.6 306.4 345.6Q303.8 343.7 299.9 343.7Q296 343.7 293.4 345.6Q290.8 347.6 289.5 350.7Q288.1 353.8 288.1 357.3Q288.1 360.6 289.5 363.7Q290.8 366.9 293.4 368.8Q296 370.8 299.9 370.8ZM380.6 386 354.7 309H373.5L392.6 368.9L411.8 309H430.6L404.7 386ZM445.4 324.3Q440.9 324.3 438 321.4Q435.1 318.5 435.1 314.6Q435.1 310.4 438 307.5Q440.9 304.6 445.4 304.6Q449.8 304.6 452.7 307.5Q455.7 310.4 455.7 314.6Q455.7 318.5 452.7 321.4Q449.8 324.3 445.4 324.3ZM436.4 386V330.9H454.2V386ZM492.4 387Q485 387 479.5 384.6Q474.1 382.2 470.5 378Q467 373.9 465.3 368.8Q463.6 363.7 463.6 358.3Q463.6 353.1 465.2 348Q466.9 342.9 470.3 338.8Q473.8 334.7 479.1 332.3Q484.5 329.8 491.7 329.8Q499.6 329.8 505.7 333.2Q511.7 336.6 515 343.1Q518.4 349.6 518.4 358.9V363H481.4Q481.8 367.3 484.5 370.5Q487.3 373.6 492.4 373.6Q496.2 373.6 498.2 372.2Q500.3 370.8 501 369.4Q501.7 367.9 501.7 367.9H518.1Q518.1 367.9 517.5 369.8Q517 371.8 515.6 374.6Q514.1 377.5 511.2 380.3Q508.4 383.2 503.8 385.1Q499.2 387 492.4 387ZM481.3 352.7H501.4Q501.2 347.8 498.5 345.3Q495.7 342.8 491.4 342.8Q487.5 342.8 484.6 345.3Q481.8 347.8 481.3 352.7ZM551.6 387Q544.6 387 540.5 384.9Q536.4 382.7 534.5 379.4Q532.6 376.1 532.1 372.7Q531.6 369.4 531.6 367V345H522.4V330.9H531.6V317.3H549.4V330.9H560.6V345H549.4V366.4Q549.4 369.6 551.1 371.4Q552.8 373.2 557 373.2Q558.7 373.2 560.1 372.9Q561.4 372.7 561.4 372.7V386Q561.4 386 558.5 386.5Q555.5 387 551.6 387Z" fill="#f4ead5"/><path class="m" style="--i:0" d="M426.4 169.9 414.8 151.2H431L439.1 169.8Z" fill="#dfa53a"/><path class="m" style="--i:1" d="M432.6 190.1Q426.6 190.1 422.9 188.5Q419.2 186.8 417.1 184.3Q415.1 181.8 414.3 179.3Q413.4 176.8 413.3 175.1Q413.1 173.4 413.1 173.4H424.5Q424.5 173.4 424.7 174.4Q424.9 175.5 425.6 176.9Q426.3 178.3 428 179.3Q429.7 180.3 432.6 180.3Q435.6 180.3 437.2 179.3Q438.8 178.3 439.5 176.9Q440.3 175.5 440.5 174.4Q440.7 173.4 440.7 173.4H452Q452 173.4 451.9 175.1Q451.7 176.8 450.9 179.3Q450 181.8 448 184.3Q446 186.8 442.2 188.5Q438.5 190.1 432.6 190.1Z" fill="#dfa53a"/><path class="m" style="--i:2" d="M204.2 310.8 191.4 310.7 199.6 292.1H215.8Z" fill="#dfa53a"/><path class="m" style="--i:3" d="M156.9 324.3 170.6 308H184.5L198.3 324.3H184.7L177.6 315.7L170.4 324.3Z" fill="#dfa53a"/><path class="m" style="--i:4" d="M471.2 324.3 484.9 305.1H498.8L512.5 324.3H499L491.8 313.6L484.7 324.3Z" fill="#dfa53a"/><path class="m" style="--i:5" d="M491.7 412.3Q487.9 412.3 485.5 409.7Q483 407.1 483 403.5Q483 399.8 485.5 397.3Q487.9 394.7 491.7 394.7Q495.5 394.7 498 397.3Q500.5 399.8 500.5 403.5Q500.5 407.1 498 409.7Q495.5 412.3 491.7 412.3Z" fill="#dfa53a"/></svg></h1>
+    <p>Bản Việt hóa The Sims 4 do người hâm mộ làm, miễn phí, dịch cả bản gốc lẫn mọi gói mở rộng.</p>
+    <div class="act"><a class="btn" href="https://github.com/huuhungn/sims4-viet-hoa/releases/latest">Tải bản mới nhất</a><a class="more" href="#cai-dat">Xem cách cài</a></div>
+  </div>
+</header>
+
+<main>
+<section class="try" id="thu">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Bấm vào đâu, menu cũng nói tiếng Việt</h2>
+      <p class="lead">Chữ dưới đây lấy nguyên từ bản dịch. Đổi sang English để so với bản gốc.</p></div>
+      <fieldset class="switch" hidden><legend class="sr">Ngôn ngữ của menu</legend>
+        <label><input type="radio" name="l" value="en"><span>English</span></label>
+        <label><input type="radio" name="l" value="vi" checked><span>Tiếng Việt</span></label>
+      </fieldset>
+    </div>
+    <div id="demo">
+      <div class="pie">
+        <img class="win" src="images/window.svg" alt="Thỏ Hoa ngồi bên cửa sổ tròn sáng đèn" width="280" height="280" loading="lazy">
+        <ul>
+          <li style="--x:50%;--y:4%" data-en="Brighten Day">Làm Ngày Thêm Tươi Vui</li>
+          <li style="--x:81%;--y:20%" data-en="Confess Attraction">Thổ Lộ Tình Cảm</li>
+          <li style="--x:87%;--y:50%" data-en="Make Silly Face">Làm Mặt Ngớ Ngẩn</li>
+          <li style="--x:80%;--y:80%" data-en="Gossip">Buôn Chuyện</li>
+          <li style="--x:50%;--y:96%" data-en="Complain about Tiredness">Than Mệt</li>
+          <li style="--x:20%;--y:80%" data-en="Share Big News">Chia Sẻ Tin Lớn</li>
+          <li style="--x:13%;--y:50%" data-en="Tell Joke">Kể Chuyện Cười</li>
+          <li style="--x:19%;--y:20%" data-en="Discuss Interests">Thảo Luận Về Sở Thích</li>
+        </ul>
+      </div>
+      <p class="note" data-en="A Raccoon Suit? Why not. What better way to spend time than in a too hot animal suit.">Bộ đồ gấu mèo à? Sao lại không. Còn gì thú hơn là chui vào bộ đồ động vật nóng hầm hập cơ chứ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="voice">
+  <div class="wrap">
+    <h2>Câu đùa vẫn còn là câu đùa</h2>
+    <p class="lead">Game viết rất nhiều trò chơi chữ. Bản dịch viết lại cho người Việt đọc mà cười, thay vì dịch từng chữ.</p>
+    <dl>
+      <div><dt lang="en">Take the Cake - And Eat It, Too</dt><dd>Có Tiếng - Lại Có Cả Miếng</dd></div>
+      <div><dt lang="en">Behavior Savior</dt><dd>Cái Miệng Cứu Cái Thân</dd></div>
+      <div><dt lang="en">Mooove over other Cows, I think we have a competitor right here!</dt><dd>Ụm bòoo, các con Bò khác tránh đường nào, ở đây có một đối thủ đáng gờm!</dd></div>
+      <div><dt lang="en">Bonding with coworkers is the best way to find out whose sandwich needs stealing.</dt><dd>Thân với đồng nghiệp là cách hay nhất để biết bánh mì kẹp của ai đang cần bị cuỗm.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="shots">
+  <div class="wrap">
+    <h2>Ảnh chụp trong game</h2>
+    <p class="lead">Khoảng 167.000 dòng chữ, từ menu, sự nghiệp, nhiệm vụ đến mô tả đồ vật, hiện bằng phông đủ dấu.</p>
+    <figure class="big"><img src="images/interactions.jpg" alt="Menu tương tác, bảng sự nghiệp và tâm trạng bằng tiếng Việt" width="1600" height="896" loading="lazy"><figcaption>Menu tương tác và bảng sự nghiệp diễn viên</figcaption></figure>
+    <div class="row">
+      <figure><img src="images/calendar.jpg" alt="Lịch hộ gia đình với các lễ hội" width="1011" height="620" loading="lazy"><figcaption>Lịch hộ gia đình. Tên thứ cần thêm công cụ VaTenThu</figcaption></figure>
+      <figure><img src="images/careers.jpg" alt="Bảng chọn sự nghiệp" width="920" height="680" loading="lazy"><figcaption>Chọn sự nghiệp</figcaption></figure>
+      <figure><img src="images/scholarships.jpg" alt="Bảng giới thiệu học bổng đại học" width="696" height="648" loading="lazy"><figcaption>Học bổng đại học</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="cai-dat">
+  <div class="wrap">
+    <h2>Cài đặt trong bốn bước</h2>
+    <p class="lead">Windows và Mac làm giống nhau. Bản dịch được kiểm tra trên Windows; bản Mac dùng cùng loại file nhưng chưa được kiểm tra.</p>
+    <ol class="steps">
+      <li><div><h3>1. Để ngôn ngữ game là English</h3><p>Đổi trong launcher bạn dùng để mở game. Bản dịch thay vào chữ tiếng Anh, nên game để ngôn ngữ khác sẽ không đổi gì.</p></div>
+        <div><p class="dim" style="margin:0">Một số bản game khóa theo vùng không có tiếng Anh. Bản dịch này không dùng được với các bản đó.</p></div></li>
+      <li><div><h3>2. Bật mod trong game</h3><p>Vào <i lang="en">Game Options &gt; Other</i>, tích <i lang="en">Enable Custom Content and Mods</i>, bấm <i lang="en">Apply Changes</i> rồi thoát game. Lúc này chữ còn là tiếng Anh, vị trí các mục giống trong ảnh.</p></div>
+        <img src="images/game-options.jpg" alt="Mục Khác trong Tùy Chọn Game, với Bật Nội Dung Tùy Chỉnh Và Mod đã tích" width="864" height="624" loading="lazy"></li>
+      <li><div><h3>3. Tải về, giải nén rồi chép hai file vào thư mục Mods</h3><p>Ở trang tải, trong mục <i lang="en">Assets</i>, chọn file <b>SimsVietHoa-&lt;ngày&gt;.zip</b>. Hai file cần chép nằm trong thư mục Mods của gói.</p><p style="margin-top:.75rem">Nếu đang dùng bản Việt hóa hay phông tiếng Việt khác, hãy xóa chúng khỏi thư mục Mods trước. Máy có OneDrive thì thư mục Documents có thể nằm trong OneDrive.</p></div>
+        <div style="display:grid;gap:1.25rem">
+          <div><a class="btn" style="background:#2a1218;color:#f4ead5" href="https://github.com/huuhungn/sims4-viet-hoa/releases/latest">Mở trang tải</a></div>
+          <div class="path"><code id="p">Documents\Electronic Arts\The Sims 4\Mods</code><button type="button" id="copy" hidden>Chép</button></div>
+          <p class="dim" style="margin:0">Trên Mac: Documents/Electronic Arts/The Sims 4/Mods</p>
+          <ul class="files"><li><b>SimsVietHoa.package</b>Toàn bộ chữ đã dịch</li><li><b>SimsVietHoa_Font.package</b>Phông chữ. Thiếu file này, chữ có dấu hiện thành ô vuông</li></ul>
+        </div></li>
+      <li><div><h3>4. Mở game</h3><p>Chữ trong game hiện tiếng Việt. Xong.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="patch">
+  <div class="wrap">
+    <h2>Mỗi khi game cập nhật, hãy bật lại mod</h2>
+    <div><p>Game tự tắt mod sau mỗi lần cập nhật. Bật lại như bước 2 trước khi lưu game, vì lưu lúc mod đang tắt có thể làm mất đồ tùy chỉnh khác trong save.</p>
+    <p>Bản dịch vẫn dùng được với game mới hơn. Chữ vừa được thêm vào hiện tiếng Anh cho tới bản Việt hóa sau.</p></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="wrap">
+    <h2>Hai phần dùng thêm nếu muốn</h2>
+    <div class="two">
+      <div><h3>SaveText: mô tả có sẵn trong save cũ</h3><p>Game chép mô tả hộ gia đình, lô đất và thế giới thẳng vào save lúc tạo. Mod này đổi chúng sang tiếng Việt và giữ nguyên những gì bạn tự viết. Hãy sao lưu save trước, vì gỡ mod không trả lại tiếng Anh. Mod này cần bật thêm <i lang="en">Script Mods Allowed</i>.</p><p><a href="https://github.com/huuhungn/sims4-viet-hoa#mô-tả-có-sẵn-trong-save-cũ-savetext">Cách cài SaveText</a></p></div>
+      <div><h3>VaTenThu: tên thứ trong lịch và đồng hồ</h3><p>Tên thứ nằm trong file chạy của game nên mod không đổi được. Công cụ này vá file đó ngay trên máy bạn, có sao lưu và nút khôi phục. Chỉ dùng cho Windows, và cần vá lại sau mỗi lần game cập nhật.</p><p><a href="https://github.com/huuhungn/sims4-viet-hoa#tên-thứ-trong-lịch-và-đồng-hồ-vatenthu-chỉ-windows">Cách dùng VaTenThu</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Lỗi thường gặp</h2>
+    <div class="list">
+      <details><summary>Game vẫn toàn tiếng Anh</summary><ul><li>Xem mục bật mod còn được tích không. Game tắt mục này sau mỗi lần cập nhật.</li><li>Bật xong phải thoát hẳn rồi mở lại game.</li><li>File phải được giải nén và nằm đúng thư mục Mods game đang dùng. Máy có OneDrive thì kiểm tra cả hai thư mục Documents.</li></ul></details>
+      <details><summary>Chữ có dấu hiện thành ô vuông</summary><p>Thiếu file SimsVietHoa_Font.package, hoặc một phông khác trong thư mục Mods đang đè lên. Chép lại file phông và xóa phông khác.</p></details>
+      <details><summary>Không biết sai ở đâu</summary><p>Trên Windows, tải KiemTra ở trang tải về, giải nén rồi mở KiemTra.cmd. Công cụ xem mod đã bật chưa, đủ file chưa, rồi chỉ chỗ cần sửa. Nó chỉ đọc, không thay đổi gì trên máy.</p></details>
+      <details><summary>Muốn gỡ bản dịch</summary><p>Thoát game rồi xóa hai file SimsVietHoa.package và SimsVietHoa_Font.package khỏi thư mục Mods, cùng thư mục SimsVietHoa_SaveText nếu có. Nếu đã vá tên thứ, mở VaTenThu và bấm Khôi phục exe gốc.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="help">
+  <div class="wrap">
+    <h2>Gặp câu dịch sai? Báo cho tụi mình</h2>
+    <p class="lead">Điền phiếu không cần tài khoản, chỉ cần chép lại câu đó. Muốn gửi kèm ảnh chụp thì báo trên GitHub. Câu sửa vào bản phát hành sau.</p>
+    <div class="act"><a class="btn" href="https://sims4-viet-hoa-bao-loi.huuhungn.workers.dev">Báo câu dịch sai</a><a class="more" href="https://github.com/huuhungn/sims4-viet-hoa/issues/new/choose">Báo trên GitHub (cần tài khoản)</a><a class="more" href="https://github.com/huuhungn/sims4-viet-hoa">Mã nguồn</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Dự án của người hâm mộ, không thuộc Electronic Arts hay Maxis và không được hai bên bảo trợ. The Sims là nhãn hiệu của Electronic Arts Inc. Bạn cần có game bản gốc để dùng bản dịch.</p>
+  <p>Phông chữ trang này: Be Vietnam Pro, giấy phép OFL.</p>
+</div></footer>
+<script>
+const demo=document.getElementById('demo'),T=[...demo.querySelectorAll('[data-en]')];
+T.forEach(e=>e.dataset.vi=e.textContent);
+document.querySelectorAll('.switch input').forEach(r=>r.addEventListener('change',()=>{
+  demo.classList.add('swap');clearTimeout(demo.t);
+  demo.t=setTimeout(()=>{T.forEach(e=>{e.textContent=e.dataset[r.value];e.lang=r.value});demo.classList.remove('swap')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:160);
+}));
+const c=document.getElementById('copy');c.hidden=document.querySelector('.switch').hidden=false;
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('p').textContent);c.textContent='Đã chép'}catch{getSelection().selectAllChildren(document.getElementById('p'));c.textContent='Bấm Ctrl+C'}setTimeout(()=>c.textContent='Chép',2000)});
+</script>
+</body>
+</html>
