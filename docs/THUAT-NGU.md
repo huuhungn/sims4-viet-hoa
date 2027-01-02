@@ -1,6 +1,6 @@
 # Bảng thuật ngữ
 
-Cách gọi thống nhất trong bản dịch ngày 02/01/2027, gồm 282 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
+Cách gọi thống nhất trong bản dịch ngày 02/01/2027, gồm 283 mục. Dùng khi bạn viết hướng dẫn, dịch mod, hoặc báo chỗ dịch chưa khớp.
 Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. Tên riêng giữ nguyên tiếng Anh không nằm trong bảng.
 
 | Tiếng Anh | Tiếng Việt |
@@ -18,6 +18,7 @@ Trong câu, chữ có thể đổi hoa thường hoặc thêm bớt cho xuôi. T
 | Bassinet | Nôi |
 | Bluebells | Hoa Chuông Xanh |
 | Bonfire | Lửa Trại |
+| Bot Savants | Hội Bot Savants |
 | Britechester Spirit Corps | Đội Cổ Vũ Britechester |
 | Bubble Blower | Máy Thổi Bong Bóng |
 | Build Mode | Chế Độ Xây Dựng |
